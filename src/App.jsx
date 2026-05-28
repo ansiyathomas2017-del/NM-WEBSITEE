@@ -1,7 +1,18 @@
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import HomePage from "./pages/homepage/HomePage";
+import Skins from "./pages/skins/skins";
+import Stickers from "./pages/stickers/stickers";
 
 function App() {
-  return <HomePage />;
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/skins" element={<Skins />} />
+        <Route path="/stickers" element={<Stickers />} />
+      </Routes>
+    </BrowserRouter>
+  );
 }
 
 export default App;

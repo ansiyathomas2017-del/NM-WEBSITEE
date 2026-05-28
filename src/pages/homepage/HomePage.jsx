@@ -141,15 +141,15 @@ export default function HomePage() {
       <header className="hp-header">
         <div className="hp-header-inner">
           <a className="hp-logo" href="/"><img src="/src/assets/logo.png" alt="IM Logo" className="hp-logo-img" /></a>
-          <nav className="hp-nav">
-            <a href="/" className="hp-nav-active">Home</a>
-            <a href="#skins" onClick={(e) => handleScroll(e, "skins")}>Skins</a>
-            <a href="#cases" onClick={(e) => handleScroll(e, "cases")}>Cases</a>
-            <a href="#stickers" onClick={(e) => handleScroll(e, "stickers")}>Stickers</a>
-            <a href="#posters" onClick={(e) => handleScroll(e, "posters")}>Posters</a>
-            <a href="#customize" onClick={(e) => handleScroll(e, "customize")}>Customize</a>
-            <a href="#track" onClick={(e) => handleScroll(e, "track")}>Track Order</a>
-          </nav>
+         <nav className="hp-nav">
+  <a href="/" className="hp-nav-active">Home</a>
+  <a href="/skins">Skins</a>
+  <a href="#cases" onClick={(e) => handleScroll(e, "cases")}>Cases</a>
+  <a href="/stickers">Stickers</a>
+  <a href="#posters" onClick={(e) => handleScroll(e, "posters")}>Posters</a>
+  <a href="#customize" onClick={(e) => handleScroll(e, "customize")}>Customize</a>
+  <a href="#track" onClick={(e) => handleScroll(e, "track")}>Track Order</a>
+</nav>
           <div className="hp-header-actions">
             <button className="hp-action-btn">
               <IoSearch className="hp-action-icon" />
@@ -284,26 +284,26 @@ export default function HomePage() {
       </section>
 
       {/* Featured skins */}
-      <section className="hp-section">
-        <div className="hp-container">
-          <div className="hp-section-head">
-            <h2>Featured Skins</h2>
-            <a className="hp-link" href="#">View all →</a>
+     <section className="hp-section">
+  <div className="hp-container">
+    <div className="hp-section-head">
+      <h2>Featured Skins</h2>
+      <a className="hp-link" href="/skins">View all →</a>
+    </div>
+    <div className="hp-grid-4 hp-reveal-stagger">
+      {featured.map((p) => (
+        <div className="hp-product" key={p.title}>
+          <div className="hp-product-media">
+            <img src={p.img} alt={p.title} loading="lazy" />
           </div>
-          <div className="hp-grid-4 hp-reveal-stagger">
-            {featured.map((p) => (
-              <div className="hp-product" key={p.title}>
-                <div className="hp-product-media">
-                  <img src={p.img} alt={p.title} loading="lazy" />
-                </div>
-                <h3>{p.title}</h3>
-                <div className="hp-price">{p.price}</div>
-                <button className="hp-btn hp-btn-ghost">Add to cart</button>
-              </div>
-            ))}
-          </div>
+          <h3>{p.title}</h3>
+          <div className="hp-price">{p.price}</div>
+          <button className="hp-btn hp-btn-ghost">Add to cart</button>
         </div>
-      </section>
+      ))}
+    </div>
+  </div>
+</section>
 
       {/* Built for impact band */}
       <section
@@ -353,26 +353,26 @@ export default function HomePage() {
       </section>
 
       {/* Tech stickers */}
-      <section id="stickers" className="hp-section">
-        <div className="hp-container">
-          <div className="hp-section-head">
-            <h2>Tech Stickers</h2>
-            <a className="hp-link" href="#">View all →</a>
+    <section id="stickers" className="hp-section">
+  <div className="hp-container">
+    <div className="hp-section-head">
+      <h2>Tech Stickers</h2>
+      <a className="hp-link" href="/stickers">View all →</a>
+    </div>
+    <div className="hp-grid-4 hp-reveal-stagger">
+      {stickers.map((p) => (
+        <div className="hp-product" key={p.title}>
+          <div className="hp-product-media">
+            <img src={p.img} alt={p.title} loading="lazy" />
           </div>
-          <div className="hp-grid-4 hp-reveal-stagger">
-            {stickers.map((p) => (
-              <div className="hp-product" key={p.title}>
-                <div className="hp-product-media">
-                  <img src={p.img} alt={p.title} loading="lazy" />
-                </div>
-                <h3>{p.title}</h3>
-                <div className="hp-price">{p.price}</div>
-                <button className="hp-btn hp-btn-ghost">Add to cart</button>
-              </div>
-            ))}
-          </div>
+          <h3>{p.title}</h3>
+          <div className="hp-price">{p.price}</div>
+          <button className="hp-btn hp-btn-ghost" onClick={() => window.location.href = "/stickers"}>Add to cart</button>
         </div>
-      </section>
+      ))}
+    </div>
+  </div>
+</section>
 
       {/* Curate your space split */}
       <section className="hp-section" style={{ paddingTop: 0 }}>
