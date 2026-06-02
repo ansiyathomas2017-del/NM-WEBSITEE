@@ -3,16 +3,16 @@ import { IoSearch, IoPersonCircle, IoCart } from "react-icons/io5";
 import "./HomePage.css";
 
 // Production placeholder images matching specific product and category contexts
-const heroImg = "https://i.pinimg.com/736x/e4/38/03/e43803bb1d25510695b5c8b64d970832.jpg"; 
-const caseBlack = "https://i.pinimg.com/1200x/47/3a/22/473a2298390f4c994104b5ead6835885.jpg"; 
-const caseMatte = "https://i.pinimg.com/1200x/dc/03/02/dc0302337dcc48b8b95f08bc00d0e9e0.jpg"; 
-const caseLeather = "https://i.pinimg.com/736x/ff/ff/55/ffff55b0d4bcb546c3a7402949af3f90.jpg"; 
-const skinAurora = "https://i.pinimg.com/1200x/9f/51/20/9f5120c406d15a19b574c3b54b73d738.jpg"; 
-const skinCarbon = "https://i.pinimg.com/1200x/81/da/75/81da75891cc81951d8bb07553fdae8a0.jpg"; 
-const skinPrism = "https://i.pinimg.com/736x/63/75/e0/6375e0306bb9c7073c9d65000ffb854c.jpg"; 
-const stickersPack = "https://i.pinimg.com/736x/52/a7/d1/52a7d1e1087494851f0b1e9ddc60d5d1.jpg"; 
-const printWall = "https://i.pinimg.com/736x/4c/b2/de/4cb2dedf88067db4006d227d5f59b4b5.jpg"; 
-const impactImg = "https://i.pinimg.com/736x/fd/a0/e3/fda0e308ce0f741cca90b7d9b32f04fe.jpg"; 
+const heroImg = "https://i.pinimg.com/736x/e4/38/03/e43803bb1d25510695b5c8b64d970832.jpg";
+const caseBlack = "https://i.pinimg.com/1200x/47/3a/22/473a2298390f4c994104b5ead6835885.jpg";
+const caseMatte = "https://i.pinimg.com/1200x/dc/03/02/dc0302337dcc48b8b95f08bc00d0e9e0.jpg";
+const caseLeather = "https://i.pinimg.com/736x/ff/ff/55/ffff55b0d4bcb546c3a7402949af3f90.jpg";
+const skinAurora = "https://i.pinimg.com/1200x/9f/51/20/9f5120c406d15a19b574c3b54b73d738.jpg";
+const skinCarbon = "https://i.pinimg.com/1200x/81/da/75/81da75891cc81951d8bb07553fdae8a0.jpg";
+const skinPrism = "https://i.pinimg.com/736x/63/75/e0/6375e0306bb9c7073c9d65000ffb854c.jpg";
+const stickersPack = "https://i.pinimg.com/736x/52/a7/d1/52a7d1e1087494851f0b1e9ddc60d5d1.jpg";
+const printWall = "https://i.pinimg.com/736x/4c/b2/de/4cb2dedf88067db4006d227d5f59b4b5.jpg";
+const impactImg = "https://i.pinimg.com/736x/fd/a0/e3/fda0e308ce0f741cca90b7d9b32f04fe.jpg";
 const printArt1 = "https://i.pinimg.com/736x/95/1d/2f/951d2fafe031df09b327cb379df500bd.jpg";
 const printArt2 = "https://i.pinimg.com/736x/a6/87/55/a68755e0fed62e68a19ccb29ddbee252.jpg";
 const printArt3 = "https://i.pinimg.com/736x/a4/9f/1c/a49f1c682f842257e1b85b42167a7894.jpg";
@@ -20,10 +20,10 @@ const printArt4 = "https://i.pinimg.com/736x/ab/fa/81/abfa810d4687269420e13b75cf
 const rugArt1 = "https://i.pinimg.com/1200x/9b/ef/20/9bef200d1864740abc133df3c17d2cc7.jpg";
 const rugArt2 = "https://i.pinimg.com/736x/f2/7e/c0/f27ec08c367cf28736a4f28033cfc1cd.jpg";
 const rugArt3 = "https://i.pinimg.com/736x/52/f8/f2/52f8f2519501562c81e2de58a0d7d795.jpg";
-const rugArt4 = "https://i.pinimg.com/1200x/58/e6/c3/58e6c36b01d8575a15b99ba8f1d19531.jpg"; 
+const rugArt4 = "https://i.pinimg.com/1200x/58/e6/c3/58e6c36b01d8575a15b99ba8f1d19531.jpg";
 const stepImg1 = "https://i.pinimg.com/1200x/f7/5b/33/f75b33e4bc43fb0b79c6cf426aebd8db.jpg";
 const stepImg2 = "https://i.pinimg.com/1200x/61/28/04/612804bcd698dc995f9bd14bfc7312cb.jpg";
-const stepImg3 = "https://i.pinimg.com/1200x/30/1a/12/301a121571a5a6b79145321262bbae8f.jpg"; 
+const stepImg3 = "https://i.pinimg.com/1200x/30/1a/12/301a121571a5a6b79145321262bbae8f.jpg";
 const retroSticker = "https://i.pinimg.com/736x/f7/8c/86/f78c86d61d7404a1a7b355be7993b033.jpg";
 const y2kSticker = "https://i.pinimg.com/736x/53/22/db/5322db57dd3a13482e7e3414f68a40da.jpg";
 const monoSticker = "https://i.pinimg.com/736x/db/51/4c/db514c1acbc560b26c0a871328b5404f.jpg";
@@ -32,10 +32,10 @@ const cityPrint = "https://i.pinimg.com/1200x/c5/23/78/c523786bd246c3456b7cd6b94
 const wavePrint = "https://i.pinimg.com/1200x/fb/c1/b4/fbc1b4dd3118d6799748bbfa47b89a75.jpg";
 const gridPrint = "https://i.pinimg.com/1200x/2f/00/2c/2f002c723ddd2f5538d0808206e943b4.jpg";
 const colorPrint = "https://i.pinimg.com/1200x/0f/07/6b/0f076b817ccc043aaf2eeb8e8aef880d.jpg";
-const sahara="https://i.pinimg.com/736x/1a/47/38/1a4738d7e2ed83f98e823bf22b7a2503.jpg";
-const indigo="https://i.pinimg.com/736x/84/dd/c1/84ddc1815e7ee52ec6042eaf61a9bc56.jpg";
-const olive="https://i.pinimg.com/736x/c7/07/31/c707315496b3eb44166785ebe4ee02bd.jpg";
-const crimson="https://i.pinimg.com/736x/12/13/fb/1213fb0da139f05f569006ff27c2f75e.jpg";
+const sahara = "https://i.pinimg.com/736x/1a/47/38/1a4738d7e2ed83f98e823bf22b7a2503.jpg";
+const indigo = "https://i.pinimg.com/736x/84/dd/c1/84ddc1815e7ee52ec6042eaf61a9bc56.jpg";
+const olive = "https://i.pinimg.com/736x/c7/07/31/c707315496b3eb44166785ebe4ee02bd.jpg";
+const crimson = "https://i.pinimg.com/736x/12/13/fb/1213fb0da139f05f569006ff27c2f75e.jpg";
 
 const collections = [
   { title: "Naturalist", img: skinAurora },
@@ -123,7 +123,7 @@ export default function HomePage() {
     e.preventDefault();
     const element = document.getElementById(id);
     if (element) {
-      const headerOffset = 80; 
+      const headerOffset = 80;
       const elementPosition = element.getBoundingClientRect().top;
       const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
 
@@ -141,15 +141,15 @@ export default function HomePage() {
       <header className="hp-header">
         <div className="hp-header-inner">
           <a className="hp-logo" href="/"><img src="/src/assets/logo.png" alt="IM Logo" className="hp-logo-img" /></a>
-         <nav className="hp-nav">
-  <a href="/" className="hp-nav-active">Home</a>
-  <a href="/skins">Skins</a>
-  <a href="/cases">Cases</a>
-  <a href="/stickers">Stickers</a>
-  <a href="#posters" onClick={(e) => handleScroll(e, "posters")}>Posters</a>
-  <a href="#customize" onClick={(e) => handleScroll(e, "customize")}>Customize</a>
-  <a href="#track" onClick={(e) => handleScroll(e, "track")}>Track Order</a>
-</nav>
+          <nav className="hp-nav">
+            <a href="/" className="hp-nav-active">Home</a>
+            <a href="/skins">Skins</a>
+            <a href="/cases">Cases</a>
+            <a href="/stickers">Stickers</a>
+            <a href="#posters" onClick={(e) => handleScroll(e, "posters")}>Posters</a>
+            <a href="#customize" onClick={(e) => handleScroll(e, "customize")}>Customize</a>
+            <a href="#track" onClick={(e) => handleScroll(e, "track")}>Track Order</a>
+          </nav>
           <div className="hp-header-actions">
             <button className="hp-action-btn">
               <IoSearch className="hp-action-icon" />
@@ -284,26 +284,26 @@ export default function HomePage() {
       </section>
 
       {/* Featured skins */}
-     <section className="hp-section">
-  <div className="hp-container">
-    <div className="hp-section-head">
-      <h2>Featured Skins</h2>
-      <a className="hp-link" href="/skins">View all →</a>
-    </div>
-    <div className="hp-grid-4 hp-reveal-stagger">
-      {featured.map((p) => (
-        <div className="hp-product" key={p.title}>
-          <div className="hp-product-media">
-            <img src={p.img} alt={p.title} loading="lazy" />
+      <section className="hp-section">
+        <div className="hp-container">
+          <div className="hp-section-head">
+            <h2>Featured Skins</h2>
+            <a className="hp-link" href="/skins">View all →</a>
           </div>
-          <h3>{p.title}</h3>
-          <div className="hp-price">{p.price}</div>
-          <button className="hp-btn hp-btn-ghost">Add to cart</button>
+          <div className="hp-grid-4 hp-reveal-stagger">
+            {featured.map((p) => (
+              <div className="hp-product" key={p.title}>
+                <div className="hp-product-media">
+                  <img src={p.img} alt={p.title} loading="lazy" />
+                </div>
+                <h3>{p.title}</h3>
+                <div className="hp-price">{p.price}</div>
+                <button className="hp-btn hp-btn-ghost">Add to cart</button>
+              </div>
+            ))}
+          </div>
         </div>
-      ))}
-    </div>
-  </div>
-</section>
+      </section>
 
       {/* Built for impact band */}
       <section
@@ -353,26 +353,26 @@ export default function HomePage() {
       </section>
 
       {/* Tech stickers */}
-    <section id="stickers" className="hp-section">
-  <div className="hp-container">
-    <div className="hp-section-head">
-      <h2>Tech Stickers</h2>
-      <a className="hp-link" href="/stickers">View all →</a>
-    </div>
-    <div className="hp-grid-4 hp-reveal-stagger">
-      {stickers.map((p) => (
-        <div className="hp-product" key={p.title}>
-          <div className="hp-product-media">
-            <img src={p.img} alt={p.title} loading="lazy" />
+      <section id="stickers" className="hp-section">
+        <div className="hp-container">
+          <div className="hp-section-head">
+            <h2>Tech Stickers</h2>
+            <a className="hp-link" href="/stickers">View all →</a>
           </div>
-          <h3>{p.title}</h3>
-          <div className="hp-price">{p.price}</div>
-          <button className="hp-btn hp-btn-ghost" onClick={() => window.location.href = "/stickers"}>Add to cart</button>
+          <div className="hp-grid-4 hp-reveal-stagger">
+            {stickers.map((p) => (
+              <div className="hp-product" key={p.title}>
+                <div className="hp-product-media">
+                  <img src={p.img} alt={p.title} loading="lazy" />
+                </div>
+                <h3>{p.title}</h3>
+                <div className="hp-price">{p.price}</div>
+                <button className="hp-btn hp-btn-ghost" onClick={() => window.location.href = "/stickers"}>Add to cart</button>
+              </div>
+            ))}
+          </div>
         </div>
-      ))}
-    </div>
-  </div>
-</section>
+      </section>
 
       {/* Curate your space split */}
       <section className="hp-section" style={{ paddingTop: 0 }}>

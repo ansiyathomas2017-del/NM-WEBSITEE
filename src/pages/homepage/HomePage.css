@@ -354,7 +354,7 @@ html, body {
 .hp-card-body h3 { font-size: 18px; }
 .hp-card-body p { font-size: 14px; color: var(--muted); margin-top: 6px; }
 
-.hp-product { display: flex; flex-direction: column; }
+.hp-product { display: flex; flex-direction: column; text-align: left; }
 .hp-product-media { aspect-ratio: 1/1; background: #f3f4f6; border-radius: 16px; overflow: hidden; margin-bottom: 16px; }
 .hp-product-media img { width: 100%; height: 100%; object-fit: cover; }
 .hp-product h3 { font-size: 16px; }

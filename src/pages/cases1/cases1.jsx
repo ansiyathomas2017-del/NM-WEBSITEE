@@ -4,7 +4,7 @@ import "./cases1.css";
 const caseHeroImg = "https://i.pinimg.com/1200x/3e/4a/69/3e4a695e6ef00ec28a70eb7553a1ac84.jpg";
 const newArrivalImg = "https://i.pinimg.com/1200x/dc/03/02/dc0302337dcc48b8b95f08bc00d0e9e0.jpg";
 
-const clearTripCase = "https://i.pinimg.com/1200x/3e/4a/69/3e4a695e6ef00ec28a70eb7553a1ac84.jpg";
+const clearTripCase = "https://i.pinimg.com/736x/ff/ff/55/ffff55b0d4bcb546c3a7402949af3f90.jpg";
 const aramidCase = "https://i.pinimg.com/1200x/81/da/75/81da75891cc81951d8bb07553fdae8a0.jpg";
 const leatherCase = "https://i.pinimg.com/1200x/47/3a/22/473a2298390f4c994104b5ead6835885.jpg";
 const shockproofCase = "https://i.pinimg.com/1200x/9f/51/20/9f5120c406d15a19b574c3b54b73d738.jpg";
@@ -12,7 +12,7 @@ const clearAppleCase = "https://i.pinimg.com/1200x/2f/00/2c/2f002c723ddd2f5538d0
 const ruggedCase = "https://i.pinimg.com/1200x/58/e6/c3/58e6c36b01d8575a15b99ba8f1d19531.jpg";
 const siliconCase = "https://i.pinimg.com/736x/1a/47/38/1a4738d7e2ed83f98e823bf22b7a2503.jpg";
 const ipadCase = "https://i.pinimg.com/736x/f7/8c/86/f78c86d61d7404a1a7b355be7993b033.jpg";
-const galaxyCase = "https://i.pinimg.com/736x/ff/ff/55/ffff55b0d4bcb546c3a7402949af3f90.jpg";
+const galaxyCase = "https://i.pinimg.com/1200x/3e/4a/69/3e4a695e6ef00ec28a70eb7553a1ac84.jpg";
 
 const filterTabs = ["All Cases", "Clear Cases", "Rugged Armor", "Leather Wraps", "Aramid Fiber", "MagSafe Compatible"];
 
@@ -25,19 +25,15 @@ const caseTypes = [
 ];
 
 const products = [
-  { id: 1, title: "iPhone 15 Pro – Clear Grip Case", price: "₹1,599", img: clearTripCase, rating: 4.8, reviews: 924, tag: "BESTSELLER", wide: false },
-  { id: 2, title: "iPhone 14 Pro – Aramid Fiber Case", price: "₹2,299", img: aramidCase, rating: 4.7, reviews: 431, tag: null, wide: false },
-  { id: 3, title: "Everyday Silicone", price: "₹999", img: siliconCase, rating: 4.6, reviews: 212, tag: "NEW", wide: true, promo: true, promoTitle: "Everyday Silicone", promoSub: "Soft-touch protection. Comes from Nano Silicone Drop Protection with extra grip." },
-  { id: 4, title: "iPhone 6 – Shockproof Bumper", price: "₹1,599", img: shockproofCase, rating: 4.4, reviews: 186, tag: null, wide: false },
-  { id: 5, title: "iPhone 10 – Leather Wallet Case", price: "₹2,999", img: leatherCase, rating: 4.5, reviews: 98, tag: null, wide: false },
-  { id: 6, title: "iPhone 13 – Everyday Slim Case", price: "₹1,299", img: clearAppleCase, rating: 4.6, reviews: 617, tag: null, wide: false },
-];
-
-const products2 = [
-  { id: 7, title: "iPad Pro 12.9″", price: "₹4,999", img: ipadCase, rating: 4.7, reviews: 204, tag: null, wide: true, big: true },
-  { id: 8, title: "iPhone 6 – Clear Apple Case", price: "₹1,599", img: clearAppleCase, rating: 4.4, reviews: 89, tag: null, wide: false },
-  { id: 9, title: "Galaxy S24 Ultra – Rugged Series", price: "₹3,499", img: ruggedCase, rating: 4.9, reviews: 307, tag: "HOT", wide: true, tall: true },
-  { id: 10, title: "iPhone 13 Pro – MagSafe Silicone", price: "₹2,100", img: siliconCase, rating: 4.5, reviews: 143, tag: null, wide: false },
+  { id: 1, title: "iPhone 15 Pro – Clear Grip Case", price: "₹1,599", img: clearTripCase, rating: 4.8, reviews: 924, tag: "BESTSELLER" },
+  { id: 2, title: "iPhone 14 Pro – Aramid Fiber Case", price: "₹3,299", img: aramidCase, rating: 4.7, reviews: 431, tag: "NEW" },
+  { id: 3, title: "Everyday Silicone Case", price: "₹999", img: siliconCase, rating: 4.6, reviews: 212, tag: "NEW" },
+  { id: 4, title: "iPad Air 5 – Shockproof Bumper", price: "₹2,899", img: shockproofCase, rating: 4.4, reviews: 186, tag: null },
+  { id: 5, title: "iPhone 15 – Leather Wallet Case", price: "₹2,899", img: leatherCase, rating: 4.5, reviews: 98, tag: null },
+  { id: 6, title: "iPhone 13 – Everyday Slim Case", price: "₹1,299", img: clearAppleCase, rating: 4.6, reviews: 617, tag: null },
+  { id: 7, title: "iPad Pro 12.9″ – Smart Folio Case", price: "₹4,999", img: ipadCase, rating: 4.7, reviews: 204, tag: null },
+  { id: 8, title: "Galaxy S24 Ultra – Defender Series", price: "₹3,499", img: ruggedCase, rating: 4.9, reviews: 307, tag: "HOT" },
+  { id: 9, title: "iPhone 15 Plus – MagSafe Silicone", price: "₹2,199", img: siliconCase, rating: 4.5, reviews: 143, tag: null },
 ];
 
 function Stars({ reviews }) {
@@ -51,45 +47,21 @@ function Stars({ reviews }) {
 
 function ProductCard({ p }) {
   return (
-    <div className={`cs-card ${p.wide ? "cs-card-wide" : ""} ${p.big ? "cs-card-big" : ""} ${p.tall ? "cs-card-tall" : ""} ${p.promo ? "cs-card-promo" : ""}`}>
-      {p.promo ? (
-        <>
-          <div className="cs-promo-card-bg" style={{ backgroundImage: `url(${p.img})` }} />
-          <div className="cs-promo-card-overlay" />
-          <div className="cs-promo-card-content">
-            <span className="cs-promo-eyebrow">SHOP COLLECTION</span>
-            <h3>{p.promoTitle}</h3>
-            <p>{p.promoSub}</p>
-            <button className="cs-promo-shop-btn">Shop Collection</button>
-          </div>
-        </>
-      ) : (
-        <>
-          <div className="cs-card-media">
-            {p.tag && (
-              <span className={`cs-tag ${p.tag === "HOT" ? "cs-tag-hot" : p.tag === "NEW" ? "cs-tag-new" : ""}`}>
-                {p.tag}
-              </span>
-            )}
-            <img src={p.img} alt={p.title} loading="lazy" />
-            {p.big && (
-              <div className="cs-card-big-label">
-                <span className="cs-big-name">{p.title}</span>
-                <span className="cs-big-price">{p.price}</span>
-                <button className="cs-big-add">+</button>
-              </div>
-            )}
-          </div>
-          {!p.big && (
-            <div className="cs-card-body">
-              <Stars reviews={p.reviews} />
-              <h3>{p.title}</h3>
-              <div className="cs-card-price">{p.price}</div>
-              <button className="cs-add-btn"><IoCartOutline /> Add to Cart</button>
-            </div>
-          )}
-        </>
-      )}
+    <div className="cs-card">
+      <div className="cs-card-media">
+        {p.tag && (
+          <span className={`cs-tag ${p.tag === "HOT" ? "cs-tag-hot" : p.tag === "NEW" ? "cs-tag-new" : ""}`}>
+            {p.tag}
+          </span>
+        )}
+        <img src={p.img} alt={p.title} loading="lazy" />
+      </div>
+      <div className="cs-card-body">
+        <Stars reviews={p.reviews} />
+        <h3>{p.title}</h3>
+        <div className="cs-card-price">{p.price}</div>
+        <button className="cs-add-btn"><IoCartOutline /> Add to Cart</button>
+      </div>
     </div>
   );
 }
@@ -223,14 +195,9 @@ export default function Cases() {
             </div>
           </div>
 
-          {/* Mosaic grid row 1 */}
-          <div className="cs-mosaic">
+          {/* Product grid */}
+          <div className="cs-grid">
             {products.map((p) => <ProductCard key={p.id} p={p} />)}
-          </div>
-
-          {/* Mosaic grid row 2 */}
-          <div className="cs-mosaic cs-mosaic-2">
-            {products2.map((p) => <ProductCard key={p.id} p={p} />)}
           </div>
 
           <div className="cs-load">
