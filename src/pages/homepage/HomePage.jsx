@@ -323,7 +323,7 @@ export default function HomePage() {
       </section>
 
       {/* Premium cases */}
-      <section className="hp-section">
+      <section id="cases" className="hp-section">
         <div className="hp-container">
           <div className="hp-section-head">
             <h2>Premium Cases</h2>
@@ -391,10 +391,10 @@ export default function HomePage() {
       </section>
 
       {/* Marketplace prints */}
-      <section className="hp-section" style={{ paddingTop: 0 }}>
+      <section id="posters" className="hp-section" style={{ paddingTop: 0 }}>
         <div className="hp-container">
           <div className="hp-section-head">
-            <h2>Marketplace Prints</h2>
+            <h2>Workspace Posters</h2>
             <a className="hp-link" href="#">View all →</a>
           </div>
           <div className="hp-grid-4 hp-reveal-stagger">
@@ -413,7 +413,7 @@ export default function HomePage() {
       </section>
 
       {/* Build your signature look — blue band */}
-      <section id="about" className="hp-band hp-band-blue">
+      <section id="customize" className="hp-band hp-band-blue">
         <div className="hp-container hp-band-content">
           <h2>Build Your Signature Look</h2>
           <p>Three simple steps to a setup that's unmistakably yours.</p>
@@ -464,6 +464,23 @@ export default function HomePage() {
       <section className="hp-trusted">
         <div className="hp-container">
           <h2>Trusted by over 50,000 creators,<br />developers, and tech enthusiasts.</h2>
+        </div>
+      </section>
+
+      {/* Track order section */}
+      <section id="track" className="hp-section hp-track">
+        <div className="hp-container">
+          <div className="hp-section-head">
+            <h2>Track Your Order</h2>
+            <a className="hp-link" href="#">View order status →</a>
+          </div>
+          <div className="hp-track-card">
+            <p>Enter your order number to see live shipping updates, delivery status, and estimated arrival for your gadget customization order.</p>
+            <div className="hp-track-form">
+              <input type="text" placeholder="Enter order number" />
+              <button className="hp-btn hp-btn-primary">Track order</button>
+            </div>
+          </div>
         </div>
       </section>
 
