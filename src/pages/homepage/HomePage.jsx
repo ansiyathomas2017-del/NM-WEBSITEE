@@ -144,7 +144,7 @@ export default function HomePage() {
          <nav className="hp-nav">
   <a href="/" className="hp-nav-active">Home</a>
   <a href="/skins">Skins</a>
-  <a href="#cases" onClick={(e) => handleScroll(e, "cases")}>Cases</a>
+  <a href="/cases">Cases</a>
   <a href="/stickers">Stickers</a>
   <a href="#posters" onClick={(e) => handleScroll(e, "posters")}>Posters</a>
   <a href="#customize" onClick={(e) => handleScroll(e, "customize")}>Customize</a>

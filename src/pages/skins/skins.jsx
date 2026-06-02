@@ -5,14 +5,14 @@ import "./skins.css";
 const heroImg = "https://i.pinimg.com/736x/a4/9f/1c/a49f1c682f842257e1b85b42167a7894.jpg";
 
 const seafoamSkin = "https://i.pinimg.com/736x/1a/47/38/1a4738d7e2ed83f98e823bf22b7a2503.jpg";
-const matteBlack  = "https://i.pinimg.com/1200x/dc/03/02/dc0302337dcc48b8b95f08bc00d0e9e0.jpg";
-const coralMatte  = "https://i.pinimg.com/736x/ff/ff/55/ffff55b0d4bcb546c3a7402949af3f90.jpg";
+const matteBlack = "https://i.pinimg.com/1200x/dc/03/02/dc0302337dcc48b8b95f08bc00d0e9e0.jpg";
+const coralMatte = "https://i.pinimg.com/736x/ff/ff/55/ffff55b0d4bcb546c3a7402949af3f90.jpg";
 const carbonFiber = "https://i.pinimg.com/1200x/81/da/75/81da75891cc81951d8bb07553fdae8a0.jpg";
-const mahoganyWood= "https://i.pinimg.com/1200x/47/3a/22/473a2298390f4c994104b5ead6835885.jpg";
-const concrete    = "https://i.pinimg.com/1200x/9f/51/20/9f5120c406d15a19b574c3b54b73d738.jpg";
-const honeycomb   = "https://i.pinimg.com/736x/f7/8c/86/f78c86d61d7404a1a7b355be7993b033.jpg";
-const clearMatte  = "https://i.pinimg.com/1200x/2f/00/2c/2f002c723ddd2f5538d0808206e943b4.jpg";
-const titanium    = "https://i.pinimg.com/1200x/58/e6/c3/58e6c36b01d8575a15b99ba8f1d19531.jpg";
+const mahoganyWood = "https://i.pinimg.com/1200x/47/3a/22/473a2298390f4c994104b5ead6835885.jpg";
+const concrete = "https://i.pinimg.com/1200x/9f/51/20/9f5120c406d15a19b574c3b54b73d738.jpg";
+const honeycomb = "https://i.pinimg.com/736x/f7/8c/86/f78c86d61d7404a1a7b355be7993b033.jpg";
+const clearMatte = "https://i.pinimg.com/1200x/2f/00/2c/2f002c723ddd2f5538d0808206e943b4.jpg";
+const titanium = "https://i.pinimg.com/1200x/58/e6/c3/58e6c36b01d8575a15b99ba8f1d19531.jpg";
 
 const deviceTypes = [
   { name: "Smartphones", count: 124, checked: true },
@@ -32,19 +32,19 @@ const colors = [
 const productsTop = [
   { id: 1, title: "iPhone 15 Pro - Seafoam Green Skin", price: "₹1,499", img: seafoamSkin, rating: 4.6, reviews: 712, tag: "NEW" },
   { id: 2, title: "Galaxy S24 Ultra - Matte Black Skin", price: "₹1,599", img: matteBlack, rating: 4.7, reviews: 1342 },
-  { id: 3, title: "Pixel 8 Pro - Coral Matte Skin",     price: "₹1,299", img: coralMatte, rating: 4.5, reviews: 88 },
+  { id: 3, title: "Pixel 8 Pro - Coral Matte Skin", price: "₹1,299", img: coralMatte, rating: 4.5, reviews: 88 },
 ];
 
 const productsMid = [
-  { id: 4, title: "iPhone 14 - Carbon Fiber Skin",       price: "₹1,299", img: carbonFiber, rating: 4.4, reviews: 439 },
-  { id: 5, title: "Galaxy Z Fold 5 - Mahogany Wood",     price: "₹1,899", img: mahoganyWood, rating: 4.3, reviews: 106 },
-  { id: 6, title: "OnePlus 12 - Concrete Texture",       price: "₹1,399", img: concrete, rating: 4.5, reviews: 87, tag: "HOT" },
+  { id: 4, title: "iPhone 14 - Carbon Fiber Skin", price: "₹1,299", img: carbonFiber, rating: 4.4, reviews: 439 },
+  { id: 5, title: "Galaxy Z Fold 5 - Mahogany Wood", price: "₹1,899", img: mahoganyWood, rating: 4.3, reviews: 106 },
+  { id: 6, title: "OnePlus 12 - Concrete Texture", price: "₹1,399", img: concrete, rating: 4.5, reviews: 87, tag: "HOT" },
 ];
 
 const productsBot = [
-  { id: 7, title: "iPhone 13 - Honeycomb Pattern",       price: "₹1,199", img: honeycomb, rating: 4.6, reviews: 215 },
-  { id: 8, title: "Nothing Phone (2) - Clear Matte",     price: "₹1,299", img: clearMatte, rating: 4.4, reviews: 178 },
-  { id: 9, title: "Xiaomi 14 - Brushed Titanium",        price: "₹1,499", img: titanium, rating: 4.5, reviews: 64 },
+  { id: 7, title: "iPhone 13 - Honeycomb Pattern", price: "₹1,199", img: honeycomb, rating: 4.6, reviews: 215 },
+  { id: 8, title: "Nothing Phone (2) - Clear Matte", price: "₹1,299", img: clearMatte, rating: 4.4, reviews: 178 },
+  { id: 9, title: "Xiaomi 14 - Brushed Titanium", price: "₹1,499", img: titanium, rating: 4.5, reviews: 64 },
 ];
 
 function Stars({ rating, reviews }) {
@@ -91,11 +91,11 @@ export default function SkinsPage() {
           <nav className="sk-nav">
             <a href="/">Home</a>
             <a href="/skins" className="sk-nav-active">Skins</a>
-            <a href="#cases">Cases</a>
-            <a href="#stickers">Stickers</a>
-            <a href="#posters">Posters</a>
-            <a href="#customize">Customize</a>
-            <a href="#track">Track Order</a>
+            <a href="/cases">Cases</a>
+            <a href="/stickers">Stickers</a>
+            <a href="/#posters">Posters</a>
+            <a href="/#customize">Customize</a>
+            <a href="/#track">Track Order</a>
           </nav>
           <div className="sk-header-actions">
             <button className="sk-action-btn">
@@ -237,11 +237,11 @@ export default function SkinsPage() {
           </div>
           <div className="sk-footer-col">
             <h5>Shop</h5>
-            <a href="#">All Skins</a>
-            <a href="#">All Cases</a>
-            <a href="#">Screen Protectors</a>
-            <a href="#">Accessories</a>
-            <a href="#">Gift Cards</a>
+            <a href="/skins">All Skins</a>
+            <a href="/cases">All Cases</a>
+            <a href="/stickers">All Stickers</a>
+            <a href="/#customize">Customize</a>
+            <a href="/#track">Track Order</a>
           </div>
           <div className="sk-footer-col">
             <h5>Support</h5>
