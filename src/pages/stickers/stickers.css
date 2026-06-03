@@ -40,6 +40,7 @@
   margin: 0 auto;
 }
 .sp-logo { display: flex; align-items: center; }
+.sp-logo-img { height: 40px; width: auto; object-fit: contain; }
 .sp-logo-fallback {
   width: 44px; height: 44px; border-radius: 10px;
   background: linear-gradient(135deg, #ff7a00, #ff3d3d);

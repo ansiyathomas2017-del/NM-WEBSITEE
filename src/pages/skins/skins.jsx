@@ -1,3 +1,4 @@
+import React, { useState } from "react";
 import { IoSearch, IoPersonCircle, IoCart, IoChevronUp, IoChevronDown, IoStar, IoCartOutline } from "react-icons/io5";
 import "./skins.css";
 
@@ -15,14 +16,20 @@ const clearMatte = "https://i.pinimg.com/1200x/2f/00/2c/2f002c723ddd2f5538d08082
 const titanium = "https://i.pinimg.com/1200x/58/e6/c3/58e6c36b01d8575a15b99ba8f1d19531.jpg";
 
 const deviceTypes = [
-  { name: "Smartphones", count: 124, checked: true },
-  { name: "Laptops", count: 86 },
-  { name: "Tablets", count: 42 },
-  { name: "Gaming Consoles", count: 31 },
-  { name: "Wearables", count: 18 },
+  { name: "Mobile", count: 124, checked: true },
+  { name: "Laptop", count: 86 },
+  { name: "Camera- Body & Lens", count: 42 },
+  { name: "Gaming Console", count: 31 },
+  { name: "GoPro", count: 24 },
+  { name: "Buds", count: 18 },
+  { name: "Car Keys", count: 15 },
+  { name: "Chargers", count: 12 },
+  { name: "Drone", count: 10 },
+  { name: "Gimbal", count: 8 },
+  { name: "Flash", count: 6 },
 ];
 
-const materials = ["Matte", "Carbon Fiber", "Leather", "Wood", "Holographic", "Metallic"];
+const materials = ["Transparent", "Plain", "Premium Matte", "Premium Embosed"];
 
 const colors = [
   "#0b0b0b", "#e9e9e9", "#2b6fff", "#e53935", "#22c55e", "#f4d03f",
@@ -79,41 +86,16 @@ function ProductCard({ p }) {
   );
 }
 
+import Header from "../../components/Header";
+
 export default function SkinsPage() {
+  const [deviceTypeOpen, setDeviceTypeOpen] = useState(true);
+  const [materialsOpen, setMaterialsOpen] = useState(true);
+  const [colorsOpen, setColorsOpen] = useState(true);
+
   return (
     <div className="sk">
-      {/* Header */}
-      <header className="sk-header">
-        <div className="sk-header-inner">
-          <a className="sk-logo" href="/">
-            <div className="sk-logo-fallback">iM</div>
-          </a>
-          <nav className="sk-nav">
-            <a href="/">Home</a>
-            <a href="/skins" className="sk-nav-active">Skins</a>
-            <a href="/cases">Cases</a>
-            <a href="/stickers">Stickers</a>
-            <a href="/#posters">Posters</a>
-            <a href="/#customize">Customize</a>
-            <a href="/#track">Track Order</a>
-          </nav>
-          <div className="sk-header-actions">
-            <button className="sk-action-btn">
-              <IoSearch className="sk-action-icon" />
-              <span>Search</span>
-            </button>
-            <button className="sk-action-btn">
-              <IoPersonCircle className="sk-action-icon" />
-              <span>Sign In</span>
-            </button>
-            <button className="sk-action-btn sk-cart-btn">
-              <IoCart className="sk-action-icon" />
-              <span className="sk-cart-badge">0</span>
-              <span>Cart</span>
-            </button>
-          </div>
-        </div>
-      </header>
+      <Header />
 
       {/* Hero */}
       <section className="sk-hero">
@@ -131,11 +113,11 @@ export default function SkinsPage() {
         {/* Sidebar Filters */}
         <aside className="sk-sidebar">
           <div className="sk-filter-group">
-            <div className="sk-filter-head">
+            <div className="sk-filter-head" onClick={() => setDeviceTypeOpen(!deviceTypeOpen)}>
               <h4>Device Type</h4>
-              <IoChevronUp className="sk-caret" />
+              {deviceTypeOpen ? <IoChevronUp className="sk-caret" /> : <IoChevronDown className="sk-caret" />}
             </div>
-            <div className="sk-filter-list">
+            <div className={`sk-filter-list ${deviceTypeOpen ? "sk-filter-open" : "sk-filter-closed"}`}>
               {deviceTypes.map((d) => (
                 <div className="sk-filter-item" key={d.name}>
                   <label>
@@ -149,11 +131,11 @@ export default function SkinsPage() {
           </div>
 
           <div className="sk-filter-group">
-            <div className="sk-filter-head">
+            <div className="sk-filter-head" onClick={() => setMaterialsOpen(!materialsOpen)}>
               <h4>Materials</h4>
-              <IoChevronUp className="sk-caret" />
+              {materialsOpen ? <IoChevronUp className="sk-caret" /> : <IoChevronDown className="sk-caret" />}
             </div>
-            <div className="sk-chip-group">
+            <div className={`sk-chip-group ${materialsOpen ? "sk-filter-open" : "sk-filter-closed"}`}>
               {materials.map((m, i) => (
                 <button
                   key={m}
@@ -166,11 +148,11 @@ export default function SkinsPage() {
           </div>
 
           <div className="sk-filter-group">
-            <div className="sk-filter-head">
+            <div className="sk-filter-head" onClick={() => setColorsOpen(!colorsOpen)}>
               <h4>Colors</h4>
-              <IoChevronUp className="sk-caret" />
+              {colorsOpen ? <IoChevronUp className="sk-caret" /> : <IoChevronDown className="sk-caret" />}
             </div>
-            <div className="sk-color-grid">
+            <div className={`sk-color-grid ${colorsOpen ? "sk-filter-open" : "sk-filter-closed"}`}>
               {colors.map((c) => (
                 <button
                   key={c}
@@ -227,7 +209,7 @@ export default function SkinsPage() {
       <footer className="sk-footer">
         <div className="sk-container sk-footer-inner">
           <div className="sk-footer-brand">
-            <div className="sk-logo-fallback">iM</div>
+            <img src="/src/assets/logo.png" alt="IM Logo" className="sk-logo-img" style={{ height: '40px', marginBottom: '16px' }} />
             <p>Premium tech customization and protection. Designed with precision, built for aesthetics.</p>
             <div className="sk-socials">
               <a href="#">𝕏</a>

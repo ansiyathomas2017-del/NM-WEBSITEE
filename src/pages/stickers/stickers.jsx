@@ -62,41 +62,12 @@ function ProductCard({ p }) {
   );
 }
 
+import Header from "../../components/Header";
+
 export default function Stickers() {
   return (
     <div className="sp">
-      {/* Header */}
-      <header className="sp-header">
-        <div className="sp-header-inner">
-          <a className="sp-logo" href="/">
-            <div className="sp-logo-fallback">iM</div>
-          </a>
-          <nav className="sp-nav">
-            <a href="/">Home</a>
-            <a href="/skins">Skins</a>
-            <a href="/cases">Cases</a>
-            <a href="/stickers" className="sp-nav-active">Stickers</a>
-            <a href="/#posters">Posters</a>
-            <a href="/#customize">Customize</a>
-            <a href="/#track">Track Order</a>
-          </nav>
-          <div className="sp-header-actions">
-            <button className="sp-action-btn">
-              <IoSearch className="sp-action-icon" />
-              <span>Search</span>
-            </button>
-            <button className="sp-action-btn">
-              <IoPersonCircle className="sp-action-icon" />
-              <span>Sign In</span>
-            </button>
-            <button className="sp-action-btn sp-cart-btn">
-              <IoCart className="sp-action-icon" />
-              <span className="sp-cart-badge">0</span>
-              <span>Cart</span>
-            </button>
-          </div>
-        </div>
-      </header>
+      <Header />
 
       {/* Hero */}
       <section className="sp-hero">
@@ -200,7 +171,7 @@ export default function Stickers() {
       <footer className="sp-footer">
         <div className="sp-container sp-footer-inner">
           <div className="sp-footer-brand">
-            <div className="sp-logo-fallback">iM</div>
+            <img src="/src/assets/logo.png" alt="IM Logo" className="sp-logo-img" style={{ height: '40px', marginBottom: '16px' }} />
             <p>Premium tech customization and protection. Designed with precision, built for aesthetics.</p>
             <div className="sp-socials">
               <a href="#">𝕏</a>

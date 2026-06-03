@@ -97,6 +97,8 @@ const brandLogos = [
 ];
 
 
+import Header from "../../components/Header";
+
 function useReveal() {
   useEffect(() => {
     const els = document.querySelectorAll(".hp-reveal, .hp-reveal-stagger");
@@ -136,37 +138,7 @@ export default function HomePage() {
 
   return (
     <div className="hp">
-      <div className="hp-announce">Free shipping on orders over ₹4,000 — Limited time</div>
-
-      <header className="hp-header">
-        <div className="hp-header-inner">
-          <a className="hp-logo" href="/"><img src="/src/assets/logo.png" alt="IM Logo" className="hp-logo-img" /></a>
-          <nav className="hp-nav">
-            <a href="/" className="hp-nav-active">Home</a>
-            <a href="/skins">Skins</a>
-            <a href="/cases">Cases</a>
-            <a href="/stickers">Stickers</a>
-            <a href="#posters" onClick={(e) => handleScroll(e, "posters")}>Posters</a>
-            <a href="#customize" onClick={(e) => handleScroll(e, "customize")}>Customize</a>
-            <a href="#track" onClick={(e) => handleScroll(e, "track")}>Track Order</a>
-          </nav>
-          <div className="hp-header-actions">
-            <button className="hp-action-btn">
-              <IoSearch className="hp-action-icon" />
-              <span>Search</span>
-            </button>
-            <button className="hp-action-btn">
-              <IoPersonCircle className="hp-action-icon" />
-              <span>Sign In</span>
-            </button>
-            <button className="hp-action-btn hp-cart-btn">
-              <IoCart className="hp-action-icon" />
-              <span className="hp-cart-badge">2</span>
-              <span>Cart</span>
-            </button>
-          </div>
-        </div>
-      </header>
+      <Header />
 
       {/* Hero */}
       <section className="hp-hero">
