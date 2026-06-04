@@ -1,5 +1,6 @@
-import { useEffect } from "react";
-import { IoSearch, IoPersonCircle, IoCart } from "react-icons/io5";
+import { useEffect, useState } from "react";
+import { IoSearch, IoPersonCircle, IoCart, IoCheckmarkCircle } from "react-icons/io5";
+import { useCart } from "../../context/CartContext";
 import "./HomePage.css";
 
 // Production placeholder images matching specific product and category contexts
@@ -120,6 +121,39 @@ function useReveal() {
 
 export default function HomePage() {
   useReveal();
+  const { addToCart } = useCart();
+  const [toastMessage, setToastMessage] = useState("");
+
+  const handleAddSkin = (p) => {
+    addToCart({ ...p, id: p.title.replace(/\s+/g, "") }, 1, {
+      type: "skin",
+      brand: "Apple",
+      model: "iPhone 15 Pro",
+      coverage: "standard"
+    });
+    setToastMessage(`Added ${p.title} (Apple iPhone 15 Pro - Standard) to cart!`);
+    setTimeout(() => setToastMessage(""), 3000);
+  };
+
+  const handleAddCase = (p) => {
+    addToCart({ ...p, id: p.title.replace(/\s+/g, "") }, 1, {
+      type: "case",
+      brand: "Apple",
+      model: "iPhone 15 Pro"
+    });
+    setToastMessage(`Added ${p.title} (Apple iPhone 15 Pro Case) to cart!`);
+    setTimeout(() => setToastMessage(""), 3000);
+  };
+
+  const handleAddPoster = (p) => {
+    addToCart({ ...p, id: p.title.replace(/\s+/g, "") }, 1, {
+      type: "poster",
+      brand: "Minimalist",
+      model: p.title
+    });
+    setToastMessage(`Added ${p.title} Poster to cart!`);
+    setTimeout(() => setToastMessage(""), 3000);
+  };
 
   const handleScroll = (e, id) => {
     e.preventDefault();
@@ -139,6 +173,14 @@ export default function HomePage() {
   return (
     <div className="hp">
       <Header />
+
+      {/* Floating Toast Notification */}
+      {toastMessage && (
+        <div className="hp-toast">
+          <IoCheckmarkCircle className="hp-toast-icon" />
+          <span>{toastMessage}</span>
+        </div>
+      )}
 
       {/* Hero */}
       <section className="hp-hero">
@@ -270,7 +312,7 @@ export default function HomePage() {
                 </div>
                 <h3>{p.title}</h3>
                 <div className="hp-price">{p.price}</div>
-                <button className="hp-btn hp-btn-ghost">Add to cart</button>
+                <button className="hp-btn hp-btn-ghost" onClick={() => handleAddSkin(p)}>Add to cart</button>
               </div>
             ))}
           </div>
@@ -309,7 +351,7 @@ export default function HomePage() {
                 </div>
                 <h3>{p.title}</h3>
                 <div className="hp-price">{p.price}</div>
-                <button className="hp-btn hp-btn-ghost">Add to cart</button>
+                <button className="hp-btn hp-btn-ghost" onClick={() => handleAddCase(p)}>Add to cart</button>
               </div>
             ))}
           </div>
@@ -377,7 +419,7 @@ export default function HomePage() {
                 </div>
                 <h3>{p.title}</h3>
                 <div className="hp-price">{p.price}</div>
-                <button className="hp-btn hp-btn-ghost">Add to cart</button>
+                <button className="hp-btn hp-btn-ghost" onClick={() => handleAddPoster(p)}>Add to cart</button>
               </div>
             ))}
           </div>

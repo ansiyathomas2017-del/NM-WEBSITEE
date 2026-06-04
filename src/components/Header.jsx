@@ -1,18 +1,20 @@
 import React from "react";
 import { Link, useLocation } from "react-router-dom";
 import { IoSearch, IoPersonCircle, IoCart } from "react-icons/io5";
+import { useCart } from "../context/CartContext";
 import "./Header.css";
 
 export default function Header() {
   const location = useLocation();
   const currentPath = location.pathname;
+  const { cartCount } = useCart();
 
   return (
     <div className="hp-header-wrapper">
       <div className="hp-announce">Free shipping on orders over ₹4,000 — Limited time</div>
 
       <header className="hp-header">
-        <div className="hp-header-inner">
+        <div className="hp-header-inner shared-container">
           <Link className="hp-logo" to="/categories">
             <img src="/src/assets/logo.png" alt="IM Logo" className="hp-logo-img" />
           </Link>
@@ -28,15 +30,15 @@ export default function Header() {
               <IoSearch className="hp-action-icon" />
               <span>Search</span>
             </button>
-            <button className="hp-action-btn">
+            <Link to="/signin" className="hp-action-btn" style={{ textDecoration: 'none', color: 'inherit' }}>
               <IoPersonCircle className="hp-action-icon" />
               <span>Sign In</span>
-            </button>
-            <button className="hp-action-btn hp-cart-btn">
+            </Link>
+            <Link to="/cart" className="hp-action-btn hp-cart-btn">
               <IoCart className="hp-action-icon" />
-              <span className="hp-cart-badge">2</span>
+              {cartCount > 0 && <span className="hp-cart-badge">{cartCount}</span>}
               <span>Cart</span>
-            </button>
+            </Link>
           </div>
         </div>
       </header>

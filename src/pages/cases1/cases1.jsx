@@ -1,4 +1,6 @@
-import { IoSearch, IoPersonCircle, IoCart, IoChevronUp, IoCartOutline, IoOptions } from "react-icons/io5";
+import React, { useState } from "react";
+import { IoSearch, IoPersonCircle, IoCart, IoChevronUp, IoCartOutline, IoOptions, IoCheckmarkCircle } from "react-icons/io5";
+import { useCart } from "../../context/CartContext";
 import "./cases1.css";
 
 const caseHeroImg = "https://i.pinimg.com/1200x/3e/4a/69/3e4a695e6ef00ec28a70eb7553a1ac84.jpg";
@@ -45,7 +47,7 @@ function Stars({ reviews }) {
   );
 }
 
-function ProductCard({ p }) {
+function ProductCard({ p, onAddToCart }) {
   return (
     <div className="cs-card">
       <div className="cs-card-media">
@@ -60,7 +62,7 @@ function ProductCard({ p }) {
         <Stars reviews={p.reviews} />
         <h3>{p.title}</h3>
         <div className="cs-card-price">{p.price}</div>
-        <button className="cs-add-btn"><IoCartOutline /> Add to Cart</button>
+        <button className="cs-add-btn" onClick={() => onAddToCart(p)}><IoCartOutline /> Add to Cart</button>
       </div>
     </div>
   );
@@ -69,13 +71,66 @@ function ProductCard({ p }) {
 import Header from "../../components/Header";
 
 export default function Cases() {
+  const { addToCart } = useCart();
+  const [toastMessage, setToastMessage] = useState("");
+
+  const handleAddToCart = (p) => {
+    const lower = p.title.toLowerCase();
+    let brand = "Apple";
+    let model = "iPhone 15 Pro";
+    
+    if (lower.includes("iphone 15 pro")) {
+      brand = "Apple";
+      model = "iPhone 15 Pro";
+    } else if (lower.includes("iphone 14 pro")) {
+      brand = "Apple";
+      model = "iPhone 14 Pro";
+    } else if (lower.includes("iphone 15 plus")) {
+      brand = "Apple";
+      model = "iPhone 15 Plus";
+    } else if (lower.includes("iphone 15")) {
+      brand = "Apple";
+      model = "iPhone 15";
+    } else if (lower.includes("iphone 13")) {
+      brand = "Apple";
+      model = "iPhone 13";
+    } else if (lower.includes("galaxy s24 ultra") || lower.includes("s24")) {
+      brand = "Samsung";
+      model = "Galaxy S24 Ultra";
+    } else if (lower.includes("ipad pro")) {
+      brand = "Apple";
+      model = "iPad Pro 12.9″";
+    } else if (lower.includes("ipad air")) {
+      brand = "Apple";
+      model = "iPad Air 5";
+    }
+
+    addToCart(p, 1, {
+      brand,
+      model,
+      type: "case"
+    });
+
+    setToastMessage(`Added ${p.title} (${brand} ${model}) to cart!`);
+    setTimeout(() => setToastMessage(""), 3000);
+  };
+
   return (
     <div className="cs">
       <Header />
 
-      {/* Hero */}
-      <section className="cs-hero">
-        <div className="cs-hero-left">
+      {toastMessage && (
+        <div className="cs-toast">
+          <IoCheckmarkCircle className="cs-toast-icon" />
+          <span>{toastMessage}</span>
+        </div>
+      )}
+
+      {/* Shared Page Content Container */}
+      <div className="shared-container">
+        {/* Hero */}
+        <section className="cs-hero">
+          <div className="cs-hero-left">
           <div className="cs-hero-badge">CERTIFIED PROTECTION</div>
           <h1>Armor Up.<br />Stay Sleek.</h1>
           <p>Explore our definitive collection of impact-resistant cases. From minimalist aramid fiber to heavy-duty military drop protection, we have your device covered.</p>
@@ -168,7 +223,7 @@ export default function Cases() {
 
           {/* Product grid */}
           <div className="cs-grid">
-            {products.map((p) => <ProductCard key={p.id} p={p} />)}
+            {products.map((p) => <ProductCard key={p.id} p={p} onAddToCart={handleAddToCart} />)}
           </div>
 
           <div className="cs-load">
@@ -176,10 +231,11 @@ export default function Cases() {
           </div>
         </main>
       </div>
+      </div>
 
       {/* Footer */}
       <footer className="cs-footer">
-        <div className="cs-container cs-footer-inner">
+        <div className="shared-container cs-footer-inner">
           <div className="cs-footer-brand">
             <img src="/src/assets/logo.png" alt="IM Logo" className="cs-logo-img" style={{ height: '40px', marginBottom: '16px' }} />
             <p>Premium tech customization and protection. Designed with precision, built for aesthetics.</p>
@@ -213,7 +269,7 @@ export default function Cases() {
             <a href="#">Terms of Service</a>
           </div>
         </div>
-        <div className="cs-container cs-footer-bottom">
+        <div className="shared-container cs-footer-bottom">
           <span>© 2024 GadgetWrap. All rights reserved.</span>
         </div>
       </footer>

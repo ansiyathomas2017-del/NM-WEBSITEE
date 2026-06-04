@@ -1,4 +1,6 @@
-import { IoSearch, IoPersonCircle, IoCart, IoChevronUp, IoCartOutline, IoCloudUpload } from "react-icons/io5";
+import React, { useState } from "react";
+import { IoSearch, IoPersonCircle, IoCart, IoChevronUp, IoCartOutline, IoCloudUpload, IoCheckmarkCircle } from "react-icons/io5";
+import { useCart } from "../../context/CartContext";
 import "./stickers.css";
 
 /* ── Images ── */
@@ -41,7 +43,7 @@ function Stars({ reviews }) {
   );
 }
 
-function ProductCard({ p }) {
+function ProductCard({ p, onAddToCart }) {
   return (
     <div className="sp-card">
       <div className="sp-card-media">
@@ -56,7 +58,7 @@ function ProductCard({ p }) {
         <Stars reviews={p.reviews} />
         <h3>{p.name}</h3>
         <div className="sp-price">₹{p.price}</div>
-        <button className="sp-add-btn"><IoCartOutline /> Add to Cart</button>
+        <button className="sp-add-btn" onClick={() => onAddToCart(p)}><IoCartOutline /> Add to Cart</button>
       </div>
     </div>
   );
@@ -65,13 +67,37 @@ function ProductCard({ p }) {
 import Header from "../../components/Header";
 
 export default function Stickers() {
+  const { addToCart } = useCart();
+  const [toastMessage, setToastMessage] = useState("");
+
+  const handleAddToCart = (p) => {
+    addToCart({ ...p, title: p.name }, 1, {
+      type: "sticker",
+      packSize: p.name.includes("50") ? "50pcs" : "Standard",
+      brand: "Sticker Pack",
+      model: p.name
+    });
+
+    setToastMessage(`Added ${p.name} to cart!`);
+    setTimeout(() => setToastMessage(""), 3000);
+  };
+
   return (
     <div className="sp">
       <Header />
 
-      {/* Hero */}
-      <section className="sp-hero">
-        <div className="sp-hero-card">
+      {toastMessage && (
+        <div className="sp-toast">
+          <IoCheckmarkCircle className="sp-toast-icon" />
+          <span>{toastMessage}</span>
+        </div>
+      )}
+
+      {/* Shared Page Content Container */}
+      <div className="shared-container">
+        {/* Hero */}
+        <section className="sp-hero">
+          <div className="sp-hero-card">
           <h1>STICK IT<br />TO 'EM.</h1>
           <p>Express yourself with premium die-cut vinyls. Waterproof, scratch-resistant, and endlessly customizable.</p>
         </div>
@@ -143,7 +169,7 @@ export default function Stickers() {
 
           {/* Grid — first 3 */}
           <div className="sp-grid">
-            {products.slice(0, 3).map((p) => <ProductCard key={p.id} p={p} />)}
+            {products.slice(0, 3).map((p) => <ProductCard key={p.id} p={p} onAddToCart={handleAddToCart} />)}
 
             {/* Custom creator banner */}
             <div className="sp-banner">
@@ -158,7 +184,7 @@ export default function Stickers() {
             </div>
 
             {/* Remaining products */}
-            {products.slice(3).map((p) => <ProductCard key={p.id} p={p} />)}
+            {products.slice(3).map((p) => <ProductCard key={p.id} p={p} onAddToCart={handleAddToCart} />)}
           </div>
 
           <div className="sp-load">
@@ -166,10 +192,11 @@ export default function Stickers() {
           </div>
         </main>
       </div>
+      </div>
 
       {/* Footer */}
       <footer className="sp-footer">
-        <div className="sp-container sp-footer-inner">
+        <div className="shared-container sp-footer-inner">
           <div className="sp-footer-brand">
             <img src="/src/assets/logo.png" alt="IM Logo" className="sp-logo-img" style={{ height: '40px', marginBottom: '16px' }} />
             <p>Premium tech customization and protection. Designed with precision, built for aesthetics.</p>
@@ -203,8 +230,8 @@ export default function Stickers() {
             <a href="#">Terms of Service</a>
           </div>
         </div>
-        <div className="sp-container sp-footer-bottom">
-          <span>© 2024 GadgetWrap. All rights reserved.</span>
+        <div className="shared-container sp-footer-bottom">
+          <span>© 2026 GadgetWrap. All rights reserved.</span>
         </div>
       </footer>
     </div>

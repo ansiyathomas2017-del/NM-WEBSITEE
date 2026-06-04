@@ -31,8 +31,8 @@
   grid-template-columns: 200px 1fr auto; 
   align-items: center; 
   gap: 24px; 
-  padding: 24px 32px; 
-  width: 100%; 
+  padding-top: 24px;
+  padding-bottom: 24px;
 }
 
 .hp-logo { 
@@ -162,4 +162,45 @@
   justify-content: center;
   font-size: 12px;
   font-weight: 700;
+}
+
+@media (max-width: 1200px) {
+  .hp-header-inner {
+    padding-top: 16px;
+    padding-bottom: 16px;
+    gap: 16px;
+  }
+  .hp-logo-img {
+    height: 48px;
+  }
+  .hp-nav {
+    gap: 24px;
+  }
+  .hp-nav a {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hp-header-inner {
+    grid-template-columns: 1fr auto;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    gap: 12px;
+  }
+  .hp-nav {
+    display: none;
+  }
+  .hp-logo-img {
+    height: 40px;
+  }
+  .hp-action-btn span {
+    display: none;
+  }
+  .hp-action-btn {
+    padding: 6px;
+  }
+  .hp-action-icon {
+    font-size: 26px;
+  }
 }
