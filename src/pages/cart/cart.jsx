@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { IoTrashOutline, IoArrowBack, IoLockClosedOutline, IoRefreshOutline, IoArrowForward } from "react-icons/io5";
+import { IoTrashOutline, IoArrowBack, IoLockClosedOutline, IoRefreshOutline, IoArrowForward, IoCartOutline } from "react-icons/io5";
 import Header from "../../components/Header";
 import { useCart } from "../../context/CartContext";
 import "./cart.css";
@@ -42,11 +42,13 @@ export default function Cart() {
 
         {cartItems.length === 0 ? (
           <div className="crt-empty">
-            <div className="crt-empty-icon">🛒</div>
+            <div className="crt-empty-icon">
+              <IoCartOutline />
+            </div>
             <h2>Your cart is empty</h2>
             <p>Looks like you haven't added any products to your cart yet.</p>
             <Link to="/skins" className="crt-continue-btn">
-              Explore Skins &amp; Wraps
+              Shop Now
             </Link>
           </div>
         ) : (
@@ -92,7 +94,6 @@ export default function Cart() {
                           <div className="crt-qty-box">
                             <button 
                               onClick={() => updateQuantity(item.cartKey, item.quantity - 1)}
-                              disabled={item.quantity <= 1}
                               className="crt-qty-btn"
                             >
                               −

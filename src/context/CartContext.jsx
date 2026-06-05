@@ -82,7 +82,10 @@ export const CartProvider = ({ children }) => {
   };
 
   const updateQuantity = (cartKey, newQuantity) => {
-    if (newQuantity < 1) return;
+    if (newQuantity <= 0) {
+      removeFromCart(cartKey);
+      return;
+    }
     setCartItems((prevItems) =>
       prevItems.map((item) =>
         item.cartKey === cartKey ? { ...item, quantity: newQuantity } : item

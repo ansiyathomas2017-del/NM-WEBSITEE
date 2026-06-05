@@ -44,14 +44,19 @@
 }
 
 .crt-empty-icon {
-  font-size: 64px;
+  font-size: 96px;
+  color: var(--muted);
   margin-bottom: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .crt-empty h2 {
   font-size: 22px;
   font-weight: 700;
   margin-bottom: 8px;
+  color: var(--ink);
 }
 
 .crt-empty p {

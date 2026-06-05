@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useLocation } from "react-router-dom";
 import { IoSearch, IoPersonCircle, IoCart, IoChevronUp, IoCartOutline, IoCloudUpload, IoCheckmarkCircle } from "react-icons/io5";
 import { useCart } from "../../context/CartContext";
 import "./stickers.css";
@@ -68,7 +69,13 @@ import Header from "../../components/Header";
 
 export default function Stickers() {
   const { addToCart } = useCart();
+  const location = useLocation();
+  const searchQuery = new URLSearchParams(location.search).get("search") || "";
   const [toastMessage, setToastMessage] = useState("");
+  
+  const filteredProducts = products.filter((p) => {
+    return !searchQuery || p.name.toLowerCase().includes(searchQuery.toLowerCase());
+  });
 
   const handleAddToCart = (p) => {
     addToCart({ ...p, title: p.name }, 1, {
@@ -154,7 +161,11 @@ export default function Stickers() {
         <main className="sp-content">
           <div className="sp-toolbar">
             <div className="sp-toolbar-info">
-              Showing <strong>405</strong> Developer &amp; Tech Stickers
+              {searchQuery ? (
+                <>Showing results for "<strong>{searchQuery}</strong>" ({filteredProducts.length} stickers)</>
+              ) : (
+                <>Showing <strong>{filteredProducts.length}</strong> Stickers</>
+              )}
             </div>
             <div className="sp-sort">
               <span>Sort by:</span>
@@ -167,25 +178,31 @@ export default function Stickers() {
             </div>
           </div>
 
-          {/* Grid — first 3 */}
-          <div className="sp-grid">
-            {products.slice(0, 3).map((p) => <ProductCard key={p.id} p={p} onAddToCart={handleAddToCart} />)}
-
-            {/* Custom creator banner */}
-            <div className="sp-banner">
-              <div className="sp-banner-text">
-                <span className="sp-banner-eyebrow">CUSTOM CREATOR</span>
-                <h3>Print Your Own Art.</h3>
-                <p>Upload your designs and we'll turn them into premium die-cut stickers.</p>
-              </div>
-              <button className="sp-upload-btn">
-                <IoCloudUpload /> Upload Design
-              </button>
+          {filteredProducts.length === 0 ? (
+            <div className="sp-no-results" style={{ padding: '48px 0', textAlign: 'center', background: '#f8f9fa', borderRadius: '16px', border: '1px solid #e7e7ea', width: '100%', gridColumn: '1 / -1', marginBottom: '32px' }}>
+              <h3 style={{ fontSize: '20px', marginBottom: '8px', fontWeight: '700', color: '#0c0d10' }}>No stickers found</h3>
+              <p style={{ color: '#6b7280', fontSize: '14px' }}>Try searching for a different keyword or pattern.</p>
             </div>
+          ) : (
+            <div className="sp-grid">
+              {filteredProducts.slice(0, 3).map((p) => <ProductCard key={p.id} p={p} onAddToCart={handleAddToCart} />)}
 
-            {/* Remaining products */}
-            {products.slice(3).map((p) => <ProductCard key={p.id} p={p} onAddToCart={handleAddToCart} />)}
-          </div>
+              {!searchQuery && (
+                <div className="sp-banner">
+                  <div className="sp-banner-text">
+                    <span className="sp-banner-eyebrow">CUSTOM CREATOR</span>
+                    <h3>Print Your Own Art.</h3>
+                    <p>Upload your designs and we'll turn them into premium die-cut stickers.</p>
+                  </div>
+                  <button className="sp-upload-btn">
+                    <IoCloudUpload /> Upload Design
+                  </button>
+                </div>
+              )}
+
+              {filteredProducts.slice(3).map((p) => <ProductCard key={p.id} p={p} onAddToCart={handleAddToCart} />)}
+            </div>
+          )}
 
           <div className="sp-load">
             <button className="sp-load-btn">Load More Stickers</button>

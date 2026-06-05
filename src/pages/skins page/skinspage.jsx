@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { useParams, Link, useNavigate } from "react-router-dom";
+import { useParams, Link, useNavigate, useLocation } from "react-router-dom";
 import { 
   IoSearch, IoPersonCircle, IoCart, IoChevronUp, IoChevronDown, 
   IoStar, IoCartOutline, IoCheckmarkCircle, IoArrowBack, 
@@ -8,6 +8,16 @@ import {
 import Header from "../../components/Header";
 import { useCart } from "../../context/CartContext";
 import "./skinspage.css";
+
+// Import custom skin design images
+import texturedWavesImg from "../../assets/textured_waves_skin.png";
+import galaxyEdgeImg from "../../assets/galaxy_edge_skin.png";
+import theRoarImg from "../../assets/the_roar_skin.png";
+import gtrsCarImg from "../../assets/gtrs_car_skin.png";
+import fragileDesignImg from "../../assets/fragile_design_skin.png";
+import beKindImg from "../../assets/be_kind_skin.png";
+import pinkMonsterImg from "../../assets/pink_monster_skin.png";
+import spiderComicImg from "../../assets/spider_comic_skin.png";
 
 // Product images matching skins page
 const seafoamSkin = "https://i.pinimg.com/736x/1a/47/38/1a4738d7e2ed83f98e823bf22b7a2503.jpg";
@@ -26,214 +36,320 @@ const detail2 = "https://i.pinimg.com/1200x/9b/ef/20/9bef200d1864740abc133df3c17
 const detail3 = "https://i.pinimg.com/1200x/30/1a/12/301a121571a5a6b79145321262bbae8f.jpg"; // bottom ports detailed
 const detailTexture = "https://i.pinimg.com/736x/e4/38/03/e43803bb1d25510695b5c8b64d970832.jpg"; // high-res vinyl detail
 
+const clearTripCase = "https://i.pinimg.com/736x/ff/ff/55/ffff55b0d4bcb546c3a7402949af3f90.jpg";
+const aramidCase = "https://i.pinimg.com/1200x/81/da/75/81da75891cc81951d8bb07553fdae8a0.jpg";
+const ruggedCase = "https://i.pinimg.com/1200x/58/e6/c3/58e6c36b01d8575a15b99ba8f1d19531.jpg";
+const siliconCase = "https://i.pinimg.com/736x/1a/47/38/1a4738d7e2ed83f98e823bf22b7a2503.jpg";
+const ipadCase = "https://i.pinimg.com/736x/f7/8c/86/f78c86d61d7404a1a7b355be7993b033.jpg";
+
 const productsDb = {
   "1": {
     id: 1,
-    title: "iPhone 15 Pro - Seafoam Green Skin",
-    price: 1499,
-    img: seafoamSkin,
-    rating: 4.6,
+    title: "Textured Waves Skin",
+    price: 250,
+    img: texturedWavesImg,
+    rating: 4.8,
     reviews: 712,
     tag: "NEW",
-    desc: "A calming pastel green wrap that brings a soft, organic aesthetic to your iPhone. Crafted with premium 3M vinyl for a flawless, textured finish.",
-    series: "iPhone Series",
-    deviceType: "Mobile"
+    desc: "A calming pastel green wrap with gorgeous waves that brings a soft, organic aesthetic to your device. Crafted with premium 3M vinyl for a flawless, textured finish.",
+    series: "Skins Collection",
+    material: "Premium Matte"
   },
   "2": {
     id: 2,
-    title: "Matte Black Skin",
-    price: 1499,
+    title: "Alpha Skin",
+    price: 250,
     img: matteBlack,
-    rating: 4.8,
-    reviews: 7345,
+    rating: 4.7,
+    reviews: 1342,
     tag: "BESTSELLER",
-    desc: "A stealthy, light-absorbing finish that transforms your device. Engineered with premium 3M vinyl, the Matte Black skin offers zero bulk, ultimate scratch protection, and an ultra-industrial muted aesthetic.",
-    series: "iPhone Series",
-    deviceType: "Mobile"
+    desc: "A stealthy, light-absorbing finish that transforms your device. Engineered with premium 3M vinyl, the Alpha skin offers zero bulk, ultimate scratch protection, and an ultra-industrial muted aesthetic.",
+    series: "Skins Collection",
+    material: "Premium Matte"
   },
   "3": {
     id: 3,
-    title: "Pixel 8 Pro - Coral Matte Skin",
-    price: 1299,
-    img: coralMatte,
+    title: "Galaxy Edge Skin",
+    price: 250,
+    img: galaxyEdgeImg,
     rating: 4.5,
     reviews: 88,
-    desc: "A warm, energetic matte shade that stands out. Provides superior grip and scratch resistance without compromising the Pixel's original thin silhouette.",
-    series: "Pixel Series",
-    deviceType: "Mobile"
+    tag: null,
+    desc: "A warm, energetic matte shade that stands out. Provides superior grip and scratch resistance without compromising your device's original thin silhouette.",
+    series: "Skins Collection",
+    material: "Premium Matte"
   },
   "4": {
     id: 4,
-    title: "MacBook Pro 16\" - Mahogany Wood Skin",
-    price: 2699,
-    img: mahoganyWood,
+    title: "The Roar Skin",
+    price: 250,
+    img: theRoarImg,
     rating: 4.8,
     reviews: 312,
-    desc: "A warm, natural wood grain finish that adds an elegant organic touch. Recreates the feel and warmth of premium mahogany wood wraps.",
-    series: "MacBook Series",
-    deviceType: "Laptop"
+    tag: null,
+    desc: "A bold, powerful design with dynamic textures. Offers flawless protection and maximum scratch resistance.",
+    series: "Skins Collection",
+    material: "Premium Embosed"
   },
   "5": {
     id: 5,
-    title: "Sony A7IV - Brushed Titanium Skin",
-    price: 1899,
-    img: titanium,
+    title: "GTRS Car Skin",
+    price: 250,
+    img: gtrsCarImg,
     rating: 4.7,
     reviews: 154,
-    desc: "A refined, linear brushed metallic wrap that mimics the feel of pure titanium. Sleek, modern, and incredibly durable.",
-    series: "Sony Series",
-    deviceType: "Camera- Body & Lens"
+    tag: null,
+    desc: "A high-performance carbon fiber wrap inspired by motorsport elements. Scratch-proof, fade-resistant, and styled to match performance trims.",
+    series: "Skins Collection",
+    material: "Premium Matte"
   },
   "6": {
     id: 6,
-    title: "PS5 - Cyberpunk Crimson Skin",
-    price: 2499,
-    img: coralMatte,
+    title: "Mustang Racer Skin",
+    price: 250,
+    img: aramidCase,
     rating: 4.9,
     reviews: 420,
-    desc: "An aggressive, cyber-infused crimson finish that elevates your gaming console. Offers flawless heat ventilation and maximum scratch resistance.",
-    series: "PlayStation Series",
-    deviceType: "Gaming Console"
+    tag: "HOT",
+    desc: "An aggressive, racing-infused style that elevates your device. Crafted with premium high-tactility textured materials.",
+    series: "Skins Collection",
+    material: "Premium Embosed"
   },
   "7": {
     id: 7,
-    title: "GoPro Hero 12 - Stealth Black Skin",
-    price: 999,
-    img: matteBlack,
+    title: "Green Mustang Skin",
+    price: 250,
+    img: siliconCase,
     rating: 4.4,
     reviews: 68,
-    desc: "A rugged, waterproof-tested matte black wrap for your GoPro. Provides extra grip during extreme shoots and protects the body from impacts.",
-    series: "GoPro Series",
-    deviceType: "GoPro"
+    tag: null,
+    desc: "A vibrant, sporty design for racing enthusiasts. Provides extra grip and keeps the body clean.",
+    series: "Skins Collection",
+    material: "Plain"
   },
   "8": {
     id: 8,
-    title: "AirPods Pro 2 - Clear Matte Skin",
-    price: 799,
-    img: clearMatte,
+    title: "BMW Edition Skin",
+    price: 250,
+    img: clearTripCase,
     rating: 4.6,
     reviews: 198,
-    desc: "A translucent, frosted matte layer that preserves the AirPods Pro charging case while adding a premium soft-touch texture.",
-    series: "AirPods Series",
-    deviceType: "Buds"
+    tag: null,
+    desc: "A clean and minimalist racing layout that offers premium styling and daily scratch protection.",
+    series: "Skins Collection",
+    material: "Transparent"
   },
   "9": {
     id: 9,
-    title: "Tesla Model Y - Carbon Key Skin",
-    price: 699,
-    img: carbonFiber,
+    title: "Two Dimension Skin",
+    price: 250,
+    img: detail1,
     rating: 4.5,
     reviews: 74,
-    desc: "A high-performance carbon fiber keycard wrap for your Tesla. Scratch-proof, fade-resistant, and styled to match performance trims.",
-    series: "Tesla Series",
-    deviceType: "Car Keys"
+    tag: null,
+    desc: "A comic-inspired two-dimensional design that adds an eye-catching illustration style to your hardware.",
+    series: "Skins Collection",
+    material: "Premium Embosed"
   },
   "10": {
     id: 10,
-    title: "Anker 65W Charger - Retro Skin",
-    price: 599,
-    img: honeycomb,
+    title: "Fragile Design Skin",
+    price: 250,
+    img: fragileDesignImg,
     rating: 4.3,
     reviews: 52,
-    desc: "A geometric honeycomb pattern for your Anker fast charger. Provides heat dissipation assistance and stylistic desktop integration.",
-    series: "Anker Series",
-    deviceType: "Chargers"
+    tag: null,
+    desc: "A playful, modern industrial warning label style that offers unique hardware vibes.",
+    series: "Skins Collection",
+    material: "Plain"
   },
   "11": {
     id: 11,
-    title: "DJI Mini 4 Pro - Sunset Skin",
-    price: 1999,
-    img: coralMatte,
+    title: "Be Kind Skin",
+    price: 250,
+    img: beKindImg,
     rating: 4.7,
     reviews: 89,
-    desc: "A warm sunset-orange wrap for your drone, maximizing visibility in the sky while defending body arms from dust and brush scratches.",
-    series: "DJI Series",
-    deviceType: "Drone"
+    tag: null,
+    desc: "A warm and inviting message-based custom layout that brightens up any piece of tech.",
+    series: "Skins Collection",
+    material: "Premium Matte"
   },
   "12": {
     id: 12,
-    title: "DJI Osmo Mobile 6 - Cement Skin",
-    price: 1199,
-    img: concrete,
+    title: "Pink Monster Skin",
+    price: 250,
+    img: pinkMonsterImg,
     rating: 4.5,
     reviews: 43,
-    desc: "An architectural cement-gray skin designed for daily gimbal handling. Textured for sweat-resistance and scratch defense.",
-    series: "DJI Series",
-    deviceType: "Gimbal"
+    tag: null,
+    desc: "A vibrant monster graphic print that makes your device pop with fun personality.",
+    series: "Skins Collection",
+    material: "Plain"
   },
   "13": {
     id: 13,
-    title: "Godox V1 Flash - Matte Black Skin",
-    price: 899,
-    img: matteBlack,
+    title: "Ray of Hope Skin",
+    price: 250,
+    img: concrete,
     rating: 4.2,
     reviews: 31,
-    desc: "A premium matte black styling wrap for your professional flash unit. Anti-glare and scratch-proof.",
-    series: "Godox Series",
-    deviceType: "Flash"
+    tag: null,
+    desc: "A minimal typographic skin offering high-res aesthetics and excellent daily scratch guard.",
+    series: "Skins Collection",
+    material: "Premium Matte"
   },
   "14": {
     id: 14,
-    title: "Nothing Phone (2) - Clear Skin",
-    price: 1299,
-    img: clearMatte,
+    title: "Lion Pride Skin",
+    price: 250,
+    img: detail2,
     rating: 4.6,
     reviews: 178,
-    desc: "A translucent, frosted matte layer that preserves the Nothing Phone's glyphs while adding a premium soft-touch texture.",
-    series: "Nothing Series",
-    deviceType: "Mobile"
+    tag: null,
+    desc: "A majestic vector artwork featuring a lion design that exudes premium craftsmanship.",
+    series: "Skins Collection",
+    material: "Transparent"
   },
   "15": {
     id: 15,
-    title: "MacBook Air M2 - Carbon Fiber Skin",
-    price: 2499,
-    img: carbonFiber,
+    title: "Liquid Glossy Skin",
+    price: 250,
+    img: clearMatte,
     rating: 4.7,
     reviews: 215,
-    desc: "A deep, high-tech carbon texture that catches the light. Gives your MacBook Air an aggressive, premium-motorsport texture.",
-    series: "MacBook Series",
-    deviceType: "Laptop"
+    tag: null,
+    desc: "A wavy, fluid chrome design that creates stunning illusions under direct lighting.",
+    series: "Skins Collection",
+    material: "Premium Embosed"
   },
   "16": {
     id: 16,
-    title: "Nintendo Switch - Joycon Pastel Skin",
-    price: 1399,
-    img: seafoamSkin,
+    title: "Bruce Lee Inspired Edition Skin",
+    price: 250,
+    img: ruggedCase,
     rating: 4.5,
     reviews: 124,
-    desc: "Soft pastel seafoam wrap for your Nintendo Switch. Re-imagines the console with a clean, relaxing style.",
-    series: "Nintendo Series",
-    deviceType: "Gaming Console"
+    tag: null,
+    desc: "A legendary yellow/black layout celebrating the philosophy and form of martial arts.",
+    series: "Skins Collection",
+    material: "Plain"
   },
   "17": {
     id: 17,
-    title: "Sony WF-1000XM5 - Clear Gold Skin",
-    price: 899,
-    img: clearMatte,
+    title: "Everything Circuit Edition Skin",
+    price: 250,
+    img: ipadCase,
     rating: 4.4,
     reviews: 58,
-    desc: "Frosted gold translucent skin for your Sony wireless earbud case.",
-    series: "Sony Series",
-    deviceType: "Buds"
+    tag: null,
+    desc: "A complex schematic blueprint that shows the internal layouts and electronic pathways.",
+    series: "Skins Collection",
+    material: "Transparent"
   },
   "18": {
     id: 18,
-    title: "iPhone 14 - Honeycomb Pattern",
-    price: 1299,
+    title: "Concept One Skin",
+    price: 250,
     img: honeycomb,
     rating: 4.5,
     reviews: 289,
-    desc: "A technical geometric pattern with structural depth. Offers a highly tactile grip and premium design styling.",
-    series: "iPhone Series",
-    deviceType: "Mobile"
+    tag: null,
+    desc: "A futuristic grid pattern with structural depth. Offers a highly tactile grip and premium style.",
+    series: "Skins Collection",
+    material: "Premium Embosed"
+  },
+  "19": {
+    id: 19,
+    title: "M Sports Skin",
+    price: 250,
+    img: titanium,
+    rating: 4.6,
+    reviews: 155,
+    tag: "NEW",
+    desc: "A dynamic sports design featuring classic tri-color styling stripes and carbon backing.",
+    series: "Skins Collection",
+    material: "Premium Matte"
+  },
+  "20": {
+    id: 20,
+    title: "Metrical Topographic Map Skin",
+    price: 250,
+    img: concrete,
+    rating: 4.7,
+    reviews: 192,
+    tag: null,
+    desc: "Clean geographical contour maps printed on ultra-durable matte materials.",
+    series: "Skins Collection",
+    material: "Plain"
+  },
+  "21": {
+    id: 21,
+    title: "Sports Edition Skin",
+    price: 250,
+    img: ruggedCase,
+    rating: 4.6,
+    reviews: 112,
+    tag: null,
+    desc: "A heavy-duty theme for sports fans, featuring modern styling accents and a soft-grip finish.",
+    series: "Skins Collection",
+    material: "Premium Matte"
+  },
+  "22": {
+    id: 22,
+    title: "Rider - Custom Name Skins",
+    price: 275,
+    img: aramidCase,
+    rating: 4.8,
+    reviews: 210,
+    tag: "HOT",
+    desc: "A customizable wrap where you can add your own racing number or custom name tag overlay.",
+    series: "Skins Collection",
+    material: "Premium Embosed"
+  },
+  "23": {
+    id: 23,
+    title: "Formula Fans Special Edition Skin",
+    price: 300,
+    img: carbonFiber,
+    rating: 4.9,
+    reviews: 320,
+    tag: "HOT",
+    desc: "A high-performance limited carbon wrap commemorating motorsport tracks around the world.",
+    series: "Skins Collection",
+    material: "Premium Embosed"
+  },
+  "24": {
+    id: 24,
+    title: "Spider Comic Edition Skin",
+    price: 299,
+    img: spiderComicImg,
+    rating: 4.9,
+    reviews: 245,
+    tag: "HOT",
+    desc: "A bold comic-book halftone illustration of Spider-Man printed on premium textured vinyl. Detailed ink lines, dot-shading, and vibrant red-blue tones bring your device to life with superhero energy.",
+    series: "Skins Collection",
+    material: "Premium Embosed"
+  },
+  "25": {
+    id: 25,
+    title: "Artificial Intelligence Skin",
+    price: 250,
+    img: clearMatte,
+    rating: 4.6,
+    reviews: 130,
+    tag: null,
+    desc: "Neural network designs and glowing motherboard nodes printed on premium frosted vinyl.",
+    series: "Skins Collection",
+    material: "Transparent"
   }
 };
 
 const similarSkins = [
-  { id: 1, title: "iPhone 15 Pro - Seafoam Green Skin", price: "₹1,499", img: seafoamSkin, rating: 4.6, reviews: 712, tag: "NEW" },
-  { id: 5, title: "MacBook Air M2 - Peanut Wood Skin", price: "₹2,499", img: mahoganyWood, rating: 4.3, reviews: 312 },
-  { id: 8, title: "iPad Air 5 - Abstract Mint Skin", price: "₹1,999", img: clearMatte, rating: 4.5, reviews: 142 },
-  { id: 9, title: "Sony XVV - Matte Black Skin", price: "₹1,299", img: titanium, rating: 4.2, reviews: 88 }
+  { id: 1, title: "Textured Waves Skin", price: "₹250", img: texturedWavesImg, rating: 4.8, reviews: 712, tag: "NEW" },
+  { id: 2, title: "Alpha Skin", price: "₹250", img: matteBlack, rating: 4.7, reviews: 1342, tag: "BESTSELLER" },
+  { id: 3, title: "Galaxy Edge Skin", price: "₹250", img: galaxyEdgeImg, rating: 4.5, reviews: 88 },
+  { id: 5, title: "GTRS Car Skin", price: "₹250", img: gtrsCarImg, rating: 4.7, reviews: 154 }
 ];
 
 const bestSellers = [
@@ -264,51 +380,67 @@ const initialReviews = [
   }
 ];
 
-const deviceBrandsAndModels = {
-  "Mobile": {
-    "Apple": ["iPhone 15 Pro Max", "iPhone 15 Pro", "iPhone 15", "iPhone 14 Pro Max", "iPhone 14", "iPhone 13"],
-    "Samsung": ["Galaxy S24 Ultra", "Galaxy S24+", "Galaxy S24", "Galaxy S23 Ultra", "Galaxy Z Fold 5", "Galaxy Z Flip 5"],
-    "Google": ["Pixel 8 Pro", "Pixel 8", "Pixel 7 Pro", "Pixel 7a"],
-    "OnePlus": ["OnePlus 12", "OnePlus 12R", "OnePlus 11"],
-    "Xiaomi": ["Xiaomi 14 Ultra", "Xiaomi 14"],
-    "Vivo": ["Vivo X100 Pro", "Vivo V30 Pro", "Vivo Y33t"]
-  },
-  "Laptop": {
-    "Apple": ["MacBook Pro 16\"", "MacBook Pro 14\"", "MacBook Air M2 (13-inch)"],
-    "Dell": ["XPS 15", "XPS 13"],
-    "Lenovo": ["ThinkPad X1 Carbon", "Legion Pro 7i"]
-  },
-  "Camera- Body & Lens": {
-    "Sony": ["Sony A7IV", "Sony FE 24-70mm f/2.8 GM II"],
-    "Canon": ["Canon EOS R5", "Canon RF 24-70mm f/2.8L"]
-  },
-  "Gaming Console": {
-    "Sony": ["PlayStation 5 (Disc)", "PlayStation 5 Slim", "PlayStation 4 Pro"],
-    "Microsoft": ["Xbox Series X", "Xbox Series S"],
-    "Nintendo": ["Nintendo Switch OLED", "Nintendo Switch"]
-  },
-  "GoPro": {
-    "GoPro": ["GoPro Hero 12 Black", "GoPro Hero 11 Black"]
-  },
-  "Buds": {
-    "Apple": ["AirPods Pro 2", "AirPods Max"],
-    "Sony": ["WF-1000XM5", "WH-1000XM4"]
-  },
-  "Car Keys": {
-    "Tesla": ["Model Y Keycard", "Model 3 Keycard"]
-  },
-  "Chargers": {
-    "Anker": ["Anker Prime 65W GaN", "Anker Nano II 30W"],
-    "Apple": ["Apple 20W USB-C"]
-  },
-  "Drone": {
-    "DJI": ["DJI Mini 4 Pro", "DJI Air 3"]
-  },
-  "Gimbal": {
-    "DJI": ["DJI Osmo Mobile 6", "DJI Pocket 3"]
-  },
-  "Flash": {
-    "Godox": ["Godox V1 Flash", "Godox V860III"]
+const brandModelsMap = {
+  "Apple": ["iPhone 15 Pro Max", "iPhone 15 Pro", "iPhone 15 Plus", "iPhone 15", "iPhone 14 Pro Max", "iPhone 14 Pro", "iPhone 14 Plus", "iPhone 14", "iPhone 13 Pro Max", "iPhone 13 Pro", "iPhone 13", "MacBook Pro 16\"", "MacBook Pro 14\"", "MacBook Air M2", "AirPods Pro 2", "AirPods Max"],
+  "OnePlus": ["OnePlus 12", "OnePlus 12R", "OnePlus 11", "OnePlus 11R", "OnePlus 10 Pro", "OnePlus Nord CE 4", "OnePlus Nord 3", "OnePlus Open"],
+  "Samsung": ["Galaxy S24 Ultra", "Galaxy S24+", "Galaxy S24", "Galaxy S23 Ultra", "Galaxy S23+", "Galaxy S23", "Galaxy S22 Ultra", "Galaxy Z Fold 5", "Galaxy Z Flip 5", "Galaxy A55 5G", "Galaxy A35 5G"],
+  "Nothing Phone": ["Nothing Phone (2)", "Nothing Phone (1)", "Nothing Phone (2a)"],
+  "Realme": ["Realme GT 6", "Realme GT 6T", "Realme 12 Pro+ 5G", "Realme 12+ 5G", "Realme Narzo 70 Pro", "Realme 11 Pro+"],
+  "Poco": ["Poco F6 5G", "Poco X6 Pro 5G", "Poco M6 Pro 5G", "Poco F5 5G", "Poco C65"],
+  "Xiaomi Redmi": ["Redmi Note 13 Pro+ 5G", "Redmi Note 13 Pro", "Redmi Note 13 5G", "Xiaomi 14 Ultra", "Xiaomi 14", "Redmi 12 5G"],
+  "Oppo": ["Oppo Find X7 Ultra", "Oppo Reno 11 Pro 5G", "Oppo Reno 11 5G", "Oppo F25 Pro 5G", "Oppo A78"],
+  "Vivo": ["Vivo X100 Pro", "Vivo V30 Pro", "Vivo V30", "Vivo T3 5G", "Vivo Y200 5G"],
+  "IQOO": ["iQOO 12 5G", "iQOO Neo 9 Pro", "iQOO Z9 5G", "iQOO Z9x 5G", "iQOO 11 Pro"],
+  "Asus": ["ROG Phone 8 Pro", "ROG Phone 8", "ROG Phone 7 Ultimate", "ROG Phone 6", "Zenfone 10", "Zenfone 9"],
+  "Google": ["Pixel 8 Pro", "Pixel 8", "Pixel 8a", "Pixel 7 Pro", "Pixel 7", "Pixel 7a", "Pixel 6a"],
+  "Huawei Honor": ["Honor Magic 6 Pro", "Honor 90", "Honor X9b 5G", "Honor Choice Smartwatch"],
+  "Motorola": ["Motorola Edge 50 Ultra", "Motorola Edge 50 Pro", "Motorola Edge 50 Fusion", "Motorola Edge 40 Neo", "Motorola Moto G85 5G", "Motorola Moto G64 5G", "Motorola Razr 50 Ultra"],
+  "Nokia": ["Nokia XR21", "Nokia G42 5G", "Nokia X30 5G", "Nokia 2660 Flip", "Nokia 5710 XpressAudio"],
+  "Blackberry": ["BlackBerry Key2", "BlackBerry KeyOne", "BlackBerry Motion", "BlackBerry Evolve X"],
+  "10. or G": ["10.or G", "10.or D", "10.or E", "10.or G2"],
+  "Infinix": ["Infinix GT 20 Pro", "Infinix Note 40 Pro+ 5G", "Infinix Note 40 Pro", "Infinix Zero 30 5G", "Infinix Smart 8"],
+  "Lenovo": ["Legion Y70", "Legion Phone Duel 2", "Lenovo K14 Plus", "ThinkPad X1 Carbon"],
+  "LG": ["LG Wing", "LG Velvet", "LG V60 ThinQ 5G", "LG G8X ThinQ"],
+  "Micromax": ["Micromax IN Note 2", "Micromax IN 2c", "Micromax IN Note 1", "Micromax IN 1b"],
+  "Tecno": ["Tecno Camon 30 Premier 5G", "Tecno Camon 30 5G", "Tecno Pova 6 Pro 5G", "Tecno Phantom V Fold", "Tecno Phantom V Flip"],
+  "Lava": ["Lava Agni 2 5G", "Lava Blaze Curve 5G", "Lava Yuva 3 Pro", "Lava O2", "Lava Storm 5G"],
+  "Sony": ["Sony A7IV", "Sony FE 24-70mm f/2.8 GM II", "PlayStation 5 (Disc)", "PlayStation 5 Slim", "PlayStation 4 Pro", "WF-1000XM5", "WH-1000XM4"],
+  "Dell": ["XPS 15", "XPS 13"],
+  "Microsoft": ["Xbox Series X", "Xbox Series S"],
+  "Nintendo": ["Nintendo Switch OLED", "Nintendo Switch"],
+  "Tesla": ["Model Y Keycard", "Model 3 Keycard"],
+  "Anker": ["Anker Prime 65W GaN", "Anker Nano II 30W", "Apple 20W USB-C"],
+  "DJI": ["DJI Mini 4 Pro", "DJI Air 3", "DJI Osmo Mobile 6", "DJI Pocket 3"],
+  "Godox": ["Godox V1 Flash", "Godox V860III"],
+  "GoPro": ["GoPro Hero 12 Black", "GoPro Hero 11 Black"]
+};
+
+
+const resolveDeviceDetails = (cat) => {
+  switch (cat) {
+    case "Laptop":
+      return { brand: "Apple", model: "MacBook Pro 16\"" };
+    case "Camera- Body & Lens":
+      return { brand: "Sony", model: "Sony A7IV" };
+    case "Gaming Console":
+      return { brand: "Sony", model: "PlayStation 5 (Disc)" };
+    case "GoPro":
+      return { brand: "GoPro", model: "GoPro Hero 12 Black" };
+    case "Buds":
+      return { brand: "Apple", model: "AirPods Pro 2" };
+    case "Car Keys":
+      return { brand: "Tesla", model: "Model Y Keycard" };
+    case "Chargers":
+      return { brand: "Anker", model: "Anker Prime 65W GaN" };
+    case "Drone":
+      return { brand: "DJI", model: "DJI Mini 4 Pro" };
+    case "Gimbal":
+      return { brand: "DJI", model: "DJI Osmo Mobile 6" };
+    case "Flash":
+      return { brand: "Godox", model: "Godox V1 Flash" };
+    case "Mobile":
+    default:
+      return { brand: "Apple", model: "iPhone 15 Pro" };
   }
 };
 
@@ -316,6 +448,8 @@ export default function SkinDetailPage() {
   const { id } = useParams();
   const navigate = useNavigate();
   const { addToCart } = useCart();
+  const location = useLocation();
+  const categoryParam = new URLSearchParams(location.search).get("category") || "Mobile";
   
   // Default to Matte Black (id 2) if not found
   const product = productsDb[id] || productsDb["2"];
@@ -326,6 +460,8 @@ export default function SkinDetailPage() {
   const [quantity, setQuantity] = useState(1);
   const [selectedBrand, setSelectedBrand] = useState("");
   const [selectedModel, setSelectedModel] = useState("");
+  const [isCustomModel, setIsCustomModel] = useState(false);
+  const [customModelText, setCustomModelText] = useState("");
   const [writeReviewOpen, setWriteReviewOpen] = useState(false);
   const [reviewsList, setReviewsList] = useState(initialReviews);
   const [toastMessage, setToastMessage] = useState("");
@@ -344,36 +480,8 @@ export default function SkinDetailPage() {
     detail3
   ];
 
-  const getInitialBrandAndModel = (prod) => {
-    const devType = prod.deviceType || "Mobile";
-    const brandsForDevice = deviceBrandsAndModels[devType] || deviceBrandsAndModels["Mobile"];
-    const brandNames = Object.keys(brandsForDevice);
-    
-    let brand = brandNames[0];
-    for (const b of brandNames) {
-      if (prod.title.toLowerCase().includes(b.toLowerCase()) || 
-          (b === "Apple" && prod.title.toLowerCase().includes("iphone")) ||
-          (b === "Apple" && prod.title.toLowerCase().includes("macbook")) ||
-          (b === "Sony" && prod.title.toLowerCase().includes("ps5"))) {
-        brand = b;
-        break;
-      }
-    }
-    
-    const models = brandsForDevice[brand] || [];
-    let model = models[0] || "";
-    for (const m of models) {
-      if (prod.title.toLowerCase().includes(m.toLowerCase()) || 
-          (prod.title.toLowerCase().includes("iphone 15 pro") && m === "iPhone 15 Pro") ||
-          (prod.title.toLowerCase().includes("iphone 14") && m === "iPhone 14") ||
-          (prod.title.toLowerCase().includes("iphone 13") && m === "iPhone 13") ||
-          (prod.title.toLowerCase().includes("y33t") && m === "Vivo Y33t")) {
-        model = m;
-        break;
-      }
-    }
-    
-    return { brand, model };
+  const getInitialBrandAndModel = (category) => {
+    return resolveDeviceDetails(category);
   };
 
   useEffect(() => {
@@ -382,19 +490,53 @@ export default function SkinDetailPage() {
     setCoverage("full");
     setQuantity(1);
     
-    const { brand, model } = getInitialBrandAndModel(product);
+    const { brand, model } = getInitialBrandAndModel(categoryParam);
     setSelectedBrand(brand);
-    setSelectedModel(model);
+    
+    if (brand && brandModelsMap[brand]) {
+      const modelsList = brandModelsMap[brand];
+      if (modelsList.includes(model)) {
+        setSelectedModel(model);
+        setIsCustomModel(false);
+        setCustomModelText("");
+      } else {
+        setSelectedModel(model);
+        setIsCustomModel(true);
+        setCustomModelText(model);
+      }
+    } else {
+      setSelectedModel(model);
+      setIsCustomModel(true);
+      setCustomModelText(model);
+    }
     
     window.scrollTo(0, 0);
-  }, [id, product]);
+  }, [id, product, categoryParam]);
 
-  const handleBrandChange = (brandName) => {
-    setSelectedBrand(brandName);
-    const devType = product.deviceType || "Mobile";
-    const brandsForDevice = deviceBrandsAndModels[devType] || deviceBrandsAndModels["Mobile"];
-    const models = brandsForDevice[brandName] || [];
-    setSelectedModel(models[0] || "");
+  const handleBrandChange = (brand) => {
+    setSelectedBrand(brand);
+    setIsCustomModel(false);
+    setCustomModelText("");
+    if (brand && brandModelsMap[brand] && brandModelsMap[brand].length > 0) {
+      setSelectedModel(brandModelsMap[brand][0]);
+    } else {
+      setSelectedModel("");
+    }
+  };
+
+  const handleModelChange = (model) => {
+    if (model === "Custom") {
+      setIsCustomModel(true);
+      setSelectedModel("");
+    } else {
+      setIsCustomModel(false);
+      setSelectedModel(model);
+    }
+  };
+
+  const handleCustomModelTextChange = (text) => {
+    setCustomModelText(text);
+    setSelectedModel(text);
   };
 
   const handleQtyChange = (val) => {
@@ -410,6 +552,14 @@ export default function SkinDetailPage() {
   };
 
   const handleAddToCart = () => {
+    if (!selectedBrand) {
+      alert("Please select a Device Brand (Important)");
+      return;
+    }
+    if (!selectedModel || selectedModel.trim() === "") {
+      alert("Please select or enter a Device Model (Important)");
+      return;
+    }
     const finalPrice = calculateTotalPrice();
     addToCart(product, quantity, {
       brand: selectedBrand,
@@ -521,55 +671,66 @@ export default function SkinDetailPage() {
 
             <p className="spd-description">{product.desc}</p>
 
-            {/* Device Selector */}
-            {(() => {
-              const devType = product.deviceType || "Mobile";
-              const brandsForDevice = deviceBrandsAndModels[devType] || deviceBrandsAndModels["Mobile"];
-              const brandNames = Object.keys(brandsForDevice);
-              const modelsForSelectedBrand = brandsForDevice[selectedBrand] || [];
-              return (
-                <>
-                  {/* Brand Selector */}
-                  <div className="spd-config-item" style={{ marginBottom: '16px' }}>
-                    <div className="spd-config-header">
-                      <label className="spd-config-label">Select Brand</label>
-                    </div>
-                    <div className="spd-select-wrapper">
-                      <select 
-                        value={selectedBrand} 
-                        onChange={(e) => handleBrandChange(e.target.value)}
-                        className="spd-select"
-                      >
-                        {brandNames.map((b) => (
-                          <option key={b} value={b}>{b}</option>
-                        ))}
-                      </select>
-                      <IoChevronDown className="spd-select-icon" />
-                    </div>
-                  </div>
+            {/* Device Brand & Model Selectors */}
+            <div className="spd-config-item">
+              <label className="spd-config-label">
+                Device Brand <span className="spd-important-star">*</span>
+              </label>
+              <div className="spd-select-wrapper" style={{ marginTop: '8px' }}>
+                <select 
+                  className="spd-select"
+                  value={selectedBrand}
+                  onChange={(e) => handleBrandChange(e.target.value)}
+                  required
+                >
+                  <option value="">-- Please select --</option>
+                  {Object.keys(brandModelsMap).map((brand) => (
+                    <option key={brand} value={brand}>{brand}</option>
+                  ))}
+                </select>
+                <IoChevronDown className="spd-select-icon" />
+              </div>
+            </div>
 
-                  {/* Model Selector */}
-                  <div className="spd-config-item">
-                    <div className="spd-config-header">
-                      <label className="spd-config-label">Select Model</label>
-                      <a href="#find-device" className="spd-find-link" onClick={(e) => { e.preventDefault(); alert("Find device guide coming soon!"); }}>Find my device</a>
-                    </div>
-                    <div className="spd-select-wrapper">
-                      <select 
-                        value={selectedModel} 
-                        onChange={(e) => setSelectedModel(e.target.value)}
-                        className="spd-select"
-                      >
-                        {modelsForSelectedBrand.map((m) => (
-                          <option key={m} value={m}>{m}</option>
-                        ))}
-                      </select>
-                      <IoChevronDown className="spd-select-icon" />
-                    </div>
-                  </div>
-                </>
-              );
-            })()}
+            <div className="spd-config-item">
+              <label className="spd-config-label">
+                Device Model <span className="spd-important-star">*</span>
+              </label>
+              <div className="spd-select-wrapper" style={{ marginTop: '8px' }}>
+                <select
+                  className="spd-select"
+                  value={isCustomModel ? "Custom" : selectedModel}
+                  onChange={(e) => handleModelChange(e.target.value)}
+                  required
+                  disabled={!selectedBrand}
+                >
+                  <option value="">-- Please select --</option>
+                  {selectedBrand && brandModelsMap[selectedBrand]?.map((model) => (
+                    <option key={model} value={model}>{model}</option>
+                  ))}
+                  {selectedBrand && <option value="Custom">Other (Specify below)</option>}
+                </select>
+                <IoChevronDown className="spd-select-icon" />
+              </div>
+            </div>
+
+            {isCustomModel && (
+              <div className="spd-config-item spd-fade-in">
+                <label className="spd-config-label">
+                  Specify Model <span className="spd-important-star">*</span>
+                </label>
+                <input
+                  type="text"
+                  className="spd-device-input"
+                  style={{ marginTop: '8px' }}
+                  placeholder="e.g. Redmi Note 12 Pro"
+                  value={customModelText}
+                  onChange={(e) => handleCustomModelTextChange(e.target.value)}
+                  required
+                />
+              </div>
+            )}
+
 
             {/* Coverage Selector */}
             <div className="spd-config-item">
@@ -846,7 +1007,7 @@ export default function SkinDetailPage() {
           
           <div className="spd-shelf-grid">
             {similarSkins.map((p) => (
-              <div className="spd-shelf-card" key={p.id} onClick={() => navigate(`/skins/${p.id}`)}>
+              <div className="spd-shelf-card" key={p.id} onClick={() => navigate(`/skins/${p.id}?category=${categoryParam}`)}>
                 <div className="spd-shelf-media">
                   {p.tag && <span className="spd-shelf-tag">{p.tag}</span>}
                   <img src={p.img} alt={p.title} />
@@ -857,7 +1018,7 @@ export default function SkinDetailPage() {
                   <div className="spd-shelf-price">{p.price}</div>
                   <button className="spd-shelf-btn" onClick={(e) => { 
                     e.stopPropagation(); 
-                    addToCart({ ...p, price: p.price.replace(/[^\d]/g, "") }, 1, { type: 'skin', brand: 'Apple', model: 'iPhone 15 Pro', coverage: 'standard' });
+                    addToCart({ ...p, price: p.price.replace(/[^\d]/g, "") }, 1, { type: 'skin', brand: selectedBrand, model: selectedModel, coverage: 'standard' });
                     setToastMessage(`Added ${p.title} to cart!`);
                     setTimeout(() => setToastMessage(""), 3000);
                   }}>
