@@ -3,6 +3,7 @@ import HomePage from "./pages/homepage/HomePage";
 import Skins from "./pages/skins/skins";
 import Stickers from "./pages/stickers/stickers";
 import Cases from "./pages/cases1/cases1";
+import ScreenProtectors from "./pages/screenprotectors/screenprotectors";
 import CategoriesOverview from "./pages/homepage/CategoriesOverview";
 import SkinDetailPage from "./pages/skins page/skinspage";
 import SignIn from "./pages/signin/signin";
@@ -22,6 +23,7 @@ function App() {
         <Route path="/skins/:id" element={<SkinDetailPage />} />
         <Route path="/stickers" element={<Stickers />} />
         <Route path="/cases" element={<Cases />} />
+        <Route path="/screenprotectors" element={<ScreenProtectors />} />
         <Route path="/signin" element={<SignIn />} />
         <Route path="/signup" element={<SignUp />} />
         <Route path="/cart" element={<Cart />} />
