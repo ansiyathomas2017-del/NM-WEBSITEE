@@ -277,7 +277,7 @@ export default function Header() {
               <Link to="/" className={currentPath === "/" ? "hp-nav-active" : ""}>Home</Link>
               <Link to="/skins" className={currentPath === "/skins" ? "hp-nav-active" : ""}>Skins</Link>
               <Link to="/cases" className={currentPath === "/cases" ? "hp-nav-active" : ""}>Cases</Link>
-              <Link to="/screen-protectors" className={currentPath === "/screen-protectors" ? "hp-nav-active" : ""}>Screen Protectors</Link>
+              <Link to="/screenprotectors" className={currentPath === "/screenprotectors" ? "hp-nav-active" : ""}>Screen Protectors</Link>
               <Link to="/accessories" className={currentPath === "/accessories" ? "hp-nav-active" : ""}>Accessories</Link>
             </nav>
             <div className="hp-header-actions">
