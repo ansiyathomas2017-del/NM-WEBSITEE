@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { IoSearch, IoPersonCircle, IoCart, IoChevronUp, IoChevronDown, IoStar, IoCartOutline, IoCheckmarkCircle } from "react-icons/io5";
 import { useCart } from "../../context/CartContext";
 import "./skins.css";
@@ -132,6 +132,7 @@ import Header from "../../components/Header";
 export default function SkinsPage() {
   const { addToCart } = useCart();
   const location = useLocation();
+  const navigate = useNavigate();
   const searchQuery = new URLSearchParams(location.search).get("search") || "";
 
   const [toastMessage, setToastMessage] = useState("");
@@ -357,7 +358,13 @@ export default function SkinsPage() {
               <button 
                 className="sk-load-btn" 
                 style={{ marginTop: '16px', padding: '10px 24px', fontSize: '13px', cursor: 'pointer' }}
-                onClick={() => { setSelectedDevices([]); setSelectedMaterials([]); }}
+                onClick={() => { 
+                  setSelectedDevices([]); 
+                  setSelectedMaterials([]); 
+                  if (searchQuery) {
+                    navigate(location.pathname);
+                  }
+                }}
               >
                 Reset Filters
               </button>
