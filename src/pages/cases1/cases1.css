@@ -197,6 +197,25 @@
 .cs-filter-head h4 { font-size: 14px; font-weight: 700; }
 .cs-caret { font-size: 14px; color: var(--muted); }
 
+.cs-filter-list,
+.cs-chip-group {
+  transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease, margin-bottom 0.3s ease;
+}
+
+.cs-filter-closed {
+  max-height: 0 !important;
+  opacity: 0 !important;
+  overflow: hidden !important;
+  margin-bottom: 0 !important;
+  pointer-events: none;
+}
+
+.cs-filter-open {
+  max-height: 500px !important;
+  opacity: 1 !important;
+  overflow: visible !important;
+}
+
 .cs-filter-list { display: flex; flex-direction: column; gap: 12px; }
 .cs-filter-item {
   display: flex; align-items: center; justify-content: space-between;
@@ -218,6 +237,7 @@
 }
 .cs-chip:hover { border-color: var(--accent); color: var(--accent); }
 .cs-chip-active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
 
 /* ── Toolbar ── */
 .cs-toolbar {
