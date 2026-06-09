@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import { useLocation, Link } from "react-router-dom";
-import { IoSearch, IoPersonCircle, IoCart, IoChevronUp, IoChevronDown, IoCartOutline, IoOptions, IoCheckmarkCircle } from "react-icons/io5";
+import { useLocation, useNavigate, Link } from "react-router-dom";
+import { IoSearch, IoPersonCircle, IoCart, IoChevronUp, IoChevronDown, IoCartOutline, IoOptions, IoCheckmarkCircle, IoPhonePortraitOutline, IoClose } from "react-icons/io5";
 import { useCart } from "../../context/CartContext";
 import "./cases1.css";
 
@@ -40,6 +40,18 @@ const caseTypes = [
 const compatibilityOptions = [
   "iPhone 15", "iPhone 14", "Galaxy S24", "MacBook Pro", "MacBook Air", "Dell XPS 13", "Lenovo ThinkPad", "HP Spectre"
 ];
+
+// Brand → Model mapping for device selection
+const brandModels = {
+  "Apple": ["iPhone 15", "iPhone 15 Plus", "iPhone 14", "iPhone 13", "MacBook Pro", "MacBook Air"],
+  "Samsung": ["Galaxy S24", "Galaxy S23", "Galaxy Z Fold 5", "Galaxy Z Flip 5"],
+  "Dell": ["XPS 13", "XPS 15", "Inspiron 14"],
+  "Lenovo": ["ThinkPad X1", "IdeaPad Slim 5", "Legion 5"],
+  "HP": ["Spectre x360", "Pavilion 15", "Envy 14"],
+  "OnePlus": ["OnePlus 12", "OnePlus 11", "OnePlus Nord 3"],
+  "Google": ["Pixel 8 Pro", "Pixel 8", "Pixel 7a"],
+  "Xiaomi": ["Xiaomi 14", "Redmi Note 13 Pro", "POCO F5"],
+};
 
 const products = [
   { id: 1, title: "iPhone 15 Pro – Clear Grip Case", price: "₹1,599", img: imgClearGripPhone, rating: 4.8, reviews: 924, tag: "BESTSELLER", category: "Mobiles", caseType: "Clear / Transparent", material: "Polycarbonate", compatibility: "iPhone 15" },
@@ -101,8 +113,14 @@ import Header from "../../components/Header";
 export default function Cases() {
   const { addToCart } = useCart();
   const location = useLocation();
+  const navigate = useNavigate();
   const searchQuery = new URLSearchParams(location.search).get("search") || "";
   const [toastMessage, setToastMessage] = useState("");
+
+  // Device selector state
+  const [selectedBrand, setSelectedBrand] = useState("");
+  const [selectedModel, setSelectedModel] = useState("");
+  const [deviceConfirmed, setDeviceConfirmed] = useState(false);
   
   // State for selected category filtering (empty by default to show all)
   const [selectedCategories, setSelectedCategories] = useState([]);
@@ -117,6 +135,28 @@ export default function Cases() {
   const [materialOpen, setMaterialOpen] = useState(true);
   const [compatibilityOpen, setCompatibilityOpen] = useState(true);
   const [sortBy, setSortBy] = useState("popularity");
+
+  const handleBrandChange = (brand) => {
+    setSelectedBrand(brand);
+    setSelectedModel("");
+    setDeviceConfirmed(false);
+  };
+
+  const handleModelChange = (model) => {
+    setSelectedModel(model);
+  };
+
+  const handleDeviceConfirm = () => {
+    if (selectedBrand && selectedModel) {
+      setDeviceConfirmed(true);
+    }
+  };
+
+  const handleDeviceClear = () => {
+    setSelectedBrand("");
+    setSelectedModel("");
+    setDeviceConfirmed(false);
+  };
 
   const handleCategoryToggle = (category) => {
     if (selectedCategories.includes(category)) {
@@ -164,6 +204,21 @@ export default function Cases() {
     setSelectedTypes([]);
     setSelectedMaterials([]);
     setSelectedCompatibilities([]);
+    setSelectedBrand("");
+    setSelectedModel("");
+    setDeviceConfirmed(false);
+    if (searchQuery) {
+      navigate(location.pathname);
+    }
+  };
+
+  // Match selected model to product compatibility
+  const matchesDevice = (product) => {
+    if (!deviceConfirmed || !selectedModel) return true;
+    const model = selectedModel.toLowerCase();
+    const compat = product.compatibility.toLowerCase();
+    // Check if the selected model matches the product's compatibility
+    return compat.includes(model) || model.includes(compat);
   };
 
   const filteredProducts = products.filter((p) => {
@@ -172,7 +227,8 @@ export default function Cases() {
     const matchesType = selectedTypes.length === 0 || selectedTypes.includes(p.caseType);
     const matchesMaterial = selectedMaterials.length === 0 || selectedMaterials.includes(p.material);
     const matchesCompatibility = selectedCompatibilities.length === 0 || selectedCompatibilities.includes(p.compatibility);
-    return matchesSearch && matchesCategory && matchesType && matchesMaterial && matchesCompatibility;
+    const matchesDeviceSelection = matchesDevice(p);
+    return matchesSearch && matchesCategory && matchesType && matchesMaterial && matchesCompatibility && matchesDeviceSelection;
   });
 
   const parsePrice = (priceStr) => {
@@ -276,6 +332,59 @@ export default function Cases() {
           </div>
         </div>
       </section>
+
+      {/* Device Selector Banner */}
+      <div className={`cs-device-selector ${deviceConfirmed ? 'cs-device-selector-confirmed' : ''}`}>
+        <div className="cs-device-selector-icon">
+          <IoPhonePortraitOutline />
+        </div>
+        <div className="cs-device-selector-content">
+          {!deviceConfirmed ? (
+            <>
+              <div className="cs-device-selector-title">Find the perfect case for your device</div>
+              <div className="cs-device-selector-controls">
+                <select
+                  className="cs-device-select"
+                  value={selectedBrand}
+                  onChange={(e) => handleBrandChange(e.target.value)}
+                >
+                  <option value="">Select Brand</option>
+                  {Object.keys(brandModels).map((brand) => (
+                    <option key={brand} value={brand}>{brand}</option>
+                  ))}
+                </select>
+                <select
+                  className="cs-device-select"
+                  value={selectedModel}
+                  onChange={(e) => handleModelChange(e.target.value)}
+                  disabled={!selectedBrand}
+                >
+                  <option value="">{selectedBrand ? 'Select Model' : 'Select brand first'}</option>
+                  {selectedBrand && brandModels[selectedBrand]?.map((model) => (
+                    <option key={model} value={model}>{model}</option>
+                  ))}
+                </select>
+                <button
+                  className="cs-device-confirm-btn"
+                  onClick={handleDeviceConfirm}
+                  disabled={!selectedBrand || !selectedModel}
+                >
+                  Show Cases
+                </button>
+              </div>
+            </>
+          ) : (
+            <div className="cs-device-selector-confirmed-row">
+              <div className="cs-device-confirmed-text">
+                Showing cases for <strong>{selectedBrand} {selectedModel}</strong>
+              </div>
+              <button className="cs-device-change-btn" onClick={handleDeviceClear}>
+                <IoClose /> Change Device
+              </button>
+            </div>
+          )}
+        </div>
+      </div>
 
       {/* Filter tabs */}
       <div className="cs-filter-row">

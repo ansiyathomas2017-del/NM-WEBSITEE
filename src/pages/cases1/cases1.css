@@ -148,6 +148,160 @@
 .cs-new-arrival-title { font-size: 18px; font-weight: 800; margin-bottom: 4px; }
 .cs-new-arrival-sub { font-size: 11px; color: rgba(255,255,255,0.7); }
 
+/* ── Device Selector Banner ── */
+.cs-device-selector {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 28px;
+  margin-top: 20px;
+  margin-bottom: 8px;
+  background: #fff;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  transition: all 0.3s ease;
+}
+.cs-device-selector:hover {
+  border-color: #ccc;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+}
+.cs-device-selector-confirmed {
+  border-color: #22c55e;
+  background: #f0fdf4;
+}
+.cs-device-selector-confirmed:hover {
+  border-color: #22c55e;
+  box-shadow: 0 4px 16px rgba(34,197,94,0.12);
+}
+.cs-device-selector-icon {
+  font-size: 32px;
+  color: var(--ink);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+.cs-device-selector-confirmed .cs-device-selector-icon {
+  color: #22c55e;
+}
+.cs-device-selector-content {
+  flex: 1;
+}
+.cs-device-selector-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 12px;
+  letter-spacing: -0.01em;
+}
+.cs-device-selector-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.cs-device-select {
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  background: #fff;
+  cursor: pointer;
+  min-width: 180px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  appearance: auto;
+}
+.cs-device-select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(255,122,0,0.1);
+}
+.cs-device-select:disabled {
+  background: var(--soft);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+.cs-device-confirm-btn {
+  padding: 10px 24px;
+  border: none;
+  border-radius: 10px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.cs-device-confirm-btn:hover:not(:disabled) {
+  background: var(--accent);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(255,122,0,0.3);
+}
+.cs-device-confirm-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.cs-device-selector-confirmed-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.cs-device-confirmed-text {
+  font-size: 15px;
+  color: var(--ink);
+}
+.cs-device-confirmed-text strong {
+  font-weight: 800;
+}
+.cs-device-change-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--muted);
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.cs-device-change-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+@media (max-width: 768px) {
+  .cs-device-selector {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px 20px;
+  }
+  .cs-device-selector-controls {
+    flex-direction: column;
+    width: 100%;
+  }
+  .cs-device-select {
+    width: 100%;
+    min-width: unset;
+  }
+  .cs-device-confirm-btn {
+    width: 100%;
+    text-align: center;
+  }
+  .cs-device-selector-confirmed-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
+
 /* ── Filter Tabs ── */
 .cs-filter-row {
   display: flex; align-items: center; justify-content: space-between;
