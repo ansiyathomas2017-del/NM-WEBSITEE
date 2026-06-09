@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { IoSearch, IoPersonCircle, IoCart, IoChevronUp, IoCartOutline, IoOptions, IoCheckmarkCircle } from "react-icons/io5";
 import { useCart } from "../../context/CartContext";
+import Header from "../../components/Header";
 import "./screenprotectors.css";
 
 const protectorHeroImg = "";
@@ -78,8 +79,6 @@ function ProductCard({ p, onAddToCart }) {
     </div>
   );
 }
-
-import Header from "../../components/Header";
 
 export default function ScreenProtectors() {
   const { addToCart } = useCart();
