@@ -19,6 +19,7 @@ import Customize from "./pages/customize/customize";
 import Search from "./pages/search/search";
 import StickerDetailPage from "./pages/sticker page/stickerpage";
 import Track from "./pages/track/track";
+import Accessories from "./pages/accessories/accessories";
 
 function App() {
   return (
@@ -32,6 +33,7 @@ function App() {
         <Route path="/cases" element={<Cases />} />
         <Route path="/cases/:id" element={<CaseDetailPage />} />
         <Route path="/screenprotectors" element={<ScreenProtectors />} />
+        <Route path="/accessories" element={<Accessories />} />
         <Route path="/posters" element={<Posters />} />
         <Route path="/posters/:id" element={<PosterDetailPage />} />
         <Route path="/customize" element={<Customize />} />
