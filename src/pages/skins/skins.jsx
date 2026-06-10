@@ -78,17 +78,7 @@ const allProducts = [
   { id: 12, title: "Pink Monster Skin", price: "₹250", img: pinkMonsterImg, rating: 4.5, reviews: 43, tag: null, material: "Plain" },
   { id: 13, title: "Ray of Hope Skin", price: "₹250", img: concrete, rating: 4.2, reviews: 31, tag: null, material: "Premium Matte" },
   { id: 14, title: "Lion Pride Skin", price: "₹250", img: detail2, rating: 4.6, reviews: 178, tag: null, material: "Transparent" },
-  { id: 15, title: "Liquid Glossy Skin", price: "₹250", img: clearMatte, rating: 4.7, reviews: 215, tag: null, material: "Premium Embosed" },
-  { id: 16, title: "Bruce Lee Inspired Edition Skin", price: "₹250", img: ruggedCase, rating: 4.5, reviews: 124, tag: null, material: "Plain" },
-  { id: 17, title: "Everything Circuit Edition Skin", price: "₹250", img: ipadCase, rating: 4.4, reviews: 58, tag: null, material: "Transparent" },
-  { id: 18, title: "Concept One Skin", price: "₹250", img: honeycomb, rating: 4.5, reviews: 289, tag: null, material: "Premium Embosed" },
-  { id: 19, title: "M Sports Skin", price: "₹250", img: titanium, rating: 4.6, reviews: 155, tag: "NEW", material: "Premium Matte" },
-  { id: 20, title: "Metrical Topographic Map Skin", price: "₹250", img: concrete, rating: 4.7, reviews: 192, tag: null, material: "Plain" },
-  { id: 21, title: "Sports Edition Skin", price: "₹250", img: ruggedCase, rating: 4.6, reviews: 112, tag: null, material: "Premium Matte" },
-  { id: 22, title: "Rider - Custom Name Skins", price: "₹275", img: aramidCase, rating: 4.8, reviews: 210, tag: "HOT", material: "Premium Embosed" },
-  { id: 23, title: "Formula Fans Special Edition Skin", price: "₹300", img: carbonFiber, rating: 4.9, reviews: 320, tag: "HOT", material: "Premium Embosed" },
-  { id: 24, title: "Spider Comic Edition Skin", price: "₹299", img: spiderComicImg, rating: 4.9, reviews: 245, tag: "HOT", material: "Premium Embosed" },
-  { id: 25, title: "Artificial Intelligence Skin", price: "₹250", img: clearMatte, rating: 4.6, reviews: 130, tag: null, material: "Transparent" }
+  { id: 15, title: "Spider Comic Edition Skin", price: "₹299", img: spiderComicImg, rating: 4.9, reviews: 245, tag: "HOT", material: "Premium Embosed" }
 ];
 
 function Stars({ rating, reviews }) {

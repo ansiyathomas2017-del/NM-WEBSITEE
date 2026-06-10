@@ -152,6 +152,45 @@ const exploreRangeData = {
     { id: 1107, title: "Clear Guard – Flash Skin", price: "₹149", img: fragileDesignImg, rating: 4.3, reviews: 11, material: "Transparent" },
     { id: 1108, title: "Crystal Shield – Flash Skin", price: "₹149", img: pinkMonsterImg, rating: 4.1, reviews: 8, material: "Transparent" },
   ],
+  "Laptop-Mac": [
+    { id: 1201, title: "Clear Shield – Mac Case", price: "₹999", img: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=600&q=80", rating: 4.7, reviews: 156, material: "Transparent" },
+    { id: 1202, title: "Matte Black – Mac Case", price: "₹1299", img: "https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?w=600&q=80", rating: 4.8, reviews: 245, material: "Premium Matte" },
+    { id: 1203, title: "Carbon Fiber – Mac Case", price: "₹1499", img: texturedWavesImg, rating: 4.9, reviews: 312, material: "Premium Embossed" },
+    { id: 1204, title: "Solid Color – Mac Case", price: "₹899", img: fragileDesignImg, rating: 4.5, reviews: 89, material: "Plain" },
+  ],
+  "Mobiles": [
+    { id: 1301, title: "Clear Grip – Mobile Case", price: "₹499", img: "https://images.unsplash.com/photo-1605787020600-b9ebd5df1d07?w=600&q=80", rating: 4.6, reviews: 421, material: "Transparent" },
+    { id: 1302, title: "Liquid Silicone – Mobile Case", price: "₹599", img: galaxyEdgeImg, rating: 4.8, reviews: 534, material: "Plain" },
+    { id: 1303, title: "Aramid Fiber – Mobile Case", price: "₹1499", img: theRoarImg, rating: 4.9, reviews: 128, material: "Premium Embossed" },
+    { id: 1304, title: "Matte Shield – Mobile Case", price: "₹699", img: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=600&q=80", rating: 4.7, reviews: 256, material: "Premium Matte" },
+  ],
+  "Laptops - Matte": [
+    { id: 1401, title: "Matte Screen Guard – Laptop", price: "₹899", img: "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=600&q=80", rating: 4.6, reviews: 210, material: "Premium Matte" },
+  ],
+  "Laptops - Clear": [
+    { id: 1501, title: "HD Clear Guard – Laptop", price: "₹799", img: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=600&q=80", rating: 4.5, reviews: 185, material: "Transparent" },
+  ],
+  "Mobiles - Matte": [
+    { id: 1601, title: "Matte Glass – Mobile", price: "₹399", img: "https://images.unsplash.com/photo-1616348436168-de43ad0db179?w=600&q=80", rating: 4.7, reviews: 342, material: "Premium Matte" },
+  ],
+  "Mobiles - Clear": [
+    { id: 1701, title: "Tempered Glass – Mobile", price: "₹299", img: "https://images.unsplash.com/photo-1616348436168-de43ad0db179?w=600&q=80", rating: 4.8, reviews: 890, material: "Transparent" },
+  ],
+  "Mobiles - Privacy": [
+    { id: 1801, title: "Privacy Glass – Mobile", price: "₹499", img: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=600&q=80", rating: 4.6, reviews: 456, material: "Premium Embossed" },
+  ],
+  "Chargers": [
+    { id: 1901, title: "65W GaN Fast Charger", price: "₹1999", img: "https://images.unsplash.com/photo-1588449668338-d1517689bc7f?w=600&q=80", rating: 4.8, reviews: 924, material: "Plain" },
+  ],
+  "Cables": [
+    { id: 2001, title: "Premium Braided Cable", price: "₹799", img: "https://images.unsplash.com/photo-1588449668338-d1517689bc7f?w=600&q=80", rating: 4.7, reviews: 431, material: "Premium Embossed" },
+  ],
+  "Organizers": [
+    { id: 2101, title: "Cable Organizer", price: "₹499", img: "https://images.unsplash.com/photo-1606813907291-d86efa9b94db?w=600&q=80", rating: 4.5, reviews: 186, material: "Plain" },
+  ],
+  "Pouches": [
+    { id: 2201, title: "Tech Organizer Pouch", price: "₹1499", img: "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=600&q=80", rating: 4.6, reviews: 212, material: "Premium Matte" },
+  ]
 };
 
 const categoriesData = [

@@ -60,7 +60,7 @@
 
 .co-card-img-wrapper {
   width: 100%;
-  aspect-ratio: 1/1;
+  padding-top: 100%; /* Reliable 1:1 aspect ratio across all browsers */
   overflow: hidden;
   position: relative;
   background-color: #f1f5f9;
@@ -68,6 +68,9 @@
 }
 
 .co-card-img {
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -356,12 +359,15 @@
 
 .co-explore-card-img-wrapper {
   position: relative;
-  aspect-ratio: 1/1;
+  padding-top: 100%; /* Reliable 1:1 aspect ratio */
   background: #f1f5f9;
   overflow: hidden;
 }
 
 .co-explore-card-img {
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;

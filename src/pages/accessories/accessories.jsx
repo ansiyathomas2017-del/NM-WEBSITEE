@@ -62,7 +62,7 @@ function Stars({ reviews }) {
 
 function ProductCard({ p, onAddToCart }) {
   return (
-    <div className="ac-card">
+    <Link to={`/accessories/${p.id}`} className="ac-card" style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}>
       <div className="ac-card-media">
         {p.tag && (
           <span className={`ac-tag ${p.tag === "HOT" ? "ac-tag-hot" : p.tag === "NEW" ? "ac-tag-new" : ""}`}>
@@ -83,7 +83,7 @@ function ProductCard({ p, onAddToCart }) {
           <IoCartOutline /> Add to Cart
         </button>
       </div>
-    </div>
+    </Link>
   );
 }
 

@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
 import { IoSearch, IoPersonCircle, IoCart, IoChevronUp, IoCartOutline, IoOptions, IoCheckmarkCircle } from "react-icons/io5";
 import { useCart } from "../../context/CartContext";
 import Header from "../../components/Header";
@@ -61,7 +62,7 @@ function Stars({ reviews }) {
 
 function ProductCard({ p, onAddToCart }) {
   return (
-    <div className="sp-card">
+    <Link to={`/screenprotectors/${p.id}`} className="sp-card" style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}>
       <div className="sp-card-media">
         {p.tag && (
           <span className={`sp-tag ${p.tag === "HOT" ? "sp-tag-hot" : p.tag === "NEW" ? "sp-tag-new" : ""}`}>
@@ -74,9 +75,18 @@ function ProductCard({ p, onAddToCart }) {
         <Stars reviews={p.reviews} />
         <h3>{p.title}</h3>
         <div className="sp-card-price">{p.price}</div>
-        <button className="sp-add-btn" onClick={() => onAddToCart(p)}><IoCartOutline /> Add to Cart</button>
+        <button 
+          className="sp-add-btn" 
+          onClick={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            onAddToCart(p);
+          }}
+        >
+          <IoCartOutline /> Add to Cart
+        </button>
       </div>
-    </div>
+    </Link>
   );
 }
 
@@ -155,25 +165,18 @@ export default function ScreenProtectors() {
 
       {/* Shared Page Content Container */}
       <div className="shared-container">
-        {/* Hero */}
-        <section className="sp-hero">
-          <div className="sp-hero-left">
-            <div className="sp-hero-badge">CRYSTAL CLEAR PROTECTION</div>
-            <h1>Clarity<br />Redefined.</h1>
-            <p>Premium screen protection engineered for crystal clarity and maximum durability. Advanced glass technology with scratch resistance, anti-fingerprint coating, and perfect touch responsiveness.</p>
-            <div className="sp-hero-btns">
-              <button className="sp-hero-primary">Shop All →</button>
-              <span className="sp-hero-rating">★ 4.7 Average Rating</span>
-            </div>
-          </div>
-          <div className="sp-hero-right">
-            <div className="sp-hero-right-bg" style={{ backgroundImage: `url(${protectorHeroImg})` }} />
-            <div className="sp-hero-new-arrival">
-              <span className="sp-new-arrival-tag">TECH SERIES</span>
-              <div className="sp-new-arrival-title">Premium Glass</div>
-              <div className="sp-new-arrival-sub">Shop Collection</div>
-            </div>
-          </div>
+        {/* Hero Banner (User Uploaded Image) */}
+        <section className="sp-hero" style={{ padding: 0, overflow: 'hidden' }}>
+          <img 
+            src="/src/assets/screen_protector_banner_final.png" 
+            alt="Crystal Clear Protection Banner" 
+            style={{ 
+              width: '100%', 
+              height: '100%', 
+              objectFit: 'cover',
+              filter: 'brightness(1.1) contrast(1.15) saturate(1.2)' 
+            }} 
+          />
         </section>
 
         {/* Filter tabs */}
@@ -186,7 +189,7 @@ export default function ScreenProtectors() {
           <button className="sp-more-filters"><IoOptions /> More Filters</button>
         </div>
 
-        {/* Main layout */}
+        {/* Main layout — matches skins page */}
         <div className="sp-layout">
           {/* Sidebar */}
           <aside className="sp-sidebar">
@@ -236,7 +239,7 @@ export default function ScreenProtectors() {
           {/* Content */}
           <main className="sp-content">
             <div className="sp-toolbar">
-              <div className="sp-toolbar-info">Find Your Fit</div>
+              <div className="sp-toolbar-info"><strong>12</strong> protectors found</div>
               <div className="sp-sort">
                 <span>Sort by:</span>
                 <select value={sortBy} onChange={(e) => setSortBy(e.target.value)}>

@@ -312,26 +312,19 @@ export default function Cases() {
 
       {/* Shared Page Content Container */}
       <div className="shared-container">
-        {/* Hero */}
-        <section className="cs-hero">
-          <div className="cs-hero-left">
-          <div className="cs-hero-badge">CERTIFIED PROTECTION</div>
-          <h1>Armor Up.<br />Stay Sleek.</h1>
-          <p>Explore our definitive collection of impact-resistant cases. From minimalist aramid fiber to heavy-duty military drop protection, we have your device covered.</p>
-          <div className="cs-hero-btns">
-            <button className="cs-hero-primary">Shop All →</button>
-            <span className="cs-hero-rating">★ 4.8 Average Rating</span>
-          </div>
-        </div>
-        <div className="cs-hero-right">
-          <div className="cs-hero-right-bg" style={{ backgroundImage: `url(${caseHeroImg})` }} />
-          <div className="cs-hero-new-arrival">
-            <span className="cs-new-arrival-tag">NEW ARRIVAL</span>
-            <div className="cs-new-arrival-title">Carbon Series</div>
-            <div className="cs-new-arrival-sub">Discover Collection</div>
-          </div>
-        </div>
-      </section>
+        {/* Hero Banner (User Uploaded High Quality Image) */}
+        <section className="cs-hero" style={{ padding: 0, overflow: 'hidden', display: 'block' }}>
+          <img 
+            src="/src/assets/cases_hero_banner.jpg" 
+            alt="Armor Up Stay Sleek Banner" 
+            style={{ 
+              width: '100%', 
+              height: '100%', 
+              objectFit: 'cover',
+              filter: 'brightness(1.05) contrast(1.1) saturate(1.15)' 
+            }} 
+          />
+        </section>
 
       {/* Device Selector Banner */}
       <div className={`cs-device-selector ${deviceConfirmed ? 'cs-device-selector-confirmed' : ''}`}>
