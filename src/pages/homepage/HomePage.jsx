@@ -1,6 +1,20 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { IoSearch, IoPersonCircle, IoCart, IoCheckmarkCircle } from "react-icons/io5";
+// import { Link } from "react-router-dom";
 import { useCart } from "../../context/CartContext";
+import heroCopy from "../../assets/hero-copy.svg";
+import heroCopyHolographic from "../../assets/hero-copy-holographic.svg";
+import heroCopyRugged from "../../assets/hero-copy-rugged.svg";
+import heroCopyPastel from "../../assets/hero-copy-pastel.svg";
+import heroBannerHolographic from "../../assets/hero-banner-holographic.png";
+import heroBannerRugged from "../../assets/hero-banner-rugged.png";
+import heroBannerPastel from "../../assets/hero-banner-pastel.png";
+import categoryLaptop from "../../assets/category-laptop.png";
+import categoryPhone from "../../assets/category-phone.png";
+import categoryAudio from "../../assets/category-audio.png";
+import categoryCamera from "../../assets/category-camera.png";
+import categoryWearable from "../../assets/category-wearable.png";
+import categoryAccessories from "../../assets/category-accessories.png";
 import "./HomePage.css";
 
 // Production placeholder images matching specific product and category contexts
@@ -38,6 +52,37 @@ const indigo = "https://i.pinimg.com/736x/84/dd/c1/84ddc1815e7ee52ec6042eaf61a9b
 const olive = "https://i.pinimg.com/736x/c7/07/31/c707315496b3eb44166785ebe4ee02bd.jpg";
 const crimson = "https://i.pinimg.com/736x/12/13/fb/1213fb0da139f05f569006ff27c2f75e.jpg";
 
+const heroBanners = [
+  {
+    image: heroImg,
+    copy: heroCopy,
+    alt: "New Season Drop. Your Tech. Your Masterpiece. Premium skins, cases, and accessories crafted for the devices you live on.",
+    button: "Shop the drop",
+    target: "shop",
+  },
+  {
+    image: heroBannerHolographic,
+    copy: heroCopyHolographic,
+    alt: "Holographic Edition. Shift the Light. Own the Moment. Iridescent skins that transform with every angle.",
+    button: "Explore skins",
+    target: "collections",
+  },
+  {
+    image: heroBannerRugged,
+    copy: heroCopyRugged,
+    alt: "Built for Impact. Protection First. Style Always. Rugged cases and accessories engineered for demanding days.",
+    button: "Shop cases",
+    target: "cases",
+  },
+  {
+    image: heroBannerPastel,
+    copy: heroCopyPastel,
+    alt: "Pastel Collection. Soft Colors. Bold Personality. Fresh shades for phones, laptops, audio, and accessories.",
+    button: "Browse collection",
+    target: "collections",
+  },
+];
+
 const collections = [
   { title: "Naturalist", img: skinAurora },
   { title: "Pastel and Holo", img: caseBlack },
@@ -45,13 +90,20 @@ const collections = [
   { title: "Camera Skins", img: stickersPack },
 ];
 const categories = [
-  { name: "Laptops", img: skinAurora },
-  { name: "Phones", img: caseMatte },
-  { name: "Audio", img: skinCarbon },
-  { name: "Cameras", img: caseLeather },
-  { name: "Wearables", img: caseBlack },
-  { name: "Accessories", img: stickersPack },
+  { name: "Laptops", img: categoryLaptop },
+  { name: "Phones", img: categoryPhone },
+  { name: "Audio", img: categoryAudio },
+  { name: "Cameras", img: categoryCamera },
+  { name: "Wearables", img: categoryWearable },
+  { name: "Accessories", img: categoryAccessories },
 ];
+
+/* const phoneSubcategories = [
+  { name: "Phone Skins", img: categoryPhone, to: "/skins" },
+  { name: "Phone Cases", img: caseBlack, to: "/cases" },
+  { name: "Screen Protectors", img: categoryPhone, to: "/screenprotectors" },
+  { name: "Phone Accessories", img: categoryAccessories, to: "/accessories" },
+]; */
 
 // Prices modified from dollars to Indian Rupees (INR)
 const featured = [
@@ -123,6 +175,35 @@ export default function HomePage() {
   useReveal();
   const { addToCart } = useCart();
   const [toastMessage, setToastMessage] = useState("");
+  const [activeHero, setActiveHero] = useState(0);
+  // const [showPhoneSubcategories, setShowPhoneSubcategories] = useState(false);
+  const heroTouchStart = useRef(null);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setActiveHero((current) => (current + 1) % heroBanners.length);
+    }, 5000);
+
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const handleHeroTouchStart = (event) => {
+    heroTouchStart.current = event.touches[0].clientX;
+  };
+
+  const handleHeroTouchEnd = (event) => {
+    if (heroTouchStart.current === null) return;
+
+    const distance = event.changedTouches[0].clientX - heroTouchStart.current;
+    if (Math.abs(distance) > 50) {
+      setActiveHero((current) => (
+        distance < 0
+          ? (current + 1) % heroBanners.length
+          : (current - 1 + heroBanners.length) % heroBanners.length
+      ));
+    }
+    heroTouchStart.current = null;
+  };
 
   const handleAddSkin = (p) => {
     addToCart({ ...p, id: p.title.replace(/\s+/g, "") }, 1, {
@@ -183,29 +264,52 @@ export default function HomePage() {
       )}
 
       {/* Hero */}
-      <section className="hp-hero">
-        <div className="hp-hero-bg" style={{ backgroundImage: `url(${heroImg})` }} />
+      <section
+        className="hp-hero"
+        onTouchStart={handleHeroTouchStart}
+        onTouchEnd={handleHeroTouchEnd}
+      >
+        {heroBanners.map((banner, index) => (
+          <div
+            className={`hp-hero-bg${index === activeHero ? " active" : ""}`}
+            style={{ backgroundImage: `url(${banner.image})` }}
+            key={banner.image}
+          />
+        ))}
         <div className="hp-hero-overlay" />
         <div className="hp-container hp-hero-content">
-          <div className="hp-eyebrow">NEW SEASON DROP</div>
-          <h1>Your Tech.<br />Your Masterpiece.</h1>
-          <p className="hp-hero-sub">
-            Premium skins, cases, and accessories crafted for the devices you live on.
-            Express your style with every detail.
-          </p>
-          <button className="hp-btn hp-btn-primary hp-btn-hero" onClick={(e) => handleScroll(e, "shop")}>Shop the drop</button>
-          <div className="hp-hero-dots">
-            <span className="active" />
-            <span />
-            <span />
-            <span />
-          </div>
+          <img
+            className="hp-hero-copy-image"
+            src={heroBanners[activeHero].copy}
+            alt={heroBanners[activeHero].alt}
+            draggable="false"
+            key={heroBanners[activeHero].copy}
+          />
+          <button
+            className="hp-btn hp-btn-primary hp-btn-hero"
+            onClick={(e) => handleScroll(e, heroBanners[activeHero].target)}
+          >
+            {heroBanners[activeHero].button}
+          </button>
+        </div>
+        <div className="hp-hero-dots">
+          {heroBanners.map((banner, index) => (
+            <button
+              className={index === activeHero ? "active" : ""}
+              aria-label={`Show banner ${index + 1}`}
+              aria-current={index === activeHero ? "true" : undefined}
+              onClick={() => setActiveHero(index)}
+              key={banner.image}
+            >
+              <span className="hp-hero-dot-marker" aria-hidden="true" />
+            </button>
+          ))}
         </div>
       </section>
 
       {/* Collections */}
       <section id="collections" className="hp-section">
-        <div className="hp-container">
+        <div className="hp-container shared-container">
           <div className="hp-section-head">
             <h2>Explore the Collections</h2>
             <a className="hp-link" href="#">View all →</a>
@@ -228,7 +332,7 @@ export default function HomePage() {
 
       {/* Split banner */}
       <section className="hp-section" style={{ paddingTop: 0 }}>
-        <div className="hp-container">
+        <div className="hp-container hp-split-container">
           <div className="hp-split hp-reveal">
             <div className="hp-split-text">
               <h2>Gear Up.<br />Browse All.</h2>
@@ -244,20 +348,44 @@ export default function HomePage() {
 
       {/* Category */}
       <section id="shop" className="hp-section" style={{ paddingTop: 0 }}>
-        <div className="hp-container">
+        <div className="hp-container shared-container">
           <div className="hp-section-head">
             <h2>Browse by Category</h2>
           </div>
           <div className="hp-grid-6 hp-reveal-stagger">
             {categories.map((c) => (
-              <div className="hp-cat" key={c.name}>
+              <button
+                type="button"
+                className="hp-cat"
+                key={c.name}
+              >
                 <div className="hp-cat-img">
                   <img src={c.img} alt={c.name} loading="lazy" />
                 </div>
                 <span>{c.name}</span>
-              </div>
+              </button>
             ))}
           </div>
+          {/* Phone subcategory panel disabled.
+          {showPhoneSubcategories && (
+            <div className="hp-phone-subcategories">
+              <div className="hp-phone-subcategories-head">
+                <div>
+                  <span className="hp-phone-subcategories-label">Phones</span>
+                  <h3>Choose a subcategory</h3>
+                </div>
+                <button type="button" onClick={() => setShowPhoneSubcategories(false)}>Close</button>
+              </div>
+              <div className="hp-phone-subcategories-grid">
+                {phoneSubcategories.map((subcategory) => (
+                  <Link className="hp-phone-subcategory-card" to={subcategory.to} key={subcategory.name}>
+                    <img src={subcategory.img} alt="" loading="lazy" />
+                    <span>{subcategory.name}</span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )} */}
         </div>
       </section>
 
@@ -272,7 +400,7 @@ export default function HomePage() {
 
       {/* Brand logos */}
       <section id="brands" className="hp-section" style={{ paddingBottom: 0 }}>
-        <div className="hp-container">
+        <div className="hp-container shared-container">
           <div className="hp-section-head">
             <h2>Shop Top Brands</h2>
             <a className="hp-link" href="#">View all →</a>
@@ -280,8 +408,18 @@ export default function HomePage() {
           <div className="hp-marquee">
             <div className="hp-marquee-track">
               {[...brandLogos, ...brandLogos].map((url, i) => (
-                <div className="hp-brand" key={i}>
-                  <img src={url} alt="Brand logo" className="hp-brand-img" loading="lazy" />
+                <div
+                  className={`hp-brand${url.includes("Apple_logo") ? " hp-brand-apple" : ""}${url.includes("Intel_logo") ? " hp-brand-intel" : ""}`}
+                  key={i}
+                >
+                  <div className="hp-brand-frame">
+                    <img
+                      src={url}
+                      alt="Brand logo"
+                      className={`hp-brand-img${url.includes("Apple_logo") ? " hp-brand-img-apple" : ""}${url.includes("samsung-8") ? " hp-brand-img-samsung" : ""}${url.includes("Xiaomi-logo") ? " hp-brand-img-xiaomi" : ""}${url.includes("Intel_logo") ? " hp-brand-img-intel" : ""}`}
+                      loading="lazy"
+                    />
+                  </div>
                 </div>
               ))}
             </div>
@@ -299,7 +437,7 @@ export default function HomePage() {
 
       {/* Featured skins */}
       <section className="hp-section">
-        <div className="hp-container">
+        <div className="hp-container shared-container">
           <div className="hp-section-head">
             <h2>Featured Skins</h2>
             <a className="hp-link" href="/skins">View all →</a>
@@ -338,7 +476,7 @@ export default function HomePage() {
 
       {/* Premium cases */}
       <section id="cases" className="hp-section">
-        <div className="hp-container">
+        <div className="hp-container shared-container">
           <div className="hp-section-head">
             <h2>Premium Cases</h2>
             <a className="hp-link" href="#">View all →</a>
@@ -368,7 +506,7 @@ export default function HomePage() {
 
       {/* Tech stickers */}
       <section id="stickers" className="hp-section">
-        <div className="hp-container">
+        <div className="hp-container shared-container">
           <div className="hp-section-head">
             <h2>Tech Stickers</h2>
             <a className="hp-link" href="/stickers">View all →</a>
@@ -406,7 +544,7 @@ export default function HomePage() {
 
       {/* Marketplace prints */}
       <section id="posters" className="hp-section" style={{ paddingTop: 0 }}>
-        <div className="hp-container">
+        <div className="hp-container shared-container">
           <div className="hp-section-head">
             <h2>Workspace Posters</h2>
             <a className="hp-link" href="#">View all →</a>
