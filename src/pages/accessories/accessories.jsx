@@ -3,7 +3,11 @@ import { useLocation, Link } from "react-router-dom";
 import { IoChevronUp, IoChevronDown, IoCartOutline, IoOptions, IoCheckmarkCircle } from "react-icons/io5";
 import { useCart } from "../../context/CartContext";
 import Header from "../../components/Header";
-import "./accessories.css";
+import CatalogLayout from "../../components/catalog/CatalogLayout";
+import HeroBanner from "../../components/catalog/HeroBanner";
+import FilterSidebar from "../../components/catalog/FilterSidebar";
+import ProductGrid from "../../components/catalog/ProductGrid";
+import ProductCard from "../../components/catalog/ProductCard";
 import imgBraidedCable from '../../assets/accessories/premium_braided_usb_cable.png';
 import imgLeatherWrapsSrc from '../../assets/accessories/leather_wrap_image_1780977898841.png';
 import imgDesktopChargerSrc from '../../assets/accessories/gan_charger_image_1780977880371.png';
@@ -57,33 +61,6 @@ function Stars({ reviews }) {
       <span className="ac-stars">★★★★★</span>
       <span className="ac-rating-count">({reviews})</span>
     </div>
-  );
-}
-
-function ProductCard({ p, onAddToCart }) {
-  return (
-    <Link to={`/accessories/${p.id}`} className="ac-card" style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}>
-      <div className="ac-card-media">
-        {p.tag && (
-          <span className={`ac-tag ${p.tag === "HOT" ? "ac-tag-hot" : p.tag === "NEW" ? "ac-tag-new" : ""}`}>
-            {p.tag}
-          </span>
-        )}
-        <img src={p.img} alt={p.title} loading="lazy" />
-      </div>
-      <div className="ac-card-body">
-        <Stars reviews={p.reviews} />
-        <h3 style={{ fontSize: '13px', fontWeight: '600', margin: '4px 0 6px 0', lineHeight: '1.4' }}>{p.title}</h3>
-        <div className="ac-card-price" style={{ margin: 0 }}>{p.price}</div>
-        <button 
-          className="ac-add-btn" 
-          onClick={(e) => { e.preventDefault(); e.stopPropagation(); onAddToCart(p); }}
-          style={{ marginTop: '12px' }}
-        >
-          <IoCartOutline /> Add to Cart
-        </button>
-      </div>
-    </Link>
   );
 }
 
@@ -193,218 +170,78 @@ export default function Accessories() {
   };
 
   return (
-    <div className="ac">
-      <Header />
+    <CatalogLayout toastMessage={toastMessage}>
+      <HeroBanner 
+        bgImage="/src/assets/accessories_hero.jpg"
+        badgeText="ESSENTIAL GEAR"
+        title={
+          <>
+            Power up.<br />Protect.
+          </>
+        }
+        description="Premium chargers, cables, and mounts. Engineered to integrate flawlessly into your workflow."
+      />
 
-      {toastMessage && (
-        <div className="ac-toast">
-          <IoCheckmarkCircle className="ac-toast-icon" />
-          <span>{toastMessage}</span>
+      {/* Filter tabs */}
+      <div className="ac-filter-row" style={{ maxWidth: '1440px', padding: '0 40px', margin: '0 auto 24px', display: 'flex', justifyContent: 'space-between' }}>
+        <div className="ac-filter-tabs" style={{ display: 'flex', gap: '8px' }}>
+          {categoryTabs.map((tab) => (
+            <button 
+              key={tab.label} 
+              className={`ac-filter-tab ${isTabActive(tab.value) ? "ac-filter-tab-active" : ""}`}
+              onClick={() => handleTabClick(tab.value)}
+              style={{
+                padding: '8px 16px', borderRadius: '99px', border: '1px solid var(--line)', background: '#fff',
+                fontWeight: isTabActive(tab.value) ? '600' : '500', color: isTabActive(tab.value) ? 'var(--accent)' : 'var(--ink)'
+              }}
+            >
+              {tab.label}
+            </button>
+          ))}
         </div>
-      )}
-
-      {/* Shared Page Content Container */}
-      <div className="shared-container">
-        {/* Hero */}
-        <section className="ac-hero">
-          <div className="ac-hero-left">
-            <div className="ac-hero-badge">PREMIUM ADD-ONS</div>
-            <h1 style={{ color: "white" }}>Power Up.<br />Stay Organized.</h1>
-            <p>Sleek fast chargers, ultra-durable braided cables, and handcrafted organizers. Perfect companions designed to fit seamlessly into your modern tech setup.</p>
-            <div className="ac-hero-btns">
-              <button className="ac-hero-primary" onClick={handleResetFilters}>Shop All →</button>
-              <span className="ac-hero-rating">★ 4.8 Average Rating</span>
-            </div>
-          </div>
-          <div className="ac-hero-right">
-            <div className="ac-hero-right-bg" style={{ backgroundImage: `url(${accessoryHeroImg})` }} />
-            <div className="ac-hero-new-arrival">
-              <span className="ac-new-arrival-tag">NEW ARRIVAL</span>
-              <div className="ac-new-arrival-title">GaN Chargers</div>
-              <div className="ac-new-arrival-sub">Explore Collection</div>
-            </div>
-          </div>
-        </section>
-
-        {/* Filter tabs */}
-        <div className="ac-filter-row">
-          <div className="ac-filter-tabs">
-            {categoryTabs.map((tab) => (
-              <button 
-                key={tab.label} 
-                className={`ac-filter-tab ${isTabActive(tab.value) ? "ac-filter-tab-active" : ""}`}
-                onClick={() => handleTabClick(tab.value)}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-          <button className="ac-more-filters"><IoOptions /> More Filters</button>
-        </div>
-
-        {/* Main layout */}
-        <div className="ac-layout">
-          {/* Sidebar */}
-          <aside className="ac-sidebar">
-            {/* Accessory Type Filter Group */}
-            <div className="ac-filter-group">
-              <div className="ac-filter-head" onClick={() => setTypeOpen(!typeOpen)}>
-                <h4>Accessory Type</h4>
-                {typeOpen ? <IoChevronUp className="ac-caret" /> : <IoChevronDown className="ac-caret" />}
-              </div>
-              <div className={`ac-filter-list ${typeOpen ? "ac-filter-open" : "ac-filter-closed"}`}>
-                {accessoryTypes.map((cat) => {
-                  const count = products.filter(p => p.accessoryType === cat.key).length;
-                  return (
-                    <div className="ac-filter-item" key={cat.key}>
-                      <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}>
-                        <input 
-                          type="checkbox" 
-                          checked={selectedTypes.includes(cat.key)} 
-                          onChange={() => handleTypeToggle(cat.key)}
-                          style={{ cursor: 'pointer' }}
-                        />
-                        {cat.name}
-                      </label>
-                      <span className="ac-filter-count">{count}</span>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Compatibility Filter Group */}
-            <div className="ac-filter-group">
-              <div className="ac-filter-head" onClick={() => setCompatibilityOpen(!compatibilityOpen)}>
-                <h4>Compatibility</h4>
-                {compatibilityOpen ? <IoChevronUp className="ac-caret" /> : <IoChevronDown className="ac-caret" />}
-              </div>
-              <div className={`ac-chip-group ${compatibilityOpen ? "ac-filter-open" : "ac-filter-closed"}`}>
-                {compatibilityOptions.map((comp) => {
-                  const isActive = selectedCompatibilities.includes(comp);
-                  return (
-                    <button 
-                      key={comp} 
-                      className={`ac-chip ${isActive ? "ac-chip-active" : ""}`}
-                      onClick={() => handleCompatibilityToggle(comp)}
-                    >
-                      {comp}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Color Filter Group */}
-            <div className="ac-filter-group">
-              <div className="ac-filter-head" onClick={() => setColorOpen(!colorOpen)}>
-                <h4>Color / Finish</h4>
-                {colorOpen ? <IoChevronUp className="ac-caret" /> : <IoChevronDown className="ac-caret" />}
-              </div>
-              <div className={`ac-chip-group ${colorOpen ? "ac-filter-open" : "ac-filter-closed"}`}>
-                {["Stealth Black", "Midnight Blue", "Arctic White", "Sage Green"].map((color) => {
-                  const isActive = selectedColors.includes(color);
-                  return (
-                    <button 
-                      key={color} 
-                      className={`ac-chip ${isActive ? "ac-chip-active" : ""}`}
-                      onClick={() => handleColorToggle(color)}
-                    >
-                      {color}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          </aside>
-
-          {/* Content */}
-          <main className="ac-content">
-            <div className="ac-toolbar">
-              <div className="ac-toolbar-info">
-                {searchQuery ? (
-                  <>Showing results for "<strong>{searchQuery}</strong>" ({sortedProducts.length} accessories)</>
-                ) : (
-                  <>Showing <strong>{sortedProducts.length}</strong> accessories</>
-                )}
-              </div>
-              <div className="ac-sort">
-                <span>Sort by:</span>
-                <select value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
-                  <option value="popularity">Popularity</option>
-                  <option value="newest">Newest</option>
-                  <option value="price-asc">Price: Low to High</option>
-                  <option value="price-desc">Price: High to Low</option>
-                </select>
-              </div>
-            </div>
-
-            {/* Product grid */}
-            {sortedProducts.length === 0 ? (
-              <div className="ac-no-results" style={{ padding: '48px 0', textAlign: 'center', background: '#f8f9fa', borderRadius: '16px', border: '1px solid #e7e7ea', width: '100%', gridColumn: '1 / -1', marginBottom: '32px' }}>
-                <h3 style={{ fontSize: '20px', marginBottom: '8px', fontWeight: '700', color: '#0c0d10' }}>No accessories found</h3>
-                <p style={{ color: '#6b7280', fontSize: '14px' }}>Try searching for a different keyword or category.</p>
-                <button 
-                  className="ac-load-btn" 
-                  style={{ marginTop: '16px', padding: '10px 24px', fontSize: '13px', cursor: 'pointer' }}
-                  onClick={handleResetFilters}
-                >
-                  Reset Filters
-                </button>
-              </div>
-            ) : (
-              <div className="ac-grid">
-                {sortedProducts.map((p) => <ProductCard key={p.id} p={p} onAddToCart={handleAddToCart} />)}
-              </div>
-            )}
-
-            <div className="ac-load">
-              <button className="ac-load-btn">Load More Accessories</button>
-            </div>
-          </main>
-        </div>
+        <button className="ac-more-filters" style={{ border: 'none', background: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px', fontSize: '14px', fontWeight: '500' }}>
+          <IoOptions /> More Filters
+        </button>
       </div>
 
-      {/* Footer */}
-      <footer className="ac-footer">
-        <div className="shared-container ac-footer-inner">
-          <div className="ac-footer-brand">
-            <img src="/src/assets/logo.png" alt="IM Logo" className="ac-logo-img" style={{ height: '40px', marginBottom: '16px' }} />
-            <p>Premium tech customization and protection. Designed with precision, built for aesthetics.</p>
-            <div className="ac-socials">
-              <a href="#">𝕏</a>
-              <a href="#">ⓘ</a>
-              <a href="#">▶</a>
-            </div>
-          </div>
-          <div className="ac-footer-col">
-            <h5>Shop</h5>
-            <a href="/skins">All Skins</a>
-            <a href="/cases">All Cases</a>
-            <a href="/stickers">All Stickers</a>
-            <a href="/#customize">Customize</a>
-            <a href="/#track">Track Order</a>
-          </div>
-          <div className="ac-footer-col">
-            <h5>Support</h5>
-            <a href="#">Help Center</a>
-            <a href="#">Track Order</a>
-            <a href="#">Returns</a>
-            <a href="#">Installation Guides</a>
-            <a href="#">Contact Us</a>
-          </div>
-          <div className="ac-footer-col">
-            <h5>Company</h5>
-            <a href="#">About Us</a>
-            <a href="#">Careers</a>
-            <a href="#">Privacy Policy</a>
-            <a href="#">Terms of Service</a>
-          </div>
-        </div>
-        <div className="shared-container ac-footer-bottom">
-          <span>© 2026 GadgetWrap. All rights reserved.</span>
-        </div>
-      </footer>
-    </div>
+      <div className="catalog-layout">
+        <FilterSidebar 
+          filterGroups={[
+            {
+              title: "Category",
+              type: "checkbox",
+              items: [
+                { name: "Chargers", key: "Chargers" },
+                { name: "Cables", key: "Cables" },
+                { name: "Mounts", key: "Mounts" },
+                { name: "Power Banks", key: "Power Banks" }
+              ].map(c => ({ name: c.name, count: products.filter(p => p.category === c.key).length, checked: selectedCategories.includes(c.key) })),
+              onChange: (name) => {
+                handleCategoryToggle(name);
+              }
+            },
+            {
+              title: "Compatibility",
+              type: "chip",
+              items: compatibilityOptions.map(m => ({ name: m, checked: selectedCompatibilities.includes(m) })),
+              onChange: handleCompatibilityToggle
+            }
+          ]}
+        />
+
+        <ProductGrid
+          searchQuery={searchQuery}
+          sortedProducts={sortedProducts}
+          selectedCategoryName={selectedCategories.length === 1 ? selectedCategories[0] : null}
+          sortBy={sortBy}
+          setSortBy={setSortBy}
+          onResetFilters={handleResetFilters}
+        >
+          {sortedProducts.map((p) => (
+            <ProductCard key={p.id} p={p} activeCategory={selectedCategories[0]} onAddToCart={handleAddToCart} basePath="/accessories" />
+          ))}
+        </ProductGrid>
+      </div>
+    </CatalogLayout>
   );
 }

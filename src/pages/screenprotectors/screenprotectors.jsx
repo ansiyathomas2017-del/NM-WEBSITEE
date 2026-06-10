@@ -3,7 +3,11 @@ import { Link } from "react-router-dom";
 import { IoSearch, IoPersonCircle, IoCart, IoChevronUp, IoCartOutline, IoOptions, IoCheckmarkCircle } from "react-icons/io5";
 import { useCart } from "../../context/CartContext";
 import Header from "../../components/Header";
-import "./screenprotectors.css";
+import CatalogLayout from "../../components/catalog/CatalogLayout";
+import HeroBanner from "../../components/catalog/HeroBanner";
+import FilterSidebar from "../../components/catalog/FilterSidebar";
+import ProductGrid from "../../components/catalog/ProductGrid";
+import ProductCard from "../../components/catalog/ProductCard";
 
 const protectorHeroImg = "";
 
@@ -57,36 +61,6 @@ function Stars({ reviews }) {
       <span className="sp-stars">★★★★★</span>
       <span className="sp-rating-count">({reviews})</span>
     </div>
-  );
-}
-
-function ProductCard({ p, onAddToCart }) {
-  return (
-    <Link to={`/screenprotectors/${p.id}`} className="sp-card" style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}>
-      <div className="sp-card-media">
-        {p.tag && (
-          <span className={`sp-tag ${p.tag === "HOT" ? "sp-tag-hot" : p.tag === "NEW" ? "sp-tag-new" : ""}`}>
-            {p.tag}
-          </span>
-        )}
-        <img src={p.img} alt={p.title} loading="lazy" />
-      </div>
-      <div className="sp-card-body">
-        <Stars reviews={p.reviews} />
-        <h3>{p.title}</h3>
-        <div className="sp-card-price">{p.price}</div>
-        <button 
-          className="sp-add-btn" 
-          onClick={(e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            onAddToCart(p);
-          }}
-        >
-          <IoCartOutline /> Add to Cart
-        </button>
-      </div>
-    </Link>
   );
 }
 
@@ -153,156 +127,49 @@ export default function ScreenProtectors() {
   const [sortBy, setSortBy] = useState("popularity");
 
   return (
-    <div className="sp">
-      <Header />
+    <CatalogLayout toastMessage={toastMessage}>
+      <HeroBanner 
+        bgImage="/src/assets/screen_protector_hero.png"
+        badgeText="PREMIUM GLASS"
+        title={
+          <>
+            Invisible<br />Shield.
+          </>
+        }
+        description="Edge-to-edge tempered glass. Flawless touch sensitivity, zero bubbles, ultimate impact resistance."
+      />
 
-      {toastMessage && (
-        <div className="sp-toast">
-          <IoCheckmarkCircle className="sp-toast-icon" />
-          <span>{toastMessage}</span>
-        </div>
-      )}
+      <div className="catalog-layout">
+        <FilterSidebar 
+          filterGroups={[
+            {
+              title: "Material",
+              type: "chip",
+              items: ["Tempered Glass", "Matte Glass", "Privacy Glass", "PET Film"].map(m => ({ name: m, checked: false })),
+              onChange: () => {}
+            },
+            {
+              title: "Features",
+              type: "checkbox",
+              items: ["Edge-to-Edge", "Anti-Glare", "Anti-Microbial", "Self-Healing"].map(m => ({ name: m, count: products.filter(p => p.features?.includes(m)).length, checked: false })),
+              onChange: () => {}
+            }
+          ]}
+        />
 
-      {/* Shared Page Content Container */}
-      <div className="shared-container">
-        {/* Hero Banner (User Uploaded Image) */}
-        <section className="sp-hero" style={{ padding: 0, overflow: 'hidden' }}>
-          <img 
-            src="/src/assets/screen_protector_banner_final.png" 
-            alt="Crystal Clear Protection Banner" 
-            style={{ 
-              width: '100%', 
-              height: '100%', 
-              objectFit: 'cover',
-              filter: 'brightness(1.1) contrast(1.15) saturate(1.2)' 
-            }} 
-          />
-        </section>
-
-        {/* Filter tabs */}
-        <div className="sp-filter-row">
-          <div className="sp-filter-tabs">
-            {filterTabs.map((tab, i) => (
-              <button key={tab} className={`sp-filter-tab ${i === 0 ? "sp-filter-tab-active" : ""}`}>{tab}</button>
-            ))}
-          </div>
-          <button className="sp-more-filters"><IoOptions /> More Filters</button>
-        </div>
-
-        {/* Main layout — matches skins page */}
-        <div className="sp-layout">
-          {/* Sidebar */}
-          <aside className="sp-sidebar">
-            <div className="sp-filter-group">
-              <div className="sp-filter-head">
-                <h4>Protector Type</h4>
-                <IoChevronUp className="sp-caret" />
-              </div>
-              <div className="sp-filter-list">
-                {protectorTypes.map((c) => (
-                  <div className="sp-filter-item" key={c.name}>
-                    <label>
-                      <input type="checkbox" defaultChecked={c.checked} />
-                      {c.name}
-                    </label>
-                    <span className="sp-filter-count">{c.count}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="sp-filter-group">
-              <div className="sp-filter-head">
-                <h4>Material</h4>
-                <IoChevronUp className="sp-caret" />
-              </div>
-              <div className="sp-chip-group">
-                {materials.map((m, i) => (
-                  <button key={m.name} className={`sp-chip ${i === 0 ? "sp-chip-active" : ""}`}>{m.name}</button>
-                ))}
-              </div>
-            </div>
-
-            <div className="sp-filter-group">
-              <div className="sp-filter-head">
-                <h4>Compatibility</h4>
-                <IoChevronUp className="sp-caret" />
-              </div>
-              <div className="sp-chip-group">
-                {["iPhone 15", "iPhone 14", "Galaxy S24", "iPad", "Smartwatch"].map((m) => (
-                  <button key={m} className="sp-chip">{m}</button>
-                ))}
-              </div>
-            </div>
-          </aside>
-
-          {/* Content */}
-          <main className="sp-content">
-            <div className="sp-toolbar">
-              <div className="sp-toolbar-info"><strong>12</strong> protectors found</div>
-              <div className="sp-sort">
-                <span>Sort by:</span>
-                <select value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
-                  <option value="popularity">Popularity</option>
-                  <option value="newest">Newest</option>
-                  <option value="price-asc">Price: Low to High</option>
-                  <option value="price-desc">Price: High to Low</option>
-                </select>
-              </div>
-            </div>
-
-            {/* Product grid */}
-            <div className="sp-grid">
-              {products.map((p) => <ProductCard key={p.id} p={p} onAddToCart={handleAddToCart} />)}
-            </div>
-
-            <div className="sp-load">
-              <button className="sp-load-btn">Load More Protectors</button>
-            </div>
-          </main>
-        </div>
+        <ProductGrid
+          searchQuery={""}
+          sortedProducts={products}
+          selectedCategoryName={null}
+          sortBy={sortBy}
+          setSortBy={setSortBy}
+          onResetFilters={() => {}}
+        >
+          {products.map((p) => (
+            <ProductCard key={p.id} p={p} activeCategory={null} onAddToCart={handleAddToCart} basePath="/screenprotectors" />
+          ))}
+        </ProductGrid>
       </div>
-
-      {/* Footer */}
-      <footer className="sp-footer">
-        <div className="shared-container sp-footer-inner">
-          <div className="sp-footer-brand">
-            <img src="/src/assets/logo.png" alt="IM Logo" className="sp-logo-img" style={{ height: '40px', marginBottom: '16px' }} />
-            <p>Premium tech customization and protection. Designed with precision, built for aesthetics.</p>
-            <div className="sp-socials">
-              <a href="#">𝕏</a>
-              <a href="#">ⓘ</a>
-              <a href="#">▶</a>
-            </div>
-          </div>
-          <div className="sp-footer-col">
-            <h5>Shop</h5>
-            <a href="/skins">All Skins</a>
-            <a href="/cases">All Cases</a>
-            <a href="/screenprotectors">Screen Protectors</a>
-            <a href="/stickers">All Stickers</a>
-            <a href="/#customize">Customize</a>
-          </div>
-          <div className="sp-footer-col">
-            <h5>Support</h5>
-            <a href="#">Help Center</a>
-            <a href="#">Track Order</a>
-            <a href="#">Returns</a>
-            <a href="#">Installation Guides</a>
-            <a href="#">Contact Us</a>
-          </div>
-          <div className="sp-footer-col">
-            <h5>Company</h5>
-            <a href="#">About Us</a>
-            <a href="#">Careers</a>
-            <a href="#">Privacy Policy</a>
-            <a href="#">Terms of Service</a>
-          </div>
-        </div>
-        <div className="shared-container sp-footer-bottom">
-          <span>© 2024 GadgetWrap. All rights reserved.</span>
-        </div>
-      </footer>
-    </div>
+    </CatalogLayout>
   );
 }

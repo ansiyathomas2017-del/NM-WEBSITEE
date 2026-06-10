@@ -2,7 +2,11 @@ import React, { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { IoSearch, IoPersonCircle, IoCart, IoChevronUp, IoChevronDown, IoStar, IoCartOutline, IoCheckmarkCircle } from "react-icons/io5";
 import { useCart } from "../../context/CartContext";
-import "./skins.css";
+import CatalogLayout from "../../components/catalog/CatalogLayout";
+import HeroBanner from "../../components/catalog/HeroBanner";
+import FilterSidebar from "../../components/catalog/FilterSidebar";
+import ProductGrid from "../../components/catalog/ProductGrid";
+import ProductCard from "../../components/catalog/ProductCard";
 
 // Import custom skin design images
 import texturedWavesImg from "../../assets/textured_waves_skin.png";
@@ -81,41 +85,6 @@ const allProducts = [
   { id: 15, title: "Spider Comic Edition Skin", price: "₹299", img: spiderComicImg, rating: 4.9, reviews: 245, tag: "HOT", material: "Premium Embosed" }
 ];
 
-function Stars({ rating, reviews }) {
-  return (
-    <div className="sk-stars-row">
-      <span className="sk-stars">★★★★★</span>
-      <span className="sk-rating-count">({reviews})</span>
-    </div>
-  );
-}
-
-function ProductCard({ p, activeCategory, onAddToCart }) {
-  return (
-    <div className="sk-card">
-      <Link to={`/skins/${p.id}?category=${activeCategory}`} className="sk-card-link-wrapper" style={{ display: 'block', color: 'inherit', textDecoration: 'none' }}>
-        <div className="sk-card-media">
-          {p.tag && (
-            <span className={`sk-tag ${p.tag === "HOT" ? "sk-tag-hot" : ""}`}>
-              {p.tag}
-            </span>
-          )}
-          <img src={p.img} alt={p.title} loading="lazy" />
-        </div>
-      </Link>
-      <div className="sk-card-body">
-        <Link to={`/skins/${p.id}?category=${activeCategory}`} style={{ display: 'block', color: 'inherit', textDecoration: 'none', marginBottom: '10px' }}>
-          <Stars rating={p.rating} reviews={p.reviews} />
-          <h3 style={{ margin: '6px 0' }}>{p.title}</h3>
-          <div className="sk-card-price">{p.price}</div>
-        </Link>
-        <button className="sk-add-btn" onClick={(e) => { e.preventDefault(); e.stopPropagation(); onAddToCart(p); }}>
-          <IoCartOutline /> Add to Cart
-        </button>
-      </div>
-    </div>
-  );
-}
 
 import Header from "../../components/Header";
 
@@ -227,215 +196,81 @@ export default function SkinsPage() {
   });
 
   return (
-    <div className="sk">
-      <Header />
+    <CatalogLayout toastMessage={toastMessage}>
+      <HeroBanner 
+        bgImage={heroImg}
+        badgeText="PREMIUM 3M VINYL"
+        title={
+          <>
+            Second<br />Skin.
+          </>
+        }
+        description="Ultra-precise wraps engineered to alter your device's DNA. Flawless fit, zero bulk, infinite aesthetics."
+      />
 
-      {/* Floating Toast Notification */}
-      {toastMessage && (
-        <div className="sk-toast">
-          <IoCheckmarkCircle className="sk-toast-icon" />
-          <span>{toastMessage}</span>
-        </div>
-      )}
+      <div className="catalog-layout">
+        <FilterSidebar 
+          filterGroups={[
+            {
+              title: "Device Type",
+              type: "checkbox",
+              items: deviceTypes.map(d => ({ ...d, checked: selectedDevices.includes(d.name) })),
+              onChange: handleDeviceToggle
+            },
+            {
+              title: "Materials",
+              type: "chip",
+              items: materials.map(m => ({ name: m, checked: selectedMaterials.includes(m) })),
+              onChange: handleMaterialToggle
+            },
+            {
+              title: "Colors",
+              type: "color",
+              items: colors.map(c => ({ colorHex: c, checked: false })),
+              onChange: () => {} // Colors not strictly implemented in logic
+            }
+          ]}
+        />
 
-      {/* Shared Page Content Container */}
-      <div className="shared-container">
-        {/* Hero */}
-        <section className="sk-hero">
-          <div className="sk-hero-bg" style={{ backgroundImage: `url(${heroImg})` }} />
-          <div className="sk-hero-overlay" />
-          <div className="sk-hero-content">
-            <span className="sk-hero-badge">PREMIUM 3M VINYL</span>
-            <h1>Second<br />Skin.</h1>
-            <p>Ultra-precise wraps engineered to alter your device's DNA. Flawless fit, zero bulk, infinite aesthetics.</p>
-          </div>
-        </section>
-
-        {/* Layout */}
-        <div className="sk-layout">
-        {/* Sidebar Filters */}
-        <aside className="sk-sidebar">
-          <div className="sk-filter-group">
-            <div className="sk-filter-head" onClick={() => setDeviceTypeOpen(!deviceTypeOpen)}>
-              <h4>Device Type</h4>
-              {deviceTypeOpen ? <IoChevronUp className="sk-caret" /> : <IoChevronDown className="sk-caret" />}
-            </div>
-            <div className={`sk-filter-list ${deviceTypeOpen ? "sk-filter-open" : "sk-filter-closed"}`}>
-              {deviceTypes.map((d) => (
-                <div className="sk-filter-item" key={d.name}>
-                  <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}>
-                    <input 
-                      type="checkbox" 
-                      checked={selectedDevices.includes(d.name)}
-                      onChange={() => handleDeviceToggle(d.name)}
-                      style={{ cursor: 'pointer' }}
-                    />
-                    {d.name}
-                  </label>
-                  <span className="sk-filter-count">{d.count}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="sk-filter-group">
-            <div className="sk-filter-head" onClick={() => setMaterialsOpen(!materialsOpen)}>
-              <h4>Materials</h4>
-              {materialsOpen ? <IoChevronUp className="sk-caret" /> : <IoChevronDown className="sk-caret" />}
-            </div>
-            <div className={`sk-chip-group ${materialsOpen ? "sk-filter-open" : "sk-filter-closed"}`}>
-              {materials.map((m) => {
-                const isActive = selectedMaterials.includes(m);
-                return (
-                  <button
-                    key={m}
-                    className={`sk-chip ${isActive ? "sk-chip-active" : ""}`}
-                    onClick={() => handleMaterialToggle(m)}
-                  >
-                    {m}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="sk-filter-group">
-            <div className="sk-filter-head" onClick={() => setColorsOpen(!colorsOpen)}>
-              <h4>Colors</h4>
-              {colorsOpen ? <IoChevronUp className="sk-caret" /> : <IoChevronDown className="sk-caret" />}
-            </div>
-            <div className={`sk-color-grid ${colorsOpen ? "sk-filter-open" : "sk-filter-closed"}`}>
-              {colors.map((c) => (
-                <button
-                  key={c}
-                  className="sk-color"
-                  style={{ background: c }}
-                  aria-label={`Color ${c}`}
-                />
-              ))}
-            </div>
-          </div>
-        </aside>
-
-        {/* Content */}
-        <main className="sk-content">
-          <div className="sk-toolbar">
-            <div className="sk-toolbar-info">
-              {searchQuery ? (
-                <>Showing results for "<strong>{searchQuery}</strong>" ({sortedProducts.length} skins)</>
-              ) : (
-                <>Showing <strong>{sortedProducts.length}</strong> skins {selectedDevices.length === 1 ? `for ${selectedDevices[0]}` : ""}</>
-              )}
-            </div>
-            <div className="sk-sort">
-              <span>Sort by:</span>
-              <select 
-                value={sortBy} 
-                onChange={(e) => setSortBy(e.target.value)}
-              >
-                <option value="bestselling">Bestselling</option>
-                <option value="newest">Newest</option>
-                <option value="price-asc">Price: Low to High</option>
-                <option value="price-desc">Price: High to Low</option>
-              </select>
-            </div>
-          </div>
-
-          {sortedProducts.length === 0 ? (
-            <div className="sk-no-results" style={{ padding: '48px 0', textAlign: 'center', gridColumn: '1 / -1', background: '#f8f9fa', borderRadius: '16px', border: '1px solid var(--line)', marginBottom: '32px' }}>
-              <h3 style={{ fontSize: '20px', marginBottom: '8px', fontWeight: '700', color: 'var(--ink)' }}>No skins found</h3>
-              <p style={{ color: 'var(--muted)', fontSize: '14px' }}>Try adjusting your device type or materials filters.</p>
-              <button 
-                className="sk-load-btn" 
-                style={{ marginTop: '16px', padding: '10px 24px', fontSize: '13px', cursor: 'pointer' }}
-                onClick={() => { 
-                  setSelectedDevices([]); 
-                  setSelectedMaterials([]); 
-                  if (searchQuery) {
-                    navigate(location.pathname);
-                  }
-                }}
-              >
-                Reset Filters
-              </button>
-            </div>
-          ) : (
-            <div className="sk-grid">
-              {sortedProducts.map((p, idx) => (
-                <React.Fragment key={p.id}>
-                  {idx === 3 && (
-                    <div className="sk-promo">
-                      <div className="sk-promo-text">
-                        <div className="sk-promo-eyebrow">ARTIST COLLABORATION</div>
-                        <h3>The Cyber Void</h3>
-                        <p>Limited edition holographic finishes designed by digital artist Vexx.</p>
-                      </div>
-                      <button className="sk-promo-btn">Explore Collection</button>
-                    </div>
-                  )}
-                  <ProductCard p={p} activeCategory={getActiveCategory()} onAddToCart={handleAddToCart} />
-                </React.Fragment>
-              ))}
-              {sortedProducts.length < 4 && (
-                <div className="sk-promo">
-                  <div className="sk-promo-text">
-                    <div className="sk-promo-eyebrow">ARTIST COLLABORATION</div>
+        <ProductGrid
+          searchQuery={searchQuery}
+          sortedProducts={sortedProducts}
+          selectedCategoryName={selectedDevices.length === 1 ? selectedDevices[0] : null}
+          sortBy={sortBy}
+          setSortBy={setSortBy}
+          onResetFilters={() => {
+            setSelectedDevices([]);
+            setSelectedMaterials([]);
+            if (searchQuery) navigate(location.pathname);
+          }}
+        >
+          {sortedProducts.map((p, idx) => (
+            <React.Fragment key={p.id}>
+              {idx === 3 && (
+                <div className="catalog-promo">
+                  <div className="catalog-promo-text">
+                    <div className="catalog-promo-eyebrow">ARTIST COLLABORATION</div>
                     <h3>The Cyber Void</h3>
                     <p>Limited edition holographic finishes designed by digital artist Vexx.</p>
                   </div>
-                  <button className="sk-promo-btn">Explore Collection</button>
+                  <button className="catalog-promo-btn">Explore Collection</button>
                 </div>
               )}
+              <ProductCard p={p} activeCategory={getActiveCategory()} onAddToCart={handleAddToCart} basePath="/skins" />
+            </React.Fragment>
+          ))}
+          {sortedProducts.length > 0 && sortedProducts.length < 4 && (
+            <div className="catalog-promo">
+              <div className="catalog-promo-text">
+                <div className="catalog-promo-eyebrow">ARTIST COLLABORATION</div>
+                <h3>The Cyber Void</h3>
+                <p>Limited edition holographic finishes designed by digital artist Vexx.</p>
+              </div>
+              <button className="catalog-promo-btn">Explore Collection</button>
             </div>
           )}
-
-          <div className="sk-load">
-            <button className="sk-load-btn">Load More Skins</button>
-          </div>
-        </main>
+        </ProductGrid>
       </div>
-      </div>
-
-      {/* Footer */}
-      <footer className="sk-footer">
-        <div className="shared-container sk-footer-inner">
-          <div className="sk-footer-brand">
-            <img src="/src/assets/logo.png" alt="IM Logo" className="sk-logo-img" style={{ height: '40px', marginBottom: '16px' }} />
-            <p>Premium tech customization and protection. Designed with precision, built for aesthetics.</p>
-            <div className="sk-socials">
-              <a href="#">𝕏</a>
-              <a href="#">ⓘ</a>
-              <a href="#">▶</a>
-            </div>
-          </div>
-          <div className="sk-footer-col">
-            <h5>Shop</h5>
-            <a href="/skins">All Skins</a>
-            <a href="/cases">All Cases</a>
-            <a href="/stickers">All Stickers</a>
-            <a href="/#customize">Customize</a>
-            <a href="/#track">Track Order</a>
-          </div>
-          <div className="sk-footer-col">
-            <h5>Support</h5>
-            <a href="#">Help Center</a>
-            <a href="#">Track Order</a>
-            <a href="#">Returns</a>
-            <a href="#">Installation Guides</a>
-            <a href="#">Contact Us</a>
-          </div>
-          <div className="sk-footer-col">
-            <h5>Company</h5>
-            <a href="#">About Us</a>
-            <a href="#">Careers</a>
-            <a href="#">Privacy Policy</a>
-            <a href="#">Terms of Service</a>
-          </div>
-        </div>
-        <div className="shared-container sk-footer-bottom">
-          <span>© 2026 GadgetWrap. All rights reserved.</span>
-        </div>
-      </footer>
-    </div>
+    </CatalogLayout>
   );
 }

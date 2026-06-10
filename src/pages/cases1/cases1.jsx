@@ -2,7 +2,11 @@ import React, { useState } from "react";
 import { useLocation, useNavigate, Link } from "react-router-dom";
 import { IoSearch, IoPersonCircle, IoCart, IoChevronUp, IoChevronDown, IoCartOutline, IoOptions, IoCheckmarkCircle, IoPhonePortraitOutline, IoClose } from "react-icons/io5";
 import { useCart } from "../../context/CartContext";
-import "./cases1.css";
+import CatalogLayout from "../../components/catalog/CatalogLayout";
+import HeroBanner from "../../components/catalog/HeroBanner";
+import FilterSidebar from "../../components/catalog/FilterSidebar";
+import ProductGrid from "../../components/catalog/ProductGrid";
+import ProductCard from "../../components/catalog/ProductCard";
 
 const caseHeroImg = "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&w=1200&q=80";
 const newArrivalImg = "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=1200&q=80";
@@ -73,37 +77,6 @@ function Stars({ reviews }) {
     <div className="cs-stars-row">
       <span className="cs-stars">★★★★★</span>
       <span className="cs-rating-count">({reviews})</span>
-    </div>
-  );
-}
-
-function ProductCard({ p, onAddToCart }) {
-  return (
-    <div className="cs-card">
-      <Link to={`/cases/${p.id}`} className="cs-card-link-wrapper" style={{ display: 'block', color: 'inherit', textDecoration: 'none' }}>
-        <div className="cs-card-media">
-          {p.tag && (
-            <span className={`cs-tag ${p.tag === "HOT" ? "cs-tag-hot" : p.tag === "NEW" ? "cs-tag-new" : ""}`}>
-              {p.tag}
-            </span>
-          )}
-          <img src={p.img} alt={p.title} loading="lazy" />
-        </div>
-      </Link>
-      <div className="cs-card-body">
-        <Link to={`/cases/${p.id}`} style={{ display: 'block', color: 'inherit', textDecoration: 'none', marginBottom: '8px' }}>
-          <Stars reviews={p.reviews} />
-          <h3 style={{ fontSize: '13px', fontWeight: '600', margin: '4px 0 6px 0', lineHeight: '1.4' }}>{p.title}</h3>
-          <div className="cs-card-price" style={{ margin: 0 }}>{p.price}</div>
-        </Link>
-        <button 
-          className="cs-add-btn" 
-          onClick={(e) => { e.preventDefault(); e.stopPropagation(); onAddToCart(p); }}
-          style={{ marginTop: '12px' }}
-        >
-          <IoCartOutline /> Add to Cart
-        </button>
-      </div>
     </div>
   );
 }
@@ -300,31 +273,13 @@ export default function Cases() {
   };
 
   return (
-    <div className="cs">
-      <Header />
-
-      {toastMessage && (
-        <div className="cs-toast">
-          <IoCheckmarkCircle className="cs-toast-icon" />
-          <span>{toastMessage}</span>
-        </div>
-      )}
-
-      {/* Shared Page Content Container */}
-      <div className="shared-container">
-        {/* Hero Banner (User Uploaded High Quality Image) */}
-        <section className="cs-hero" style={{ padding: 0, overflow: 'hidden', display: 'block' }}>
-          <img 
-            src="/src/assets/cases_hero_banner.jpg" 
-            alt="Armor Up Stay Sleek Banner" 
-            style={{ 
-              width: '100%', 
-              height: '100%', 
-              objectFit: 'cover',
-              filter: 'brightness(1.05) contrast(1.1) saturate(1.15)' 
-            }} 
-          />
-        </section>
+    <CatalogLayout toastMessage={toastMessage}>
+      <HeroBanner 
+        bgImage="/src/assets/cases_hero_banner.jpg"
+        badgeText=""
+        title=""
+        description=""
+      />
 
       {/* Device Selector Banner */}
       <div className={`cs-device-selector ${deviceConfirmed ? 'cs-device-selector-confirmed' : ''}`}>
@@ -395,200 +350,59 @@ export default function Cases() {
         <button className="cs-more-filters"><IoOptions /> More Filters</button>
       </div>
 
-      {/* Main layout */}
-      <div className="cs-layout">
-        {/* Sidebar */}
-        <aside className="cs-sidebar">
-          {/* Device Category Filter Group */}
-          <div className="cs-filter-group">
-            <div className="cs-filter-head" onClick={() => setCategoryOpen(!categoryOpen)}>
-              <h4>Device Category</h4>
-              {categoryOpen ? <IoChevronUp className="cs-caret" /> : <IoChevronDown className="cs-caret" />}
-            </div>
-            <div className={`cs-filter-list ${categoryOpen ? "cs-filter-open" : "cs-filter-closed"}`}>
-              {[
+      <div className="catalog-layout">
+        <FilterSidebar 
+          filterGroups={[
+            {
+              title: "Device Category",
+              type: "checkbox",
+              items: [
                 { name: "Mobiles", key: "Mobiles" },
                 { name: "MacBook Cases", key: "laptop-Mac" },
                 { name: "Windows Cases", key: "laptop-Windows" }
-              ].map((cat) => {
-                const count = products.filter(p => p.category === cat.key).length;
-                return (
-                  <div className="cs-filter-item" key={cat.key}>
-                    <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}>
-                      <input 
-                        type="checkbox" 
-                        checked={selectedCategories.includes(cat.key)} 
-                        onChange={() => handleCategoryToggle(cat.key)}
-                        style={{ cursor: 'pointer' }}
-                      />
-                      {cat.name}
-                    </label>
-                    <span className="cs-filter-count">{count}</span>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
+              ].map(c => ({ name: c.name, count: products.filter(p => p.category === c.key).length, checked: selectedCategories.includes(c.key) })),
+              onChange: (name) => {
+                const map = {"Mobiles": "Mobiles", "MacBook Cases": "laptop-Mac", "Windows Cases": "laptop-Windows"};
+                handleCategoryToggle(map[name]);
+              }
+            },
+            {
+              title: "Case Type",
+              type: "checkbox",
+              items: caseTypes.map(c => ({ name: c.name, count: products.filter(p => p.caseType === c.key).length, checked: selectedTypes.includes(c.key) })),
+              onChange: (name) => {
+                const key = caseTypes.find(c => c.name === name)?.key;
+                if(key) handleTypeToggle(key);
+              }
+            },
+            {
+              title: "Material",
+              type: "chip",
+              items: ["Silicone", "Aramid", "Leather", "Polycarbonate", "TPU"].map(m => ({ name: m, checked: selectedMaterials.includes(m) })),
+              onChange: handleMaterialToggle
+            },
+            {
+              title: "Compatibility",
+              type: "chip",
+              items: compatibilityOptions.map(m => ({ name: m, checked: selectedCompatibilities.includes(m) })),
+              onChange: handleCompatibilityToggle
+            }
+          ]}
+        />
 
-          {/* Case Type Filter Group */}
-          <div className="cs-filter-group">
-            <div className="cs-filter-head" onClick={() => setTypeOpen(!typeOpen)}>
-              <h4>Case Type</h4>
-              {typeOpen ? <IoChevronUp className="cs-caret" /> : <IoChevronDown className="cs-caret" />}
-            </div>
-            <div className={`cs-filter-list ${typeOpen ? "cs-filter-open" : "cs-filter-closed"}`}>
-              {caseTypes.map((c) => {
-                const count = products.filter(p => p.caseType === c.key).length;
-                return (
-                  <div className="cs-filter-item" key={c.key}>
-                    <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}>
-                      <input 
-                        type="checkbox" 
-                        checked={selectedTypes.includes(c.key)} 
-                        onChange={() => handleTypeToggle(c.key)}
-                        style={{ cursor: 'pointer' }}
-                      />
-                      {c.name}
-                    </label>
-                    <span className="cs-filter-count">{count}</span>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Material Filter Group */}
-          <div className="cs-filter-group">
-            <div className="cs-filter-head" onClick={() => setMaterialOpen(!materialOpen)}>
-              <h4>Material</h4>
-              {materialOpen ? <IoChevronUp className="cs-caret" /> : <IoChevronDown className="cs-caret" />}
-            </div>
-            <div className={`cs-chip-group ${materialOpen ? "cs-filter-open" : "cs-filter-closed"}`}>
-              {["Silicone", "Aramid", "Leather", "Polycarbonate", "TPU"].map((m) => {
-                const isActive = selectedMaterials.includes(m);
-                return (
-                  <button 
-                    key={m} 
-                    className={`cs-chip ${isActive ? "cs-chip-active" : ""}`}
-                    onClick={() => handleMaterialToggle(m)}
-                  >
-                    {m}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Compatibility Filter Group */}
-          <div className="cs-filter-group">
-            <div className="cs-filter-head" onClick={() => setCompatibilityOpen(!compatibilityOpen)}>
-              <h4>Compatibility</h4>
-              {compatibilityOpen ? <IoChevronUp className="cs-caret" /> : <IoChevronDown className="cs-caret" />}
-            </div>
-            <div className={`cs-chip-group ${compatibilityOpen ? "cs-filter-open" : "cs-filter-closed"}`}>
-              {compatibilityOptions.map((comp) => {
-                const isActive = selectedCompatibilities.includes(comp);
-                return (
-                  <button 
-                    key={comp} 
-                    className={`cs-chip ${isActive ? "cs-chip-active" : ""}`}
-                    onClick={() => handleCompatibilityToggle(comp)}
-                  >
-                    {comp}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </aside>
-
-        {/* Content */}
-        <main className="cs-content">
-          <div className="cs-toolbar">
-            <div className="cs-toolbar-info">
-              {searchQuery ? (
-                <>Showing results for "<strong>{searchQuery}</strong>" ({sortedProducts.length} cases)</>
-              ) : (
-                <>Showing <strong>{sortedProducts.length}</strong> cases{selectedCategories.length === 1 ? ` for ${selectedCategories[0]}` : ""}</>
-              )}
-            </div>
-            <div className="cs-sort">
-              <span>Sort by:</span>
-              <select value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
-                <option value="popularity">Popularity</option>
-                <option value="newest">Newest</option>
-                <option value="price-asc">Price: Low to High</option>
-                <option value="price-desc">Price: High to Low</option>
-              </select>
-            </div>
-          </div>
-
-          {/* Product grid */}
-          {sortedProducts.length === 0 ? (
-            <div className="cs-no-results" style={{ padding: '48px 0', textAlign: 'center', background: '#f8f9fa', borderRadius: '16px', border: '1px solid #e7e7ea', width: '100%', gridColumn: '1 / -1', marginBottom: '32px' }}>
-              <h3 style={{ fontSize: '20px', marginBottom: '8px', fontWeight: '700', color: '#0c0d10' }}>No cases found</h3>
-              <p style={{ color: '#6b7280', fontSize: '14px' }}>Try searching for a different keyword or category.</p>
-              <button 
-                className="cs-load-btn" 
-                style={{ marginTop: '16px', padding: '10px 24px', fontSize: '13px', cursor: 'pointer' }}
-                onClick={handleResetFilters}
-              >
-                Reset Filters
-              </button>
-            </div>
-          ) : (
-            <div className="cs-grid">
-              {sortedProducts.map((p) => <ProductCard key={p.id} p={p} onAddToCart={handleAddToCart} />)}
-            </div>
-          )}
-
-          <div className="cs-load">
-            <button className="cs-load-btn">Load More Cases</button>
-          </div>
-        </main>
+        <ProductGrid
+          searchQuery={searchQuery}
+          sortedProducts={sortedProducts}
+          selectedCategoryName={selectedCategories.length === 1 ? selectedCategories[0] : null}
+          sortBy={sortBy}
+          setSortBy={setSortBy}
+          onResetFilters={handleResetFilters}
+        >
+          {sortedProducts.map((p) => (
+            <ProductCard key={p.id} p={p} activeCategory={selectedCategories[0]} onAddToCart={handleAddToCart} basePath="/cases" />
+          ))}
+        </ProductGrid>
       </div>
-      </div>
-
-      {/* Footer */}
-      <footer className="cs-footer">
-        <div className="shared-container cs-footer-inner">
-          <div className="cs-footer-brand">
-            <img src="/src/assets/logo.png" alt="IM Logo" className="cs-logo-img" style={{ height: '40px', marginBottom: '16px' }} />
-            <p>Premium tech customization and protection. Designed with precision, built for aesthetics.</p>
-            <div className="cs-socials">
-              <a href="#">𝕏</a>
-              <a href="#">ⓘ</a>
-              <a href="#">▶</a>
-            </div>
-          </div>
-          <div className="cs-footer-col">
-            <h5>Shop</h5>
-            <a href="/skins">All Skins</a>
-            <a href="/cases">All Cases</a>
-            <a href="/stickers">All Stickers</a>
-            <a href="/#customize">Customize</a>
-            <a href="/#track">Track Order</a>
-          </div>
-          <div className="cs-footer-col">
-            <h5>Support</h5>
-            <a href="#">Help Center</a>
-            <a href="#">Track Order</a>
-            <a href="#">Returns</a>
-            <a href="#">Installation Guides</a>
-            <a href="#">Contact Us</a>
-          </div>
-          <div className="cs-footer-col">
-            <h5>Company</h5>
-            <a href="#">About Us</a>
-            <a href="#">Careers</a>
-            <a href="#">Privacy Policy</a>
-            <a href="#">Terms of Service</a>
-          </div>
-        </div>
-        <div className="shared-container cs-footer-bottom">
-          <span>© 2026 GadgetWrap. All rights reserved.</span>
-        </div>
-      </footer>
-    </div>
+    </CatalogLayout>
   );
 }
