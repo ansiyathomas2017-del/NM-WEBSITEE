@@ -32,9 +32,11 @@ export default function ProductCard({ p, activeCategory, onAddToCart, basePath }
           <h3 style={{ margin: '6px 0' }}>{p.title}</h3>
           <div className="catalog-card-price">{p.price}</div>
         </Link>
-        <button className="catalog-add-btn" onClick={(e) => { e.preventDefault(); e.stopPropagation(); onAddToCart(p); }}>
-          <IoCartOutline /> Add to Cart
-        </button>
+        {onAddToCart && (
+          <button className="catalog-add-btn" onClick={(e) => { e.preventDefault(); e.stopPropagation(); onAddToCart(p); }}>
+            <IoCartOutline /> Add to Cart
+          </button>
+        )}
       </div>
     </div>
   );

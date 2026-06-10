@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { IoSearch, IoPersonCircle, IoCart, IoChevronUp, IoChevronDown, IoStar, IoCartOutline, IoCheckmarkCircle } from "react-icons/io5";
-import { useCart } from "../../context/CartContext";
 import CatalogLayout from "../../components/catalog/CatalogLayout";
 import HeroBanner from "../../components/catalog/HeroBanner";
 import FilterSidebar from "../../components/catalog/FilterSidebar";
@@ -20,6 +19,17 @@ import spiderComicImg from "../../assets/spider_comic_skin.png";
 
 // Hero / promo / product imagery (reusing the same Pinterest CDN as HomePage)
 const heroImg = "https://i.pinimg.com/736x/a4/9f/1c/a49f1c682f842257e1b85b42167a7894.jpg";
+
+const skinBannerImages = [
+  texturedWavesImg,
+  galaxyEdgeImg,
+  theRoarImg,
+  gtrsCarImg,
+  fragileDesignImg,
+  beKindImg,
+  pinkMonsterImg,
+  spiderComicImg,
+];
 
 const seafoamSkin = "https://i.pinimg.com/736x/1a/47/38/1a4738d7e2ed83f98e823bf22b7a2503.jpg";
 const matteBlack = "https://i.pinimg.com/1200x/dc/03/02/dc0302337dcc48b8b95f08bc00d0e9e0.jpg";
@@ -53,10 +63,7 @@ const deviceTypes = [
   { name: "GoPro", count: 24 },
   { name: "Buds", count: 18 },
   { name: "Car Keys", count: 15 },
-  { name: "Chargers", count: 12 },
   { name: "Drone", count: 10 },
-  { name: "Gimbal", count: 8 },
-  { name: "Flash", count: 6 },
 ];
 
 const materials = ["Transparent", "Plain", "Premium Matte", "Premium Embosed"];
@@ -68,33 +75,32 @@ const colors = [
 
 // Design-based products instead of device-tied products
 const allProducts = [
-  { id: 1, title: "Textured Waves Skin", price: "₹250", img: texturedWavesImg, rating: 4.8, reviews: 712, tag: "NEW", material: "Premium Matte" },
-  { id: 2, title: "Alpha Skin", price: "₹250", img: matteBlack, rating: 4.7, reviews: 1342, tag: "BESTSELLER", material: "Premium Matte" },
-  { id: 3, title: "Galaxy Edge Skin", price: "₹250", img: galaxyEdgeImg, rating: 4.5, reviews: 88, tag: null, material: "Premium Matte" },
-  { id: 4, title: "The Roar Skin", price: "₹250", img: theRoarImg, rating: 4.8, reviews: 312, tag: null, material: "Premium Embosed" },
-  { id: 5, title: "GTRS Car Skin", price: "₹250", img: gtrsCarImg, rating: 4.7, reviews: 154, tag: null, material: "Premium Matte" },
-  { id: 6, title: "Mustang Racer Skin", price: "₹250", img: aramidCase, rating: 4.9, reviews: 420, tag: "HOT", material: "Premium Embosed" },
-  { id: 7, title: "Green Mustang Skin", price: "₹250", img: siliconCase, rating: 4.4, reviews: 68, tag: null, material: "Plain" },
-  { id: 8, title: "BMW Edition Skin", price: "₹250", img: clearTripCase, rating: 4.6, reviews: 198, tag: null, material: "Transparent" },
-  { id: 9, title: "Two Dimension Skin", price: "₹250", img: detail1, rating: 4.5, reviews: 74, tag: null, material: "Premium Embosed" },
-  { id: 10, title: "Fragile Design Skin", price: "₹250", img: fragileDesignImg, rating: 4.3, reviews: 52, tag: null, material: "Plain" },
-  { id: 11, title: "Be Kind Skin", price: "₹250", img: beKindImg, rating: 4.7, reviews: 89, tag: null, material: "Premium Matte" },
-  { id: 12, title: "Pink Monster Skin", price: "₹250", img: pinkMonsterImg, rating: 4.5, reviews: 43, tag: null, material: "Plain" },
-  { id: 13, title: "Ray of Hope Skin", price: "₹250", img: concrete, rating: 4.2, reviews: 31, tag: null, material: "Premium Matte" },
-  { id: 14, title: "Lion Pride Skin", price: "₹250", img: detail2, rating: 4.6, reviews: 178, tag: null, material: "Transparent" },
-  { id: 15, title: "Spider Comic Edition Skin", price: "₹299", img: spiderComicImg, rating: 4.9, reviews: 245, tag: "HOT", material: "Premium Embosed" }
+  { id: 1, title: "Textured Waves Skin", price: "₹250", img: texturedWavesImg, rating: 4.8, reviews: 712, tag: "NEW", material: "Premium Matte", deviceType: "Mobile" },
+  { id: 2, title: "Alpha Skin", price: "₹250", img: matteBlack, rating: 4.7, reviews: 1342, tag: "BESTSELLER", material: "Premium Matte", deviceType: "Mobile" },
+  { id: 3, title: "Galaxy Edge Skin", price: "₹250", img: galaxyEdgeImg, rating: 4.5, reviews: 88, tag: null, material: "Premium Matte", deviceType: "Mobile" },
+  { id: 4, title: "The Roar Skin", price: "₹250", img: theRoarImg, rating: 4.8, reviews: 312, tag: null, material: "Premium Embosed", deviceType: "Laptop" },
+  { id: 5, title: "GTRS Car Skin", price: "₹250", img: gtrsCarImg, rating: 4.7, reviews: 154, tag: null, material: "Premium Matte", deviceType: "Laptop" },
+  { id: 6, title: "Mustang Racer Skin", price: "₹250", img: aramidCase, rating: 4.9, reviews: 420, tag: "HOT", material: "Premium Embosed", deviceType: "Laptop" },
+  { id: 7, title: "Green Mustang Skin", price: "₹250", img: siliconCase, rating: 4.4, reviews: 68, tag: null, material: "Plain", deviceType: "Mobile" },
+  { id: 8, title: "BMW Edition Skin", price: "₹250", img: clearTripCase, rating: 4.6, reviews: 198, tag: null, material: "Transparent", deviceType: "Laptop" },
+  { id: 9, title: "Two Dimension Skin", price: "₹250", img: detail1, rating: 4.5, reviews: 74, tag: null, material: "Premium Embosed", deviceType: "Mobile" },
+  { id: 10, title: "Fragile Design Skin", price: "₹250", img: fragileDesignImg, rating: 4.3, reviews: 52, tag: null, material: "Plain", deviceType: "Laptop" },
+  { id: 11, title: "Be Kind Skin", price: "₹250", img: beKindImg, rating: 4.7, reviews: 89, tag: null, material: "Premium Matte", deviceType: "Mobile" },
+  { id: 12, title: "Pink Monster Skin", price: "₹250", img: pinkMonsterImg, rating: 4.5, reviews: 43, tag: null, material: "Plain", deviceType: "Laptop" },
+  { id: 13, title: "Ray of Hope Skin", price: "₹250", img: concrete, rating: 4.2, reviews: 31, tag: null, material: "Premium Matte", deviceType: "Mobile" },
+  { id: 14, title: "Lion Pride Skin", price: "₹250", img: detail2, rating: 4.6, reviews: 178, tag: null, material: "Transparent", deviceType: "Laptop" },
+  { id: 15, title: "Spider Comic Edition Skin", price: "₹299", img: spiderComicImg, rating: 4.9, reviews: 245, tag: "HOT", material: "Premium Embosed", deviceType: "Mobile" }
 ];
 
 
 import Header from "../../components/Header";
 
 export default function SkinsPage() {
-  const { addToCart } = useCart();
   const location = useLocation();
   const navigate = useNavigate();
   const searchQuery = new URLSearchParams(location.search).get("search") || "";
 
-  const [toastMessage, setToastMessage] = useState("");
+  const [toastMessage] = useState("");
   const [deviceTypeOpen, setDeviceTypeOpen] = useState(true);
   const [materialsOpen, setMaterialsOpen] = useState(true);
   const [colorsOpen, setColorsOpen] = useState(true);
@@ -135,23 +141,6 @@ export default function SkinsPage() {
     }
   };
 
-  const handleAddToCart = (p) => {
-    const activeCategory = getActiveCategory();
-    const { brand, model } = resolveDeviceDetails(activeCategory);
-
-    addToCart(p, 1, {
-      brand,
-      model,
-      coverage: "standard",
-      type: "skin"
-    });
-
-    setToastMessage(`Added ${p.title} (${brand} ${model} - Standard) to cart!`);
-    setTimeout(() => {
-      setToastMessage("");
-    }, 4000);
-  };
-
   const handleDeviceToggle = (name) => {
     if (selectedDevices.includes(name)) {
       setSelectedDevices(selectedDevices.filter((d) => d !== name));
@@ -169,10 +158,14 @@ export default function SkinsPage() {
   };
 
   const filteredProducts = allProducts.filter((p) => {
-    // Designs apply to all categories, so we bypass deviceType check
-    const matchesMaterial = selectedMaterials.length === 0 || selectedMaterials.includes(p.material);
-    const matchesSearch = !searchQuery || p.title.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesMaterial && matchesSearch;
+    const matchesDevice =
+      selectedDevices.length === 0 || selectedDevices.includes(p.deviceType);
+    const matchesMaterial =
+      selectedMaterials.length === 0 || selectedMaterials.includes(p.material);
+    const matchesSearch =
+      !searchQuery || p.title.toLowerCase().includes(searchQuery.toLowerCase());
+
+    return matchesDevice && matchesMaterial && matchesSearch;
   });
 
   const [sortBy, setSortBy] = useState("bestselling");
@@ -198,15 +191,38 @@ export default function SkinsPage() {
   return (
     <CatalogLayout toastMessage={toastMessage}>
       <HeroBanner 
-        bgImage={heroImg}
-        badgeText="PREMIUM 3M VINYL"
-        title={
-          <>
-            Second<br />Skin.
-          </>
-        }
-        description="Ultra-precise wraps engineered to alter your device's DNA. Flawless fit, zero bulk, infinite aesthetics."
+        images={skinBannerImages}
+        showText={false}
+        imageLayout="split"
       />
+
+      <section className="catalog-square-gallery" aria-label="Featured skin styles">
+        <div className="catalog-square-gallery-header">
+          <div>
+            <p className="catalog-square-eyebrow">Curated skin styles</p>
+            <h2>Pick a look that fits your vibe</h2>
+          </div>
+        </div>
+
+        <div className="catalog-square-grid">
+          {[
+            { title: "Textured Waves", image: texturedWavesImg, tag: "Matte" },
+            { title: "Galaxy Edge", image: galaxyEdgeImg, tag: "Gloss" },
+            { title: "The Roar", image: theRoarImg, tag: "Embossed" },
+            { title: "GTRS Car", image: gtrsCarImg, tag: "Dynamic" },
+          ].map((item) => (
+            <article key={item.title} className="catalog-square-card">
+              <div className="catalog-square-media">
+                <img src={item.image} alt={item.title} />
+              </div>
+              <div className="catalog-square-card-body">
+                <span className="catalog-square-tag">{item.tag}</span>
+                <h3>{item.title}</h3>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
 
       <div className="catalog-layout">
         <FilterSidebar 
@@ -244,31 +260,9 @@ export default function SkinsPage() {
             if (searchQuery) navigate(location.pathname);
           }}
         >
-          {sortedProducts.map((p, idx) => (
-            <React.Fragment key={p.id}>
-              {idx === 3 && (
-                <div className="catalog-promo">
-                  <div className="catalog-promo-text">
-                    <div className="catalog-promo-eyebrow">ARTIST COLLABORATION</div>
-                    <h3>The Cyber Void</h3>
-                    <p>Limited edition holographic finishes designed by digital artist Vexx.</p>
-                  </div>
-                  <button className="catalog-promo-btn">Explore Collection</button>
-                </div>
-              )}
-              <ProductCard p={p} activeCategory={getActiveCategory()} onAddToCart={handleAddToCart} basePath="/skins" />
-            </React.Fragment>
+          {sortedProducts.map((p) => (
+            <ProductCard key={p.id} p={p} activeCategory={getActiveCategory()} basePath="/skins" />
           ))}
-          {sortedProducts.length > 0 && sortedProducts.length < 4 && (
-            <div className="catalog-promo">
-              <div className="catalog-promo-text">
-                <div className="catalog-promo-eyebrow">ARTIST COLLABORATION</div>
-                <h3>The Cyber Void</h3>
-                <p>Limited edition holographic finishes designed by digital artist Vexx.</p>
-              </div>
-              <button className="catalog-promo-btn">Explore Collection</button>
-            </div>
-          )}
         </ProductGrid>
       </div>
     </CatalogLayout>
