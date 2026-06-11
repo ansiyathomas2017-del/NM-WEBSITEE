@@ -67,11 +67,15 @@ function Stars({ reviews }) {
 export default function Accessories() {
   const { addToCart } = useCart();
   const location = useLocation();
-  const searchQuery = new URLSearchParams(location.search).get("search") || "";
+  const searchParams = new URLSearchParams(location.search);
+  const searchQuery = searchParams.get("search") || "";
+  const initialCategory = searchParams.get("category");
   const [toastMessage, setToastMessage] = useState("");
   
   // State for selected category filtering (empty by default to show all)
-  const [selectedCategories, setSelectedCategories] = useState([]);
+  const [selectedCategories, setSelectedCategories] = useState(
+    categoryTabs.some((tab) => tab.value.includes(initialCategory)) ? [initialCategory] : []
+  );
   
   // Sidebar selection states (empty by default so they are unselected until clicked)
   const [selectedTypes, setSelectedTypes] = useState([]);

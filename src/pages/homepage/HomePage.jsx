@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { IoSearch, IoPersonCircle, IoCart, IoCheckmarkCircle } from "react-icons/io5";
-// import { Link } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { useCart } from "../../context/CartContext";
 import heroCopy from "../../assets/hero-copy.svg";
 import heroCopyHolographic from "../../assets/hero-copy-holographic.svg";
@@ -15,6 +15,7 @@ import categoryAudio from "../../assets/category-audio.png";
 import categoryCamera from "../../assets/category-camera.png";
 import categoryWearable from "../../assets/category-wearable.png";
 import categoryAccessories from "../../assets/category-accessories.png";
+import screenProtector from "../screenprotectors/images/aebe2156774ffd9fe1c08d5ec5d73a7a.jpg";
 import "./HomePage.css";
 
 // Production placeholder images matching specific product and category contexts
@@ -25,7 +26,7 @@ const caseLeather = "https://i.pinimg.com/736x/ff/ff/55/ffff55b0d4bcb546c3a74029
 const skinAurora = "https://i.pinimg.com/1200x/9f/51/20/9f5120c406d15a19b574c3b54b73d738.jpg";
 const skinCarbon = "https://i.pinimg.com/1200x/81/da/75/81da75891cc81951d8bb07553fdae8a0.jpg";
 const skinPrism = "https://i.pinimg.com/736x/63/75/e0/6375e0306bb9c7073c9d65000ffb854c.jpg";
-const stickersPack = "https://i.pinimg.com/736x/52/a7/d1/52a7d1e1087494851f0b1e9ddc60d5d1.jpg";
+const accessoryAdapter = "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=800&auto=format&fit=crop&q=80";
 const printWall = "https://i.pinimg.com/736x/4c/b2/de/4cb2dedf88067db4006d227d5f59b4b5.jpg";
 const impactImg = "https://i.pinimg.com/736x/fd/a0/e3/fda0e308ce0f741cca90b7d9b32f04fe.jpg";
 const printArt1 = "https://i.pinimg.com/736x/95/1d/2f/951d2fafe031df09b327cb379df500bd.jpg";
@@ -84,18 +85,18 @@ const heroBanners = [
 ];
 
 const collections = [
-  { title: "Naturalist", img: skinAurora },
-  { title: "Pastel and Holo", img: caseBlack },
-  { title: "Clear Cases", img: skinPrism },
-  { title: "Camera Skins", img: stickersPack },
+  { title: "Skins", img: skinAurora, to: "/skins" },
+  { title: "Cases", img: caseBlack, to: "/cases" },
+  { title: "Screen Protectors", img: screenProtector, to: "/screenprotectors" },
+  { title: "Accessories", img: accessoryAdapter, to: "/accessories" },
 ];
 const categories = [
-  { name: "Laptops", img: categoryLaptop },
-  { name: "Phones", img: categoryPhone },
-  { name: "Audio", img: categoryAudio },
-  { name: "Cameras", img: categoryCamera },
-  { name: "Wearables", img: categoryWearable },
-  { name: "Accessories", img: categoryAccessories },
+  { name: "Laptops", img: categoryLaptop, to: "/category/laptops" },
+  { name: "Phones", img: categoryPhone, to: "/category/phones" },
+  { name: "Audio", img: categoryAudio, to: "/category/audio" },
+  { name: "Cameras", img: categoryCamera, to: "/category/cameras" },
+  { name: "Wearables", img: categoryWearable, to: "/category/wearables" },
+  { name: "Accessories", img: categoryAccessories, to: "/category/accessories" },
 ];
 
 /* const phoneSubcategories = [
@@ -312,11 +313,10 @@ export default function HomePage() {
         <div className="hp-container shared-container">
           <div className="hp-section-head">
             <h2>Explore the Collections</h2>
-            <a className="hp-link" href="#">View all →</a>
           </div>
           <div className="hp-grid-4 hp-reveal-stagger">
             {collections.map((c) => (
-              <div className="hp-card" key={c.title}>
+              <Link className="hp-card" to={c.to} key={c.title}>
                 <div className="hp-card-media">
                   <img src={c.img} alt={c.title} loading="lazy" />
                 </div>
@@ -324,7 +324,7 @@ export default function HomePage() {
                   <h3>{c.title}</h3>
                   <p>Curated picks for every device</p>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </div>
@@ -354,16 +354,16 @@ export default function HomePage() {
           </div>
           <div className="hp-grid-6 hp-reveal-stagger">
             {categories.map((c) => (
-              <button
-                type="button"
+              <Link
                 className="hp-cat"
                 key={c.name}
+                to={c.to}
               >
                 <div className="hp-cat-img">
                   <img src={c.img} alt={c.name} loading="lazy" />
                 </div>
                 <span>{c.name}</span>
-              </button>
+              </Link>
             ))}
           </div>
           {/* Phone subcategory panel disabled.

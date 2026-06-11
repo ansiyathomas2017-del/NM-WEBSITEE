@@ -148,6 +148,7 @@ export default function Header() {
     : allSearchProducts.slice(0, 3); // Trending/Featured products when empty
 
   return (
+    <>
     <div className="hp-header-wrapper">
       <div className="hp-announce">Free shipping on orders over ₹4,000 — Limited time</div>
 
@@ -304,5 +305,7 @@ export default function Header() {
         <div className="hp-search-backdrop" onClick={() => setIsSearchOpen(false)} />
       )}
     </div>
+    <div className="hp-header-spacer" aria-hidden="true" />
+    </>
   );
 }

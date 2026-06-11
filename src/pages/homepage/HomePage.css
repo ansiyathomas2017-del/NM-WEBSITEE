@@ -74,20 +74,13 @@ html, body {
   width: 100%;
 }
 
-/* Header styles moved to Header.css */
-.hp .hp-header-wrapper {
-  position: sticky;
-  top: 0;
-  z-index: 60;
-}
-
-.hp .hp-header {
-  position: relative;
-}
-
 .hp .hp-header-inner {
   padding-top: 8px;
   padding-bottom: 8px;
+}
+
+.hp .hp-header-spacer {
+  height: 107px;
 }
 
 .hp .hp-logo-img {
@@ -108,6 +101,10 @@ html, body {
 }
 
 @media (max-width: 1200px) {
+  .hp .hp-header-spacer {
+    height: 99px;
+  }
+
   .hp .hp-header-inner {
     padding-top: 6px;
     padding-bottom: 6px;
@@ -123,6 +120,10 @@ html, body {
 }
 
 @media (max-width: 768px) {
+  .hp .hp-header-spacer {
+    height: 93px;
+  }
+
   .hp .hp-header-inner {
     padding-top: 6px;
     padding-bottom: 6px;
@@ -435,7 +436,7 @@ html, body {
   color: inherit;
   font: inherit;
   text-align: center;
-  cursor: default;
+  cursor: pointer;
 }
 .hp-cat[aria-expanded] { cursor: pointer; }
 .hp-cat .hp-cat-img { width: 100%; aspect-ratio: 1/1; border-radius: 20px; background: #eee; margin-bottom: 14px; }

@@ -1,0 +1,167 @@
+.dcp-page {
+  min-height: 100vh;
+  background: #f7f8fb;
+  color: #101114;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+.dcp-page * { box-sizing: border-box; }
+.dcp-page a { color: inherit; text-decoration: none; }
+
+.dcp-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, .8fr);
+  min-height: 470px;
+  margin: 28px 24px 0;
+  overflow: hidden;
+  border-radius: 28px;
+  background: #111318;
+  color: #fff;
+}
+
+.dcp-hero-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 64px clamp(32px, 6vw, 90px);
+}
+
+.dcp-hero h1 {
+  margin: 0;
+  font-size: clamp(48px, 7vw, 88px);
+  line-height: .98;
+  letter-spacing: -.055em;
+}
+
+.dcp-hero p {
+  max-width: 620px;
+  margin: 24px 0 0;
+  color: #cdd2df;
+  font-size: 18px;
+  line-height: 1.65;
+}
+
+.dcp-hero-image { min-height: 400px; background: #e9edf5; }
+.dcp-hero-image img { width: 100%; height: 100%; object-fit: cover; }
+
+.dcp-content { max-width: 1440px; margin: 0 auto; padding: 80px 48px 100px; }
+.dcp-heading { margin-bottom: 34px; }
+.dcp-heading h2 { margin: 0 0 8px; font-size: 36px; letter-spacing: -.035em; }
+.dcp-heading p { margin: 0; color: #687080; font-size: 16px; }
+
+.dcp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.dcp-card {
+  overflow: hidden;
+  border: 1px solid #e1e5ec;
+  border-radius: 20px;
+  background: #fff;
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+
+.dcp-card:hover {
+  transform: translateY(-6px);
+  border-color: #c8d2ef;
+  box-shadow: 0 22px 50px rgba(25, 37, 65, .12);
+}
+
+.dcp-card-image { height: 260px; overflow: hidden; background: #edf0f5; }
+.dcp-card-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+.dcp-card:hover .dcp-card-image img { transform: scale(1.04); }
+
+.dcp-card-image-contain {
+  padding: 16px;
+  background: radial-gradient(circle at 50% 20%, #ffffff 0, #f4f6fa 58%, #e8ecf3 100%);
+}
+
+.dcp-card-image-contain img {
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+.dcp-card-image-showcase {
+  height: 340px;
+}
+
+.dcp-card-image-skin img {
+  object-position: center 52%;
+}
+
+.dcp-card-image-case img {
+  object-position: center 48%;
+}
+
+.dcp-card-image-glass {
+  padding: 22px;
+}
+
+.dcp-card-image-glass img {
+  width: 92%;
+  height: 92%;
+  margin: auto;
+}
+
+.dcp-card-image-cutout {
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+
+.dcp-card-image-cutout::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 58%;
+  height: 24%;
+  bottom: 12%;
+  border-radius: 50%;
+  background: rgba(38, 50, 76, .18);
+  filter: blur(24px);
+}
+
+.dcp-card-image-cutout img {
+  width: 88%;
+  height: 88%;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 16px rgba(28, 35, 54, .18));
+}
+
+.dcp-card-image-blue {
+  background: radial-gradient(circle at 70% 20%, #ffffff 0, #edf5ff 42%, #dce9fa 100%);
+}
+
+.dcp-card-image-violet {
+  background: radial-gradient(circle at 25% 18%, #ffffff 0, #f2efff 44%, #e3ddfa 100%);
+}
+
+.dcp-card-image-orange {
+  background: radial-gradient(circle at 70% 20%, #fffdf8 0, #fff2dc 44%, #f8dfbd 100%);
+}
+
+.dcp-card-body { padding: 24px; }
+.dcp-card-body h3 { margin: 0; font-size: 21px; letter-spacing: -.02em; }
+.dcp-card-body p { min-height: 48px; margin: 10px 0 20px; color: #687080; font-size: 14px; line-height: 1.6; }
+.dcp-card-body span { display: inline-flex; align-items: center; gap: 8px; color: #2458e6; font-size: 14px; font-weight: 800; }
+
+@media (max-width: 980px) {
+  .dcp-hero { grid-template-columns: 1fr; }
+  .dcp-hero-image { max-height: 420px; }
+  .dcp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .dcp-hero { margin: 14px 14px 0; border-radius: 20px; }
+  .dcp-hero-copy { padding: 40px 24px; }
+  .dcp-hero h1 { font-size: 48px; }
+  .dcp-hero p { font-size: 16px; }
+  .dcp-hero-image { min-height: 280px; }
+  .dcp-content { padding: 56px 18px 72px; }
+  .dcp-heading h2 { font-size: 30px; }
+  .dcp-grid { grid-template-columns: 1fr; }
+  .dcp-card-image { height: 240px; }
+}

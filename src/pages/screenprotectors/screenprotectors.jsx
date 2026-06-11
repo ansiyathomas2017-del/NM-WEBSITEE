@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { IoSearch, IoPersonCircle, IoCart, IoChevronUp, IoCartOutline, IoOptions, IoCheckmarkCircle } from "react-icons/io5";
 import "./screenprotectors.css";
 import { useCart } from "../../context/CartContext";
@@ -73,9 +73,17 @@ function Stars({ reviews }) {
 
 export default function ScreenProtectors() {
   const { addToCart } = useCart();
+  const location = useLocation();
+  const searchParams = new URLSearchParams(location.search);
+  const initialFilter = searchParams.get("filter");
+  const initialDevice = searchParams.get("device");
   const [toastMessage, setToastMessage] = useState("");
-  const [activeFilter, setActiveFilter] = useState("All Protectors");
-  const [selectedDevices, setSelectedDevices] = useState([]);
+  const [activeFilter, setActiveFilter] = useState(
+    filterTabs.includes(initialFilter) ? initialFilter : "All Protectors"
+  );
+  const [selectedDevices, setSelectedDevices] = useState(
+    deviceTypes.some((device) => device.name === initialDevice) ? [initialDevice] : []
+  );
   const [selectedMaterials, setSelectedMaterials] = useState([]);
   const [selectedColors, setSelectedColors] = useState([]);
 

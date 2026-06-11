@@ -507,7 +507,7 @@
 .catalog-color[style*="#ffffff"] { border-color: #d1d5db; }
 
 /* Content */
-.catalog-content { min-width: 0; }
+.catalog-content { min-width: 0; scroll-margin-top: 90px; }
 .catalog-toolbar {
   display: flex; justify-content: space-between; align-items: center;
   margin-bottom: 24px;

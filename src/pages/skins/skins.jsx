@@ -98,7 +98,9 @@ import Header from "../../components/Header";
 export default function SkinsPage() {
   const location = useLocation();
   const navigate = useNavigate();
-  const searchQuery = new URLSearchParams(location.search).get("search") || "";
+  const searchParams = new URLSearchParams(location.search);
+  const searchQuery = searchParams.get("search") || "";
+  const initialDevice = searchParams.get("device");
 
   const [toastMessage] = useState("");
   const [deviceTypeOpen, setDeviceTypeOpen] = useState(true);
@@ -106,7 +108,9 @@ export default function SkinsPage() {
   const [colorsOpen, setColorsOpen] = useState(true);
 
   // States for selected filters
-  const [selectedDevices, setSelectedDevices] = useState([]);
+  const [selectedDevices, setSelectedDevices] = useState(
+    deviceTypes.some((device) => device.name === initialDevice) ? [initialDevice] : []
+  );
   const [selectedMaterials, setSelectedMaterials] = useState([]);
 
   const getActiveCategory = () => {

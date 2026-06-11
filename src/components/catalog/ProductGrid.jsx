@@ -1,4 +1,3 @@
-import React from "react";
 import "./catalog.css";
 
 export default function ProductGrid({ 
@@ -11,7 +10,7 @@ export default function ProductGrid({
   children 
 }) {
   return (
-    <main className="catalog-content">
+    <main id="products" className="catalog-content">
       {/* Toolbar */}
       <div className="catalog-toolbar">
         <div className="catalog-toolbar-info">

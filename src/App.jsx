@@ -1,10 +1,12 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { useEffect } from "react";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import HomePage from "./pages/homepage/HomePage";
 import Skins from "./pages/skins/skins";
 import Stickers from "./pages/stickers/stickers";
 import Cases from "./pages/cases1/cases1";
 import ScreenProtectors from "./pages/screenprotectors/screenprotectors";
 import CategoriesOverview from "./pages/homepage/CategoriesOverview";
+import DeviceCategoryPage from "./pages/homepage/DeviceCategoryPage";
 import SkinDetailPage from "./pages/skins page/skinspage";
 import CaseDetailPage from "./pages/case page/casepage";
 import SignIn from "./pages/signin/signin";
@@ -23,12 +25,32 @@ import Accessories from "./pages/accessories/accessories";
 import ScreenProtectorDetailPage from "./pages/screenprotectors/screenprotectorpage";
 import AccessoryDetailPage from "./pages/accessories/accessorypage";
 
+function ScrollToTop() {
+  const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    if (hash) {
+      const frame = window.requestAnimationFrame(() => {
+        document.querySelector(hash)?.scrollIntoView({ behavior: "instant", block: "start" });
+      });
+
+      return () => window.cancelAnimationFrame(frame);
+    }
+
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [pathname, hash]);
+
+  return null;
+}
+
 function App() {
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/categories" element={<CategoriesOverview />} />
+        <Route path="/category/:categoryId" element={<DeviceCategoryPage />} />
         <Route path="/skins" element={<Skins />} />
         <Route path="/skins/:id" element={<SkinDetailPage />} />
         <Route path="/stickers" element={<Stickers />} />
