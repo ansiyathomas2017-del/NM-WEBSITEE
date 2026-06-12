@@ -3,10 +3,6 @@ import { IoArrowForward } from "react-icons/io5";
 import Header from "../../components/Header";
 import categoryLaptop from "../../assets/category-laptop.png";
 import categoryPhone from "../../assets/category-phone.png";
-import categoryAudio from "../../assets/category-audio.png";
-import categoryCamera from "../../assets/category-camera.png";
-import categoryWearable from "../../assets/category-wearable.png";
-import categoryAccessories from "../../assets/category-accessories.png";
 import laptopSkin from "../../assets/laptop_skin.png";
 import mobileProtector from "../screenprotectors/images/e21907f16b4336083204a3ed9c3ec704.jpg";
 import budsSkin from "../../assets/buds_skin.png";
@@ -27,8 +23,6 @@ const laptopCase = "https://images.unsplash.com/photo-1611186871348-b1ce696e52c9
 const categoryPages = {
   laptops: {
     title: "Laptops",
-    description: "Protection and personalization for MacBooks, Windows laptops, and the gear that travels with them.",
-    hero: categoryLaptop,
     subcategories: [
       { title: "Laptop Skins", text: "Precision-cut finishes for laptop lids and interiors.", image: laptopSkin, to: "/skins?device=Laptop" },
       { title: "MacBook Cases", text: "Slim shells and rugged protection for MacBook.", image: laptopCase, to: "/cases?category=laptop-Mac" },
@@ -38,8 +32,6 @@ const categoryPages = {
   },
   phones: {
     title: "Phones",
-    description: "Build your everyday phone setup with skins, cases, screen protection, and charging essentials.",
-    hero: categoryPhone,
     subcategories: [
       { title: "Phone Skins", text: "Premium textures and designs for popular phones.", image: categoryPhone, to: "/skins?device=Mobile", showcase: "skin" },
       { title: "Phone Cases", text: "Slim, clear, rugged, and wallet-style protection.", image: phoneCase, to: "/cases?category=Mobiles", showcase: "case" },
@@ -49,8 +41,6 @@ const categoryPages = {
   },
   audio: {
     title: "Audio",
-    description: "Personalize your earbuds and keep your listening setup powered, protected, and organized.",
-    hero: categoryAudio,
     subcategories: [
       { title: "Earbud Skins", text: "Distinctive wraps for buds and charging cases.", image: budsSkin, to: "/skins?device=Buds" },
       { title: "Charging Cables", text: "Reliable braided cables for daily listening gear.", image: cable, to: "/accessories?category=Cables" },
@@ -60,8 +50,6 @@ const categoryPages = {
   },
   cameras: {
     title: "Cameras",
-    description: "Protect and personalize cameras, action cams, drones, and creator equipment.",
-    hero: categoryCamera,
     subcategories: [
       { title: "Camera Skins", text: "Wrap camera bodies and lenses with a precise fit.", image: cameraCutout, to: "/skins?device=Camera-%20Body%20%26%20Lens", cutout: true, tone: "blue" },
       { title: "GoPro Skins", text: "Compact protection with bold finishes.", image: actionCameraCutout, to: "/skins?device=GoPro", cutout: true, tone: "violet" },
@@ -70,8 +58,6 @@ const categoryPages = {
   },
   wearables: {
     title: "Wearables",
-    description: "Small-device protection and accessories for the technology you wear and carry all day.",
-    hero: categoryWearable,
     subcategories: [
       { title: "Earbud Skins", text: "Protect and personalize your earbuds case.", image: budsSkin, to: "/skins?device=Buds" },
       { title: "Watch Screen Protectors", text: "Compact glass protection for smartwatch displays.", image: watchProtector, to: "/screenprotectors?device=Watch" },
@@ -81,8 +67,6 @@ const categoryPages = {
   },
   accessories: {
     title: "Accessories",
-    description: "Power, connect, and organize your setup with practical everyday add-ons.",
-    hero: categoryAccessories,
     subcategories: [
       { title: "Chargers", text: "Fast GaN chargers for phones, tablets, and laptops.", image: charger, to: "/accessories?category=Chargers" },
       { title: "Cables", text: "Braided charging and data cables built for daily use.", image: cable, to: "/accessories?category=Cables" },
@@ -102,16 +86,6 @@ export default function DeviceCategoryPage() {
     <div className="dcp-page">
       <Header />
       <main>
-        <section className="dcp-hero">
-          <div className="dcp-hero-copy">
-            <h1>{category.title}</h1>
-            <p>{category.description}</p>
-          </div>
-          <div className="dcp-hero-image">
-            <img src={category.hero} alt={category.title} />
-          </div>
-        </section>
-
         <section className="dcp-content">
           <div className="dcp-heading">
             <h2>Shop {category.title}</h2>

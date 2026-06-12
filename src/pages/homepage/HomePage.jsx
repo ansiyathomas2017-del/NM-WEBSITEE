@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { IoSearch, IoPersonCircle, IoCart, IoCheckmarkCircle } from "react-icons/io5";
+import { IoCheckmarkCircle } from "react-icons/io5";
 import { Link } from "react-router-dom";
 import { useCart } from "../../context/CartContext";
 import heroCopy from "../../assets/hero-copy.svg";
@@ -16,6 +16,26 @@ import categoryCamera from "../../assets/category-camera.png";
 import categoryWearable from "../../assets/category-wearable.png";
 import categoryAccessories from "../../assets/category-accessories.png";
 import screenProtector from "../screenprotectors/images/aebe2156774ffd9fe1c08d5ec5d73a7a.jpg";
+import acerLogo from "../../assets/brand-logos/acer.png";
+import asusLogo from "../../assets/brand-logos/asus.png";
+import autelLogo from "../../assets/brand-logos/autel-robotics.png";
+import canonLogo from "../../assets/brand-logos/canon.png";
+import dellLogo from "../../assets/brand-logos/dell.png";
+import djiLogo from "../../assets/brand-logos/dji.png";
+import fujifilmLogo from "../../assets/brand-logos/fujifilm.png";
+import googleLogo from "../../assets/brand-logos/google.png";
+import hpLogo from "../../assets/brand-logos/hp.png";
+import lenovoLogo from "../../assets/brand-logos/lenovo.png";
+import nikonLogo from "../../assets/brand-logos/nikon.png";
+import onePlusLogo from "../../assets/brand-logos/oneplus.png";
+import panasonicLogo from "../../assets/brand-logos/panasonic.png";
+import parrotLogo from "../../assets/brand-logos/parrot.png";
+import potensicLogo from "../../assets/brand-logos/potensic.png";
+import samsungLogo from "../../assets/brand-logos/samsung.png";
+import skydioLogo from "../../assets/brand-logos/skydio.png";
+import sonyLogo from "../../assets/brand-logos/sony.png";
+import vivoLogo from "../../assets/brand-logos/vivo.png";
+import xiaomiLogo from "../../assets/brand-logos/xiaomi.png";
 import "./HomePage.css";
 
 // Production placeholder images matching specific product and category contexts
@@ -29,14 +49,6 @@ const skinPrism = "https://i.pinimg.com/736x/63/75/e0/6375e0306bb9c7073c9d65000f
 const accessoryAdapter = "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=800&auto=format&fit=crop&q=80";
 const printWall = "https://i.pinimg.com/736x/4c/b2/de/4cb2dedf88067db4006d227d5f59b4b5.jpg";
 const impactImg = "https://i.pinimg.com/736x/fd/a0/e3/fda0e308ce0f741cca90b7d9b32f04fe.jpg";
-const printArt1 = "https://i.pinimg.com/736x/95/1d/2f/951d2fafe031df09b327cb379df500bd.jpg";
-const printArt2 = "https://i.pinimg.com/736x/a6/87/55/a68755e0fed62e68a19ccb29ddbee252.jpg";
-const printArt3 = "https://i.pinimg.com/736x/a4/9f/1c/a49f1c682f842257e1b85b42167a7894.jpg";
-const printArt4 = "https://i.pinimg.com/736x/ab/fa/81/abfa810d4687269420e13b75cfe8cee8.jpg";
-const rugArt1 = "https://i.pinimg.com/1200x/9b/ef/20/9bef200d1864740abc133df3c17d2cc7.jpg";
-const rugArt2 = "https://i.pinimg.com/736x/f2/7e/c0/f27ec08c367cf28736a4f28033cfc1cd.jpg";
-const rugArt3 = "https://i.pinimg.com/736x/52/f8/f2/52f8f2519501562c81e2de58a0d7d795.jpg";
-const rugArt4 = "https://i.pinimg.com/1200x/58/e6/c3/58e6c36b01d8575a15b99ba8f1d19531.jpg";
 const stepImg1 = "https://i.pinimg.com/1200x/f7/5b/33/f75b33e4bc43fb0b79c6cf426aebd8db.jpg";
 const stepImg2 = "https://i.pinimg.com/1200x/61/28/04/612804bcd698dc995f9bd14bfc7312cb.jpg";
 const stepImg3 = "https://i.pinimg.com/1200x/30/1a/12/301a121571a5a6b79145321262bbae8f.jpg";
@@ -138,16 +150,27 @@ const rugs = [
   { title: "Crimson Ash", price: "₹10,999", img: crimson },
 ];
 
-// Dark Vector SVG CDN placeholders for authentic technology and hardware brands
 const brandLogos = [
-  "https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg",
-  "https://cdn.worldvectorlogo.com/logos/samsung-8.svg",
-  "https://1000logos.net/wp-content/uploads/2021/08/Xiaomi-logo.png",
-  "https://cdn.worldvectorlogo.com/logos/oneplus-wordmark-4.svg",
-  "https://upload.wikimedia.org/wikipedia/commons/0/00/PlayStation_logo.svg",
-  "https://upload.wikimedia.org/wikipedia/commons/c/ca/Sony_logo.svg",
-  "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Nothing.svg/3840px-Nothing.svg.png",
-  "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Intel_logo_2023.svg/960px-Intel_logo_2023.svg.png?_=20230330174340"
+  { name: "Google", src: googleLogo },
+  { name: "Samsung", src: samsungLogo },
+  { name: "Xiaomi", src: xiaomiLogo },
+  { name: "OnePlus", src: onePlusLogo },
+  { name: "Vivo", src: vivoLogo },
+  { name: "Acer", src: acerLogo },
+  { name: "ASUS", src: asusLogo },
+  { name: "Dell", src: dellLogo },
+  { name: "HP", src: hpLogo },
+  { name: "Lenovo", src: lenovoLogo },
+  { name: "Canon", src: canonLogo },
+  { name: "Fujifilm", src: fujifilmLogo },
+  { name: "Nikon", src: nikonLogo },
+  { name: "Panasonic", src: panasonicLogo },
+  { name: "Sony", src: sonyLogo },
+  { name: "Autel Robotics", src: autelLogo },
+  { name: "DJI", src: djiLogo },
+  { name: "Parrot", src: parrotLogo },
+  { name: "Potensic", src: potensicLogo },
+  { name: "Skydio", src: skydioLogo },
 ];
 
 
@@ -401,22 +424,18 @@ export default function HomePage() {
       {/* Brand logos */}
       <section id="brands" className="hp-section" style={{ paddingBottom: 0 }}>
         <div className="hp-container shared-container">
-          <div className="hp-section-head">
+          <div className="hp-section-head hp-brand-section-head">
             <h2>Shop Top Brands</h2>
-            <a className="hp-link" href="#">View all →</a>
           </div>
           <div className="hp-marquee">
-            <div className="hp-marquee-track">
-              {[...brandLogos, ...brandLogos].map((url, i) => (
-                <div
-                  className={`hp-brand${url.includes("Apple_logo") ? " hp-brand-apple" : ""}${url.includes("Intel_logo") ? " hp-brand-intel" : ""}`}
-                  key={i}
-                >
+            <div className="hp-marquee-track" key="uploaded-brand-logos-v2">
+              {[...brandLogos, ...brandLogos].map((brand, i) => (
+                <div className="hp-brand" key={`${brand.name}-${i}`}>
                   <div className="hp-brand-frame">
                     <img
-                      src={url}
-                      alt="Brand logo"
-                      className={`hp-brand-img${url.includes("Apple_logo") ? " hp-brand-img-apple" : ""}${url.includes("samsung-8") ? " hp-brand-img-samsung" : ""}${url.includes("Xiaomi-logo") ? " hp-brand-img-xiaomi" : ""}${url.includes("Intel_logo") ? " hp-brand-img-intel" : ""}`}
+                      src={brand.src}
+                      alt={`${brand.name} logo`}
+                      className="hp-brand-img"
                       loading="lazy"
                     />
                   </div>

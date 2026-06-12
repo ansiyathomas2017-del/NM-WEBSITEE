@@ -328,6 +328,11 @@ html, body {
   color: #000;
 }
 
+.hp-brand-section-head {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
 .hp-link { 
   font-size: 15px; 
   color: var(--accent); 
@@ -593,10 +598,10 @@ html, body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  flex: 0 0 220px;
-  width: 220px;
+  flex: 0 0 204px;
+  width: 204px;
   height: 84px;
-  padding: 12px 22px;
+  padding: 12px;
   will-change: transform, filter;
   transition: transform 0.3s cubic-bezier(0.25, 1, 0.2, 1), 
               filter 0.3s cubic-bezier(0.25, 1, 0.2, 1); 
@@ -606,56 +611,29 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 176px;
+  width: 156px;
   height: 58px;
-  flex: 0 0 176px;
-}
-
-.hp-marquee .hp-brand-apple,
-.hp-marquee .hp-brand-intel {
-  flex-basis: 176px;
-  width: 176px;
-  padding-left: 0;
-  padding-right: 0;
+  flex: 0 0 156px;
+  transition: transform 0.25s ease;
 }
 
 .hp-marquee .hp-brand-img {
-  width: 140px;
-  height: 42px;
-  max-width: 140px;
+  width: 100%;
+  height: 100%;
+  max-width: 156px;
+  max-height: 58px;
   object-fit: contain;
-  filter: grayscale(1) brightness(0.2); 
-  opacity: 0.7;
-  transition: all 0.3s ease;
-}
-
-.hp-marquee .hp-brand-img-apple {
-  width: 38px;
-  height: 38px;
-}
-
-.hp-marquee .hp-brand-img-samsung {
-  width: 168px;
-  max-width: 168px;
-  height: 50px;
-}
-
-.hp-marquee .hp-brand-img-xiaomi {
-  width: 176px;
-  max-width: 176px;
-  height: 58px;
-}
-
-.hp-marquee .hp-brand-img-intel {
-  width: 104px;
-  height: 40px;
+  opacity: 0.86;
+  transition: opacity 0.25s ease;
 }
 
 /* Massive scaling and luminous boost when hovering an active logo cell */
 .hp-marquee .hp-brand:hover .hp-brand-img { 
   opacity: 1; 
-  filter: grayscale(0) brightness(1); 
-  transform: scale(1.15); 
+}
+
+.hp-marquee .hp-brand:hover .hp-brand-frame {
+  transform: translateY(-2px) scale(1.04);
 }
 
 .hp-marquee:hover .hp-marquee-track { 
