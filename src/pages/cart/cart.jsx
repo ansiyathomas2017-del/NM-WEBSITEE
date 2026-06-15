@@ -1,8 +1,9 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { IoTrashOutline, IoArrowBack, IoLockClosedOutline, IoRefreshOutline, IoArrowForward, IoCartOutline } from "react-icons/io5";
 import Header from "../../components/Header";
 import { useCart } from "../../context/CartContext";
+import { isAuthenticated } from "../../utils/auth";
 import "./cart.css";
 
 export default function Cart() {
@@ -14,6 +15,15 @@ export default function Cart() {
 
   const shippingFee = cartSubtotal >= 4000 || cartSubtotal === 0 ? 0 : 99;
   const finalTotal = cartSubtotal - discount + shippingFee;
+
+  const handleCheckout = () => {
+    if (!isAuthenticated()) {
+      navigate("/signin?returnTo=%2Fcart-address");
+      return;
+    }
+
+    navigate("/cart-address");
+  };
 
   const handleApplyPromo = (e) => {
     e.preventDefault();
@@ -57,7 +67,6 @@ export default function Cart() {
             <div className="crt-items-col">
               <div className="crt-items-list">
                 {cartItems.map((item) => {
-                  const baseUnitPrice = item.price;
                   return (
                     <div className="crt-item-card" key={item.cartKey}>
                       <div className="crt-item-media">
@@ -200,7 +209,7 @@ export default function Cart() {
 
                 {/* Checkout Primary Button */}
                 <button 
-                  onClick={() => navigate("/cart-address")}
+                  onClick={handleCheckout}
                   className="crt-checkout-btn"
                 >
                   Proceed to Checkout <IoArrowForward />

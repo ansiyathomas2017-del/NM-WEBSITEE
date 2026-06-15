@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import { IoCheckmarkCircle } from "react-icons/io5";
+import { IoCheckmarkCircle, IoClose, IoLogoInstagram, IoLogoTwitter, IoLogoYoutube } from "react-icons/io5";
 import { Link } from "react-router-dom";
 import { useCart } from "../../context/CartContext";
+import { brandModelsMap } from "../../data/deviceModels";
 import heroCopy from "../../assets/hero-copy.svg";
 import heroCopyHolographic from "../../assets/hero-copy-holographic.svg";
 import heroCopyRugged from "../../assets/hero-copy-rugged.svg";
@@ -9,6 +10,7 @@ import heroCopyPastel from "../../assets/hero-copy-pastel.svg";
 import heroBannerHolographic from "../../assets/hero-banner-holographic.png";
 import heroBannerRugged from "../../assets/hero-banner-rugged.png";
 import heroBannerPastel from "../../assets/hero-banner-pastel.png";
+import logo from "../../assets/logo.png";
 import categoryLaptop from "../../assets/category-laptop.png";
 import categoryPhone from "../../assets/category-phone.png";
 import categoryAudio from "../../assets/category-audio.png";
@@ -125,6 +127,7 @@ const featured = [
   { title: "Prism Decal", price: "₹1,499", img: skinPrism },
   { title: "Matte Black", price: "₹2,299", img: caseMatte },
 ];
+
 const premium = [
   { title: "Modular Case", price: "₹3,999", img: caseBlack },
   { title: "Vintage Sleeve", price: "₹2,999", img: caseLeather },
@@ -200,6 +203,11 @@ export default function HomePage() {
   const { addToCart } = useCart();
   const [toastMessage, setToastMessage] = useState("");
   const [activeHero, setActiveHero] = useState(0);
+  const [customizingSkin, setCustomizingSkin] = useState(null);
+  const [skinBrand, setSkinBrand] = useState("Apple");
+  const [skinModel, setSkinModel] = useState(brandModelsMap.Apple[1]);
+  const [skinCoverage, setSkinCoverage] = useState("standard");
+  const [skinFinish, setSkinFinish] = useState("Matte");
   // const [showPhoneSubcategories, setShowPhoneSubcategories] = useState(false);
   const heroTouchStart = useRef(null);
 
@@ -229,33 +237,69 @@ export default function HomePage() {
     heroTouchStart.current = null;
   };
 
-  const handleAddSkin = (p) => {
-    addToCart({ ...p, id: p.title.replace(/\s+/g, "") }, 1, {
+  useEffect(() => {
+    if (!customizingSkin) return undefined;
+
+    const handleEscape = (event) => {
+      if (event.key === "Escape") setCustomizingSkin(null);
+    };
+
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleEscape);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleEscape);
+    };
+  }, [customizingSkin]);
+
+  const openSkinCustomizer = (skin) => {
+    setCustomizingSkin(skin);
+    setSkinBrand("Apple");
+    setSkinModel(brandModelsMap.Apple[1]);
+    setSkinCoverage("standard");
+    setSkinFinish("Matte");
+  };
+
+  const handleBrandChange = (event) => {
+    const brand = event.target.value;
+    setSkinBrand(brand);
+    setSkinModel(brandModelsMap[brand][0]);
+  };
+
+  const handleAddSkin = () => {
+    if (!customizingSkin || !skinBrand || !skinModel) return;
+
+    const added = addToCart({ ...customizingSkin, id: customizingSkin.title.replace(/\s+/g, "") }, 1, {
       type: "skin",
-      brand: "Apple",
-      model: "iPhone 15 Pro",
-      coverage: "standard"
+      brand: skinBrand,
+      model: skinModel,
+      coverage: skinCoverage,
+      finish: skinFinish,
     });
-    setToastMessage(`Added ${p.title} (Apple iPhone 15 Pro - Standard) to cart!`);
+    if (!added) return;
+    setToastMessage(`Added ${customizingSkin.title} for ${skinBrand} ${skinModel} to cart!`);
+    setCustomizingSkin(null);
     setTimeout(() => setToastMessage(""), 3000);
   };
 
   const handleAddCase = (p) => {
-    addToCart({ ...p, id: p.title.replace(/\s+/g, "") }, 1, {
+    const added = addToCart({ ...p, id: p.title.replace(/\s+/g, "") }, 1, {
       type: "case",
       brand: "Apple",
       model: "iPhone 15 Pro"
     });
+    if (!added) return;
     setToastMessage(`Added ${p.title} (Apple iPhone 15 Pro Case) to cart!`);
     setTimeout(() => setToastMessage(""), 3000);
   };
 
   const handleAddPoster = (p) => {
-    addToCart({ ...p, id: p.title.replace(/\s+/g, "") }, 1, {
+    const added = addToCart({ ...p, id: p.title.replace(/\s+/g, "") }, 1, {
       type: "poster",
       brand: "Minimalist",
       model: p.title
     });
+    if (!added) return;
     setToastMessage(`Added ${p.title} Poster to cart!`);
     setTimeout(() => setToastMessage(""), 3000);
   };
@@ -284,6 +328,77 @@ export default function HomePage() {
         <div className="hp-toast">
           <IoCheckmarkCircle className="hp-toast-icon" />
           <span>{toastMessage}</span>
+        </div>
+      )}
+
+      {customizingSkin && (
+        <div className="hp-customizer-backdrop" role="presentation" onMouseDown={() => setCustomizingSkin(null)}>
+          <div
+            className="hp-customizer"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="skin-customizer-title"
+            onMouseDown={(event) => event.stopPropagation()}
+          >
+            <button className="hp-customizer-close" type="button" aria-label="Close customizer" onClick={() => setCustomizingSkin(null)}>
+              <IoClose />
+            </button>
+            <div className="hp-customizer-preview">
+              <img src={customizingSkin.img} alt={customizingSkin.title} />
+              <span>Selected skin</span>
+              <h3>{customizingSkin.title}</h3>
+              <p>{customizingSkin.price}{skinCoverage === "full" ? " + Rs. 400" : ""}</p>
+            </div>
+            <div className="hp-customizer-form">
+              <div className="hp-customizer-header">
+                <span className="hp-customizer-eyebrow">Made for your device</span>
+                <h2 id="skin-customizer-title">Customize your skin</h2>
+                <p>Choose the device, coverage, and finish that fit your style.</p>
+              </div>
+
+              <div className="hp-customizer-fields">
+                <label>
+                  Brand
+                  <select value={skinBrand} onChange={handleBrandChange}>
+                    {Object.keys(brandModelsMap).map((brand) => <option key={brand}>{brand}</option>)}
+                  </select>
+                </label>
+                <label>
+                  Model
+                  <select value={skinModel} onChange={(event) => setSkinModel(event.target.value)}>
+                    {brandModelsMap[skinBrand].map((model) => <option key={model}>{model}</option>)}
+                  </select>
+                </label>
+              </div>
+
+              <fieldset className="hp-customizer-options">
+                <legend>Coverage</legend>
+                <label className={skinCoverage === "standard" ? "active" : ""}>
+                  <input type="radio" name="skin-coverage" value="standard" checked={skinCoverage === "standard"} onChange={(event) => setSkinCoverage(event.target.value)} />
+                  <span><strong>Standard</strong><small>Back panel coverage</small></span>
+                  <i className="hp-coverage-indicator" aria-hidden="true">✓</i>
+                </label>
+                <label className={skinCoverage === "full" ? "active" : ""}>
+                  <input type="radio" name="skin-coverage" value="full" checked={skinCoverage === "full"} onChange={(event) => setSkinCoverage(event.target.value)} />
+                  <span><strong>Full wrap</strong><small>Edges included, + Rs. 400</small></span>
+                  <i className="hp-coverage-indicator" aria-hidden="true">✓</i>
+                </label>
+              </fieldset>
+
+              <label className="hp-customizer-finish">
+                Finish
+                <select value={skinFinish} onChange={(event) => setSkinFinish(event.target.value)}>
+                  <option>Matte</option>
+                  <option>Glossy</option>
+                  <option>Textured</option>
+                </select>
+              </label>
+
+              <button className="hp-btn hp-btn-primary hp-customizer-submit" type="button" onClick={handleAddSkin}>
+                Add customized skin to cart
+              </button>
+            </div>
+          </div>
         </div>
       )}
 
@@ -459,7 +574,6 @@ export default function HomePage() {
         <div className="hp-container shared-container">
           <div className="hp-section-head">
             <h2>Featured Skins</h2>
-            <a className="hp-link" href="/skins">View all →</a>
           </div>
           <div className="hp-grid-4 hp-reveal-stagger">
             {featured.map((p) => (
@@ -469,7 +583,7 @@ export default function HomePage() {
                 </div>
                 <h3>{p.title}</h3>
                 <div className="hp-price">{p.price}</div>
-                <button className="hp-btn hp-btn-ghost" onClick={() => handleAddSkin(p)}>Add to cart</button>
+                <button className="hp-btn hp-btn-ghost" onClick={() => openSkinCustomizer(p)}>Customize</button>
               </div>
             ))}
           </div>
@@ -547,7 +661,7 @@ export default function HomePage() {
 
       {/* Curate your space split */}
       <section className="hp-section" style={{ paddingTop: 0 }}>
-        <div className="hp-container">
+        <div className="hp-container hp-split-container">
           <div className="hp-split hp-reveal">
             <div className="hp-split-text">
               <h2>Curate your space.</h2>
@@ -683,40 +797,42 @@ export default function HomePage() {
       <footer className="hp-footer">
         <div className="hp-container hp-footer-inner">
           <div className="hp-footer-brand">
-            <div className="hp-logo">HorizontalB</div>
-            <p>Premium skins, cases, and accessories for the devices and spaces you love.</p>
+            <Link to="/" className="hp-footer-logo" aria-label="HorizontalB home">
+              <img src={logo} alt="HorizontalB" />
+            </Link>
+            <p>Premium tech customization and protection.<br />Designed with precision, built for aesthetics.</p>
             <div className="hp-socials">
-              <a href="#">𝕏</a>
-              <a href="#">ⓘ</a>
-              <a href="#">▶</a>
-              <a href="#">ⓕ</a>
+              <a href="#" aria-label="Twitter"><IoLogoTwitter /></a>
+              <a href="#" aria-label="Instagram"><IoLogoInstagram /></a>
+              <a href="#" aria-label="YouTube"><IoLogoYoutube /></a>
             </div>
           </div>
           <div className="hp-footer-col">
             <h5>Shop</h5>
-            <a href="#shop" onClick={(e) => handleScroll(e, "shop")}>Skins</a>
-            <a href="#shop" onClick={(e) => handleScroll(e, "shop")}>Cases</a>
-            <a href="#stickers" onClick={(e) => handleScroll(e, "stickers")}>Stickers</a>
-            <a href="#shop" onClick={(e) => handleScroll(e, "shop")}>Prints</a>
-          </div>
-          <div className="hp-footer-col">
-            <h5>Company</h5>
-            <a href="#about" onClick={(e) => handleScroll(e, "about")}>About</a>
-            <a href="#">Careers</a>
-            <a href="#">Press</a>
-            <a href="#">Contact</a>
+            <Link to="/skins">All Skins</Link>
+            <Link to="/cases">All Cases</Link>
+            <Link to="/screenprotectors">Screen Protectors</Link>
+            <Link to="/accessories">Accessories</Link>
+            <a href="#">Gift Cards</a>
           </div>
           <div className="hp-footer-col">
             <h5>Support</h5>
-            <a href="#">Help center</a>
-            <a href="#">Shipping</a>
+            <a href="#">Help Center</a>
+            <Link to="/track">Track Order</Link>
             <a href="#">Returns</a>
-            <a href="#">Warranty</a>
+            <a href="#">Installation Guides</a>
+            <a href="#">Contact Us</a>
+          </div>
+          <div className="hp-footer-col">
+            <h5>Company</h5>
+            <a href="#about" onClick={(e) => handleScroll(e, "about")}>About Us</a>
+            <a href="#">Careers</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
           </div>
         </div>
         <div className="hp-container hp-footer-bottom">
           <span>© 2026 HorizontalB. All rights reserved.</span>
-          <span>Privacy · Terms</span>
         </div>
       </footer>
     </div>

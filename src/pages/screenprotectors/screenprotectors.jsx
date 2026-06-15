@@ -133,11 +133,12 @@ export default function ScreenProtectors() {
       model = "Xiaomi 14";
     }
 
-    addToCart(p, 1, {
+    const added = addToCart(p, 1, {
       brand,
       model,
       type: "screen protector"
     });
+    if (!added) return;
 
     setToastMessage(`Added ${p.title} (${brand} ${model}) to cart!`);
     setTimeout(() => setToastMessage(""), 3000);

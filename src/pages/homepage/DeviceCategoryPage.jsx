@@ -89,7 +89,7 @@ export default function DeviceCategoryPage() {
         <section className="dcp-content">
           <div className="dcp-heading">
             <h2>Shop {category.title}</h2>
-            <p>Choose a subcategory to see the related collection.</p>
+            <p>Choose a subcategory to see the related collection</p>
           </div>
           <div className="dcp-grid">
             {category.subcategories.map((subcategory) => (

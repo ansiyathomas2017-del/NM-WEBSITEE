@@ -1,4 +1,5 @@
-import React, { createContext, useContext, useState, useEffect } from "react";
+import { createContext, useContext, useState } from "react";
+import { isAuthenticated } from "../utils/auth";
 
 const CartContext = createContext();
 
@@ -20,22 +21,17 @@ const parsePrice = (priceVal) => {
 };
 
 export const CartProvider = ({ children }) => {
-  const [cartItems, setCartItems] = useState(() => {
-    try {
-      const saved = localStorage.getItem("gadget_wrap_cart");
-      return saved ? JSON.parse(saved) : [];
-    } catch (e) {
-      console.error("Failed to parse cart items:", e);
-      return [];
-    }
-  });
-
-  // Save to localStorage whenever cart changes
-  useEffect(() => {
-    localStorage.setItem("gadget_wrap_cart", JSON.stringify(cartItems));
-  }, [cartItems]);
+  const [cartItems, setCartItems] = useState([]);
 
   const addToCart = (product, quantity = 1, options = {}) => {
+    if (!isAuthenticated()) {
+      localStorage.removeItem("gadget_wrap_auth");
+      sessionStorage.setItem("gadget_wrap_pending_cart", JSON.stringify({ product, quantity, options }));
+      sessionStorage.setItem("gadget_wrap_login_return", `${window.location.pathname}${window.location.search}`);
+      window.location.assign(`/signin?returnTo=${encodeURIComponent(`${window.location.pathname}${window.location.search}`)}`);
+      return false;
+    }
+
     // Standardize default options
     const standardizedOptions = {
       brand: options.brand || "Apple",
@@ -79,6 +75,8 @@ export const CartProvider = ({ children }) => {
         return [...prevItems, newItem];
       }
     });
+
+    return true;
   };
 
   const updateQuantity = (cartKey, newQuantity) => {
@@ -106,17 +104,7 @@ export const CartProvider = ({ children }) => {
   const cartSubtotal = cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
 
   return (
-    <CartContext.Provider
-      value={{
-        cartItems,
-        addToCart,
-        updateQuantity,
-        removeFromCart,
-        clearCart,
-        cartCount,
-        cartSubtotal
-      }}
-    >
+    <CartContext.Provider value={{ cartItems, addToCart, updateQuantity, removeFromCart, clearCart, cartCount, cartSubtotal }}>
       {children}
     </CartContext.Provider>
   );

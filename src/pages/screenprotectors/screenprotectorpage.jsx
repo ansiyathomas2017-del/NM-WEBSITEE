@@ -273,12 +273,13 @@ export default function SkinDetailPage() {
       return;
     }
     const finalPrice = calculateTotalPrice();
-    addToCart(product, quantity, {
+    const added = addToCart(product, quantity, {
       brand: selectedBrand,
       model: selectedModel,
       packSize,
       type: "screen_protector"
     });
+    if (!added) return;
     setToastMessage(`Added ${quantity}x ${product.title} (${selectedBrand} ${selectedModel} - ${packSize === "2-Pack" ? "2-Pack" : "1-Pack"}) to cart!`);
     setTimeout(() => {
       setToastMessage("");

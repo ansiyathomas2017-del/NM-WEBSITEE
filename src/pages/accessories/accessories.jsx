@@ -162,12 +162,13 @@ export default function Accessories() {
   });
 
   const handleAddToCart = (p) => {
-    addToCart(p, 1, {
+    const added = addToCart(p, 1, {
       brand: p.brand,
       model: p.model,
       type: "accessories",
       finish: p.color
     });
+    if (!added) return;
 
     setToastMessage(`Added ${p.title} to cart!`);
     setTimeout(() => setToastMessage(""), 3000);

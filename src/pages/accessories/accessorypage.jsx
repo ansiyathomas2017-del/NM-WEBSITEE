@@ -274,12 +274,13 @@ export default function SkinDetailPage() {
       return;
     }
     const finalPrice = calculateTotalPrice();
-    addToCart(product, quantity, {
+    const added = addToCart(product, quantity, {
       brand: selectedBrand,
       model: selectedModel,
       colorOption,
       type: "accessory"
     });
+    if (!added) return;
     setToastMessage(`Added ${quantity}x ${product.title} (${selectedBrand} ${selectedModel} - ${colorOption === "Pro Edition" ? "Pro Edition" : "Standard"}) to cart!`);
     setTimeout(() => {
       setToastMessage("");

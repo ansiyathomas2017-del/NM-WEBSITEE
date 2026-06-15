@@ -308,14 +308,14 @@ export default function CaseDetailPage() {
 
   const handleAddToCart = () => {
     const finalPrice = calculateTotalPrice();
-    addToCart(product, quantity, {
+    const added = addToCart(product, quantity, {
       brand: product.brand || "Samsung",
       model: product.model || "Galaxy S24 Ultra",
       type: "case",
       materialInlay: getInlayLabel(),
       inlaySubtext: getInlaySubtext()
     });
-    
+    if (!added) return;
     setToastMessage(`Added ${quantity}x ${product.title} (${getInlayLabel()}) to cart!`);
     setTimeout(() => {
       setToastMessage("");
@@ -324,11 +324,12 @@ export default function CaseDetailPage() {
 
   const handleRelatedAddToCart = (item) => {
     const dbItem = productsDb[item.id] || product;
-    addToCart(dbItem, 1, {
+    const added = addToCart(dbItem, 1, {
       brand: dbItem.brand || "Apple",
       model: dbItem.model || "iPhone 14",
       type: "case"
     });
+    if (!added) return;
     setToastMessage(`Added ${item.title} to cart!`);
     setTimeout(() => setToastMessage(""), 3000);
   };

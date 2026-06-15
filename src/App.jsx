@@ -1,5 +1,6 @@
 import { useEffect } from "react";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter, Navigate, Routes, Route, useLocation } from "react-router-dom";
+import { isAuthenticated } from "./utils/auth";
 import HomePage from "./pages/homepage/HomePage";
 import Skins from "./pages/skins/skins";
 import Stickers from "./pages/stickers/stickers";
@@ -43,6 +44,17 @@ function ScrollToTop() {
   return null;
 }
 
+function CheckoutRoute({ children }) {
+  const location = useLocation();
+
+  if (!isAuthenticated()) {
+    const returnTo = encodeURIComponent(`${location.pathname}${location.search}`);
+    return <Navigate to={`/signin?returnTo=${returnTo}`} replace />;
+  }
+
+  return children;
+}
+
 function App() {
   return (
     <BrowserRouter>
@@ -69,9 +81,9 @@ function App() {
         <Route path="/signin" element={<SignIn />} />
         <Route path="/signup" element={<SignUp />} />
         <Route path="/cart" element={<Cart />} />
-        <Route path="/cart-address" element={<CartAddress />} />
-        <Route path="/payment" element={<Payment />} />
-        <Route path="/confirmation" element={<Confirmation />} />
+        <Route path="/cart-address" element={<CheckoutRoute><CartAddress /></CheckoutRoute>} />
+        <Route path="/payment" element={<CheckoutRoute><Payment /></CheckoutRoute>} />
+        <Route path="/confirmation" element={<CheckoutRoute><Confirmation /></CheckoutRoute>} />
       </Routes>
     </BrowserRouter>
   );

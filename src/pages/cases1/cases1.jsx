@@ -266,11 +266,12 @@ export default function Cases() {
       model = "Spectre x360";
     }
 
-    addToCart(p, 1, {
+    const added = addToCart(p, 1, {
       brand,
       model,
       type: "case"
     });
+    if (!added) return;
 
     setToastMessage(`Added ${p.title} (${brand} ${model}) to cart!`);
     setTimeout(() => setToastMessage(""), 3000);

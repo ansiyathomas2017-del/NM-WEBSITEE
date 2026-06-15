@@ -298,11 +298,12 @@ export default function CategoriesOverview() {
   };
 
   const handleAddToCart = (product, subcategoryName) => {
-    addToCart(product, 1, {
+    const added = addToCart(product, 1, {
       brand: subcategoryName,
       model: product.title,
       type: "skin"
     });
+    if (!added) return;
     setToastMessage(`Added "${product.title}" to cart!`);
     setTimeout(() => setToastMessage(""), 3000);
   };

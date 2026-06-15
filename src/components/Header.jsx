@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { IoSearch, IoPersonCircle, IoCart, IoClose, IoCloseCircle } from "react-icons/io5";
 import { useCart } from "../context/CartContext";
@@ -62,7 +62,7 @@ export default function Header() {
     try {
       const saved = localStorage.getItem("recentSearches");
       return saved ? JSON.parse(saved) : [];
-    } catch (e) {
+    } catch {
       return [];
     }
   });
@@ -286,7 +286,7 @@ export default function Header() {
                 <IoSearch className="hp-action-icon" />
                 <span>Search</span>
               </button>
-              <Link to="/signin" className="hp-action-btn" style={{ textDecoration: 'none', color: 'inherit' }}>
+              <Link to="/signin" className="hp-action-btn" style={{ textDecoration: "none", color: "inherit" }}>
                 <IoPersonCircle className="hp-action-icon" />
                 <span>Sign In</span>
               </Link>

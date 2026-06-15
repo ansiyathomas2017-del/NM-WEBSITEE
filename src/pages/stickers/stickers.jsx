@@ -78,12 +78,13 @@ export default function Stickers() {
   });
 
   const handleAddToCart = (p) => {
-    addToCart({ ...p, title: p.name }, 1, {
+    const added = addToCart({ ...p, title: p.name }, 1, {
       type: "sticker",
       packSize: p.name.includes("50") ? "50pcs" : "Standard",
       brand: "Sticker Pack",
       model: p.name
     });
+    if (!added) return;
 
     setToastMessage(`Added ${p.name} to cart!`);
     setTimeout(() => setToastMessage(""), 3000);
