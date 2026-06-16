@@ -13,6 +13,7 @@ import {
 import Header from "../../components/Header";
 import { useCart } from "../../context/CartContext";
 import logo from "../../assets/logo.png";
+import Footer from "../../components/Footer";
 import "./signin.css";
 
 const stepCopy = {
@@ -252,6 +253,8 @@ export default function SignIn() {
           </div>
         </div>
       </main>
+
+      <Footer />
     </div>
   );
 }

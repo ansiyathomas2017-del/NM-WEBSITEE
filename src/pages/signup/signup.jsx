@@ -6,6 +6,7 @@ import {
   IoLocationOutline, IoCheckmarkCircle 
 } from "react-icons/io5";
 import Header from "../../components/Header";
+import Footer from "../../components/Footer";
 import "./signup.css";
 
 // Collage assets matching categories
@@ -297,46 +298,7 @@ export default function SignUp() {
         </div>
       </main>
 
-      {/* Footer */}
-      <footer className="su-footer">
-        <div className="su-footer-container su-footer-inner">
-          <div className="su-footer-brand">
-            <img src="/src/assets/logo.png" alt="IM Logo" className="su-logo-img" style={{ height: '40px', marginBottom: '16px' }} />
-            <p>Premium tech customization and protection. Designed with precision, built for aesthetics.</p>
-            <div className="su-socials">
-              <a href="#">𝕏</a>
-              <a href="#">ⓘ</a>
-              <a href="#">▶</a>
-            </div>
-          </div>
-          <div className="su-footer-col">
-            <h5>Shop</h5>
-            <Link to="/skins">All Skins</Link>
-            <Link to="/cases">All Cases</Link>
-            <Link to="/stickers">All Stickers</Link>
-            <a href="/#customize">Customize</a>
-            <a href="/#track">Track Order</a>
-          </div>
-          <div className="su-footer-col">
-            <h5>Support</h5>
-            <a href="#">Help Center</a>
-            <a href="#">Track Order</a>
-            <a href="#">Returns</a>
-            <a href="#">Installation Guides</a>
-            <a href="#">Contact Us</a>
-          </div>
-          <div className="su-footer-col">
-            <h5>Company</h5>
-            <a href="#">About Us</a>
-            <a href="#">Careers</a>
-            <a href="#">Privacy Policy</a>
-            <a href="#">Terms of Service</a>
-          </div>
-        </div>
-        <div className="su-footer-container su-footer-bottom">
-          <span>© 2026 GadgetWrap. All rights reserved.</span>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }

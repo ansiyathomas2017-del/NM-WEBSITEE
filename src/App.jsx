@@ -25,6 +25,7 @@ import Track from "./pages/track/track";
 import Accessories from "./pages/accessories/accessories";
 import ScreenProtectorDetailPage from "./pages/screenprotectors/screenprotectorpage";
 import AccessoryDetailPage from "./pages/accessories/accessorypage";
+import CompanyPage from "./pages/company/CompanyPage";
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -78,6 +79,10 @@ function App() {
         <Route path="/search" element={<Search />} />
         <Route path="/stickers/:id" element={<StickerDetailPage />} />
         <Route path="/track" element={<Track />} />
+        <Route path="/about" element={<CompanyPage page="about" />} />
+        <Route path="/careers" element={<CompanyPage page="careers" />} />
+        <Route path="/privacy-policy" element={<CompanyPage page="privacy" />} />
+        <Route path="/terms-of-service" element={<CompanyPage page="terms" />} />
         <Route path="/signin" element={<SignIn />} />
         <Route path="/signup" element={<SignUp />} />
         <Route path="/cart" element={<Cart />} />

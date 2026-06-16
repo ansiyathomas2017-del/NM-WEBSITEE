@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { IoSearch, IoPersonCircle, IoCart, IoClose, IoCloseCircle } from "react-icons/io5";
+import { IoSearch, IoPersonCircle, IoCart, IoClose, IoCloseCircle, IoMenu } from "react-icons/io5";
 import { useCart } from "../context/CartContext";
 import "./Header.css";
 
@@ -57,6 +57,7 @@ export default function Header() {
   const { cartCount } = useCart();
 
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [recentSearches, setRecentSearches] = useState(() => {
     try {
@@ -72,6 +73,7 @@ export default function Header() {
   // Close search when location changes
   useEffect(() => {
     setIsSearchOpen(false);
+    setIsMobileMenuOpen(false);
   }, [location.pathname]);
 
   const handleSearchSubmit = () => {
@@ -95,6 +97,7 @@ export default function Header() {
     localStorage.setItem("recentSearches", JSON.stringify(updated));
 
     setIsSearchOpen(false);
+    setIsMobileMenuOpen(false);
 
     // Route to appropriate page based on term
     const termLower = trimmed.toLowerCase();
@@ -152,7 +155,7 @@ export default function Header() {
     <div className="hp-header-wrapper">
       <div className="hp-announce">Free shipping on orders over ₹4,000 — Limited time</div>
 
-      <header className={`hp-header ${isSearchOpen ? "hp-header-search-active" : ""}`}>
+      <header className={`hp-header ${isSearchOpen ? "hp-header-search-active" : ""} ${isMobileMenuOpen ? "hp-header-menu-active" : ""}`}>
         {isSearchOpen ? (
           <div className="hp-search-overlay shared-container">
             <div className="hp-search-input-container">
@@ -282,7 +285,19 @@ export default function Header() {
               <Link to="/accessories" className={currentPath === "/accessories" ? "hp-nav-active" : ""}>Accessories</Link>
             </nav>
             <div className="hp-header-actions">
-              <button className="hp-action-btn" onClick={() => setIsSearchOpen(true)}>
+              <button
+                className="hp-mobile-menu-btn"
+                onClick={() => setIsMobileMenuOpen((open) => !open)}
+                aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+                aria-expanded={isMobileMenuOpen}
+                type="button"
+              >
+                {isMobileMenuOpen ? <IoClose /> : <IoMenu />}
+              </button>
+              <button className="hp-action-btn" onClick={() => {
+                setIsMobileMenuOpen(false);
+                setIsSearchOpen(true);
+              }}>
                 <IoSearch className="hp-action-icon" />
                 <span>Search</span>
               </button>
@@ -296,13 +311,23 @@ export default function Header() {
                 <span>Cart</span>
               </Link>
             </div>
+            <nav className="hp-mobile-nav" aria-label="Mobile navigation">
+              <Link to="/" className={currentPath === "/" ? "hp-nav-active" : ""}>Home</Link>
+              <Link to="/skins" className={currentPath === "/skins" ? "hp-nav-active" : ""}>Skins</Link>
+              <Link to="/cases" className={currentPath === "/cases" ? "hp-nav-active" : ""}>Cases</Link>
+              <Link to="/screenprotectors" className={currentPath === "/screenprotectors" ? "hp-nav-active" : ""}>Screen Protectors</Link>
+              <Link to="/accessories" className={currentPath === "/accessories" ? "hp-nav-active" : ""}>Accessories</Link>
+            </nav>
           </div>
         )}
       </header>
 
       {/* Background Dimmer Backdrop */}
-      {isSearchOpen && (
-        <div className="hp-search-backdrop" onClick={() => setIsSearchOpen(false)} />
+      {(isSearchOpen || isMobileMenuOpen) && (
+        <div className="hp-search-backdrop" onClick={() => {
+          setIsSearchOpen(false);
+          setIsMobileMenuOpen(false);
+        }} />
       )}
     </div>
     <div className="hp-header-spacer" aria-hidden="true" />

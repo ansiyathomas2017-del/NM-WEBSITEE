@@ -1,6 +1,7 @@
 import { Link, Navigate, useParams } from "react-router-dom";
 import { IoArrowForward } from "react-icons/io5";
 import Header from "../../components/Header";
+import Footer from "../../components/Footer";
 import categoryLaptop from "../../assets/category-laptop.png";
 import categoryPhone from "../../assets/category-phone.png";
 import laptopSkin from "../../assets/laptop_skin.png";
@@ -107,6 +108,7 @@ export default function DeviceCategoryPage() {
           </div>
         </section>
       </main>
+      <Footer />
     </div>
   );
 }

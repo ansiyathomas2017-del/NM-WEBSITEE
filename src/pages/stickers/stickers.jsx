@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useLocation } from "react-router-dom";
 import { IoSearch, IoPersonCircle, IoCart, IoChevronUp, IoCartOutline, IoCloudUpload, IoCheckmarkCircle } from "react-icons/io5";
 import { useCart } from "../../context/CartContext";
+import Footer from "../../components/Footer";
 import "./stickers.css";
 
 /* ── Images ── */
@@ -212,46 +213,7 @@ export default function Stickers() {
       </div>
       </div>
 
-      {/* Footer */}
-      <footer className="sp-footer">
-        <div className="shared-container sp-footer-inner">
-          <div className="sp-footer-brand">
-            <img src="/src/assets/logo.png" alt="IM Logo" className="sp-logo-img" style={{ height: '40px', marginBottom: '16px' }} />
-            <p>Premium tech customization and protection. Designed with precision, built for aesthetics.</p>
-            <div className="sp-socials">
-              <a href="#">𝕏</a>
-              <a href="#">ⓘ</a>
-              <a href="#">▶</a>
-            </div>
-          </div>
-          <div className="sp-footer-col">
-            <h5>Shop</h5>
-            <a href="/skins">All Skins</a>
-            <a href="/cases">All Cases</a>
-            <a href="/stickers">All Stickers</a>
-            <a href="/#customize">Customize</a>
-            <a href="/#track">Track Order</a>
-          </div>
-          <div className="sp-footer-col">
-            <h5>Support</h5>
-            <a href="#">Help Center</a>
-            <a href="#">Track Order</a>
-            <a href="#">Returns</a>
-            <a href="#">Installation Guides</a>
-            <a href="#">Contact Us</a>
-          </div>
-          <div className="sp-footer-col">
-            <h5>Company</h5>
-            <a href="#">About Us</a>
-            <a href="#">Careers</a>
-            <a href="#">Privacy Policy</a>
-            <a href="#">Terms of Service</a>
-          </div>
-        </div>
-        <div className="shared-container sp-footer-bottom">
-          <span>© 2026 GadgetWrap. All rights reserved.</span>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }

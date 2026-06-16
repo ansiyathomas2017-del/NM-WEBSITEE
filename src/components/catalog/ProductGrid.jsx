@@ -1,3 +1,4 @@
+import { Children, useEffect, useState } from "react";
 import "./catalog.css";
 
 export default function ProductGrid({ 
@@ -9,6 +10,26 @@ export default function ProductGrid({
   onResetFilters,
   children 
 }) {
+  const productsPerPage = 9;
+  const allItems = Children.toArray(children);
+  const totalPages = Math.max(1, Math.ceil(allItems.length / productsPerPage));
+  const [currentPage, setCurrentPage] = useState(1);
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [searchQuery, selectedCategoryName, sortBy, sortedProducts.length]);
+
+  useEffect(() => {
+    if (currentPage > totalPages) {
+      setCurrentPage(totalPages);
+    }
+  }, [currentPage, totalPages]);
+
+  const startIndex = (currentPage - 1) * productsPerPage;
+  const visibleItems = allItems.slice(startIndex, startIndex + productsPerPage);
+
+  const pageNumbers = Array.from({ length: totalPages }, (_, index) => index + 1);
+
   return (
     <main id="products" className="catalog-content">
       {/* Toolbar */}
@@ -49,14 +70,43 @@ export default function ProductGrid({
         </div>
       ) : (
         <div className="catalog-grid">
-          {children}
+          {visibleItems}
         </div>
       )}
 
-      {/* Load More Button */}
-      {sortedProducts.length > 0 && (
-        <div className="catalog-load">
-          <button className="catalog-load-btn">Load More</button>
+      {sortedProducts.length > 0 && totalPages > 1 && (
+        <div className="catalog-pagination" aria-label="Product pages">
+          <button
+            type="button"
+            className="catalog-page-nav"
+            onClick={() => setCurrentPage((page) => Math.max(1, page - 1))}
+            disabled={currentPage === 1}
+          >
+            Previous
+          </button>
+
+          <div className="catalog-page-list">
+            {pageNumbers.map((pageNumber) => (
+              <button
+                type="button"
+                key={pageNumber}
+                className={`catalog-page-btn ${currentPage === pageNumber ? "catalog-page-btn-active" : ""}`}
+                onClick={() => setCurrentPage(pageNumber)}
+                aria-current={currentPage === pageNumber ? "page" : undefined}
+              >
+                {pageNumber}
+              </button>
+            ))}
+          </div>
+
+          <button
+            type="button"
+            className="catalog-page-nav"
+            onClick={() => setCurrentPage((page) => Math.min(totalPages, page + 1))}
+            disabled={currentPage === totalPages}
+          >
+            Next
+          </button>
         </div>
       )}
     </main>

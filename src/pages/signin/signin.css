@@ -25,8 +25,8 @@
   text-align: left;
 }
 
-/* Specific heading overrides inside .si */
-.si h1, .si h2, .si h3, .si h4, .si h5 {
+/* Specific heading overrides inside the sign-in surface only */
+.si-container h1, .si-container h2, .si-container h3, .si-container h4, .si-container h5 {
   color: var(--ink) !important;
 }
 

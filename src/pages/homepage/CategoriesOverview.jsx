@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import Header from "../../components/Header";
+import Footer from "../../components/Footer";
 import { IoCartOutline, IoClose, IoStar, IoChevronBack, IoChevronUp, IoChevronDown } from "react-icons/io5";
 import { useCart } from "../../context/CartContext";
 import "./CategoriesOverview.css";
@@ -470,6 +471,7 @@ export default function CategoriesOverview() {
           </div>
         )}
       </div>
+      <Footer />
     </div>
   );
 }

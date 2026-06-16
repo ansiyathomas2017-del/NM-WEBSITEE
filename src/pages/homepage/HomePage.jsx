@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { IoCheckmarkCircle, IoClose, IoLogoInstagram, IoLogoTwitter, IoLogoYoutube } from "react-icons/io5";
+import { IoCheckmarkCircle, IoClose } from "react-icons/io5";
 import { Link } from "react-router-dom";
 import { useCart } from "../../context/CartContext";
 import { brandModelsMap } from "../../data/deviceModels";
@@ -10,7 +10,6 @@ import heroCopyPastel from "../../assets/hero-copy-pastel.svg";
 import heroBannerHolographic from "../../assets/hero-banner-holographic.png";
 import heroBannerRugged from "../../assets/hero-banner-rugged.png";
 import heroBannerPastel from "../../assets/hero-banner-pastel.png";
-import logo from "../../assets/logo.png";
 import categoryLaptop from "../../assets/category-laptop.png";
 import categoryPhone from "../../assets/category-phone.png";
 import categoryAudio from "../../assets/category-audio.png";
@@ -38,6 +37,7 @@ import skydioLogo from "../../assets/brand-logos/skydio.png";
 import sonyLogo from "../../assets/brand-logos/sony.png";
 import vivoLogo from "../../assets/brand-logos/vivo.png";
 import xiaomiLogo from "../../assets/brand-logos/xiaomi.png";
+import Footer from "../../components/Footer";
 import "./HomePage.css";
 
 // Production placeholder images matching specific product and category contexts
@@ -54,10 +54,6 @@ const impactImg = "https://i.pinimg.com/736x/fd/a0/e3/fda0e308ce0f741cca90b7d9b3
 const stepImg1 = "https://i.pinimg.com/1200x/f7/5b/33/f75b33e4bc43fb0b79c6cf426aebd8db.jpg";
 const stepImg2 = "https://i.pinimg.com/1200x/61/28/04/612804bcd698dc995f9bd14bfc7312cb.jpg";
 const stepImg3 = "https://i.pinimg.com/1200x/30/1a/12/301a121571a5a6b79145321262bbae8f.jpg";
-const retroSticker = "https://i.pinimg.com/736x/f7/8c/86/f78c86d61d7404a1a7b355be7993b033.jpg";
-const y2kSticker = "https://i.pinimg.com/736x/53/22/db/5322db57dd3a13482e7e3414f68a40da.jpg";
-const monoSticker = "https://i.pinimg.com/736x/db/51/4c/db514c1acbc560b26c0a871328b5404f.jpg";
-const nenonSticker = "https://i.pinimg.com/1200x/2a/58/3c/2a583cf6f06b5bbcf00d57720dd2d945.jpg";
 const cityPrint = "https://i.pinimg.com/1200x/c5/23/78/c523786bd246c3456b7cd6b94309311f.jpg";
 const wavePrint = "https://i.pinimg.com/1200x/fb/c1/b4/fbc1b4dd3118d6799748bbfa47b89a75.jpg";
 const gridPrint = "https://i.pinimg.com/1200x/2f/00/2c/2f002c723ddd2f5538d0808206e943b4.jpg";
@@ -133,12 +129,6 @@ const premium = [
   { title: "Vintage Sleeve", price: "₹2,999", img: caseLeather },
   { title: "Leather Strap", price: "₹1,799", img: caseLeather },
   { title: "Pro Stand", price: "₹4,499", img: caseMatte },
-];
-const stickers = [
-  { title: "Retro Pack", price: "₹799", img: retroSticker },
-  { title: "Y2K Bundle", price: "₹999", img: y2kSticker },
-  { title: "Mono Set", price: "₹699", img: monoSticker },
-  { title: "Neon Pack", price: "₹899", img: nenonSticker },
 ];
 const prints = [
   { title: "City Lights", price: "₹1,599", img: cityPrint },
@@ -411,9 +401,15 @@ export default function HomePage() {
         {heroBanners.map((banner, index) => (
           <div
             className={`hp-hero-bg${index === activeHero ? " active" : ""}`}
-            style={{ backgroundImage: `url(${banner.image})` }}
             key={banner.image}
-          />
+          >
+            <img
+              src={banner.image}
+              alt=""
+              aria-hidden="true"
+              draggable="false"
+            />
+          </div>
         ))}
         <div className="hp-hero-overlay" />
         <div className="hp-container hp-hero-content">
@@ -629,35 +625,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Yellow sticker band */}
+      {/*
       <section className="hp-sticky-band">
         <div className="hp-sticky-card">
           <h2>STICK IT TO 'EM</h2>
           <p>Slap your story on every surface with limited drop sticker packs.</p>
         </div>
       </section>
-
-      {/* Tech stickers */}
-      <section id="stickers" className="hp-section">
-        <div className="hp-container shared-container">
-          <div className="hp-section-head">
-            <h2>Tech Stickers</h2>
-            <a className="hp-link" href="/stickers">View all →</a>
-          </div>
-          <div className="hp-grid-4 hp-reveal-stagger">
-            {stickers.map((p) => (
-              <div className="hp-product" key={p.title}>
-                <div className="hp-product-media">
-                  <img src={p.img} alt={p.title} loading="lazy" />
-                </div>
-                <h3>{p.title}</h3>
-                <div className="hp-price">{p.price}</div>
-                <button className="hp-btn hp-btn-ghost" onClick={() => window.location.href = "/stickers"}>Add to cart</button>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      */}
 
       {/* Curate your space split */}
       <section className="hp-section" style={{ paddingTop: 0 }}>
@@ -793,48 +768,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="hp-footer">
-        <div className="hp-container hp-footer-inner">
-          <div className="hp-footer-brand">
-            <Link to="/" className="hp-footer-logo" aria-label="HorizontalB home">
-              <img src={logo} alt="HorizontalB" />
-            </Link>
-            <p>Premium tech customization and protection.<br />Designed with precision, built for aesthetics.</p>
-            <div className="hp-socials">
-              <a href="#" aria-label="Twitter"><IoLogoTwitter /></a>
-              <a href="#" aria-label="Instagram"><IoLogoInstagram /></a>
-              <a href="#" aria-label="YouTube"><IoLogoYoutube /></a>
-            </div>
-          </div>
-          <div className="hp-footer-col">
-            <h5>Shop</h5>
-            <Link to="/skins">All Skins</Link>
-            <Link to="/cases">All Cases</Link>
-            <Link to="/screenprotectors">Screen Protectors</Link>
-            <Link to="/accessories">Accessories</Link>
-            <a href="#">Gift Cards</a>
-          </div>
-          <div className="hp-footer-col">
-            <h5>Support</h5>
-            <a href="#">Help Center</a>
-            <Link to="/track">Track Order</Link>
-            <a href="#">Returns</a>
-            <a href="#">Installation Guides</a>
-            <a href="#">Contact Us</a>
-          </div>
-          <div className="hp-footer-col">
-            <h5>Company</h5>
-            <a href="#about" onClick={(e) => handleScroll(e, "about")}>About Us</a>
-            <a href="#">Careers</a>
-            <a href="#">Privacy Policy</a>
-            <a href="#">Terms of Service</a>
-          </div>
-        </div>
-        <div className="hp-container hp-footer-bottom">
-          <span>© 2026 HorizontalB. All rights reserved.</span>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }

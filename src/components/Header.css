@@ -130,6 +130,24 @@
   align-items: center; 
 }
 
+.hp-mobile-menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #e7e7ea;
+  border-radius: 50%;
+  background: #fff;
+  color: #111;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+.hp-mobile-nav {
+  display: none;
+}
+
 .hp-action-btn {
   background: none;
   border: none;
@@ -213,12 +231,19 @@
     padding-top: 12px;
     padding-bottom: 12px;
     gap: 12px;
+    position: relative;
   }
   .hp-nav {
     display: none;
   }
+  .hp-mobile-menu-btn {
+    display: inline-flex;
+  }
   .hp-logo-img {
     height: 40px;
+  }
+  .hp-header-actions {
+    gap: 8px;
   }
   .hp-action-btn span {
     display: none;
@@ -228,6 +253,43 @@
   }
   .hp-action-icon {
     font-size: 26px;
+  }
+  .hp-mobile-nav {
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 12px;
+    right: 12px;
+    z-index: 70;
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px;
+    border: 1px solid #e7e7ea;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.98);
+    box-shadow: 0 20px 50px rgba(15, 17, 21, 0.16);
+  }
+  .hp-header-menu-active .hp-mobile-nav {
+    display: flex;
+  }
+  .hp-mobile-nav a {
+    display: flex;
+    align-items: center;
+    min-height: 46px;
+    padding: 0 14px;
+    border-radius: 12px;
+    color: #111;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .hp-mobile-nav a:hover,
+  .hp-mobile-nav .hp-nav-active {
+    background: #f3f4f6;
+    color: #2b5cff !important;
+  }
+  .hp-mobile-nav a::after {
+    content: none;
   }
 }
 

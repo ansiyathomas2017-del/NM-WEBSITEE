@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import "./catalog.css";
 
-export default function HeroBanner({ bgImage, images, badgeText, title, description, rightContent, showText = true, imageLayout = "single" }) {
+export default function HeroBanner({ bgImage, images, badgeText, title, description, rightContent, showText = true, imageLayout = "single", imageFit = "cover" }) {
   const heroImages = useMemo(() => {
     if (Array.isArray(images) && images.length > 0) return images;
     return bgImage ? [bgImage] : [];
@@ -25,16 +25,17 @@ export default function HeroBanner({ bgImage, images, badgeText, title, descript
     setActiveIndex((prev) => (prev + step + heroImages.length) % heroImages.length);
   };
 
-  const imagePair = showText
-    ? [heroImages[activeIndex] || heroImages[0]]
-    : [heroImages[activeIndex] || heroImages[0], heroImages[(activeIndex + 1) % heroImages.length] || heroImages[0]];
+  const shouldUseSplitLayout = !showText && imageLayout === "split";
+  const imagePair = shouldUseSplitLayout
+    ? [heroImages[activeIndex] || heroImages[0], heroImages[(activeIndex + 1) % heroImages.length] || heroImages[0]]
+    : [heroImages[activeIndex] || heroImages[0]];
 
   return (
     <section className="catalog-hero">
       {heroImages.length > 0 && (
-        showText ? (
+        showText || !shouldUseSplitLayout ? (
           <img
-            className="catalog-hero-image"
+            className={`catalog-hero-image ${imageFit === "contain" ? "catalog-hero-image-contain" : ""}`}
             src={heroImages[activeIndex] || heroImages[0]}
             alt=""
           />
@@ -43,7 +44,7 @@ export default function HeroBanner({ bgImage, images, badgeText, title, descript
             {imagePair.map((src, idx) => (
               <img
                 key={`${src}-${idx}`}
-                className="catalog-hero-side-image"
+                className={`catalog-hero-side-image ${imageFit === "contain" ? "catalog-hero-side-image-contain" : ""}`}
                 src={src}
                 alt=""
               />
