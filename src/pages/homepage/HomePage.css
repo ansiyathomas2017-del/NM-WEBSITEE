@@ -190,6 +190,18 @@ html, body {
 .hp-btn-ghost { background: #f3f4f6; color: #111; }
 .hp-btn-light { background: #fff; color: #111; }
 
+.hp a.hp-btn-dark,
+.hp a.hp-btn-outline,
+.hp a.hp-btn-hero {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff;
+}
+
+.hp a.hp-btn-light,
+.hp a.hp-btn-ghost {
+  color: #111;
+}
+
 /* Featured skin customizer */
 .hp-customizer-backdrop {
   position: fixed;
@@ -519,6 +531,7 @@ html, body {
 /* Sections */
 .hp-section { 
   padding: 96px 0; 
+  scroll-margin-top: 112px;
 }
 
 .hp-section-head { 

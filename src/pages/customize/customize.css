@@ -1,0 +1,257 @@
+.cz-page {
+  --ink: #0f1115;
+  --muted: #687082;
+  --line: #e4e6eb;
+  --panel: #ffffff;
+  --soft: #f6f7f9;
+  --accent: #2b5cff;
+  --orange: #ff7a00;
+  min-height: 100vh;
+  color: var(--ink);
+  background: #f5f5f7;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+.cz-shell {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 32px 80px;
+}
+
+.cz-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 22px 0 16px;
+  color: #7a8190;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.cz-breadcrumb a {
+  color: #7a8190;
+  text-decoration: none;
+}
+
+.cz-breadcrumb a:hover,
+.cz-breadcrumb span:last-child {
+  color: var(--ink);
+}
+
+.cz-toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1000;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  border-radius: 8px;
+  background: #0f1115;
+  color: #ffffff;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.24);
+  font-weight: 800;
+}
+
+.cz-toast svg {
+  color: #34d399;
+  font-size: 20px;
+}
+
+.cz-simple-hero {
+  padding: 54px 48px;
+  border-radius: 8px;
+  background:
+    linear-gradient(90deg, rgba(15, 17, 21, 0.9), rgba(15, 17, 21, 0.72)),
+    url("../../assets/hero-banner-holographic.png");
+  background-size: cover;
+  background-position: center;
+  color: #ffffff;
+}
+
+.cz-simple-hero h1 {
+  max-width: 720px;
+  margin: 0 0 12px;
+  color: #ffffff;
+  font-size: 56px;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.cz-simple-hero p {
+  max-width: 580px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.cz-simple-card {
+  margin-top: 22px;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  box-shadow: 0 18px 44px rgba(15, 17, 21, 0.07);
+}
+
+.cz-question-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.cz-question-grid label,
+.cz-notes {
+  display: block;
+  color: #4f5868;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: left;
+}
+
+.cz-question-grid select,
+.cz-notes textarea {
+  width: 100%;
+  margin-top: 8px;
+  border: 1px solid #d9dde6;
+  border-radius: 8px;
+  background: #fbfcfe;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  outline: none;
+}
+
+.cz-question-grid select {
+  min-height: 54px;
+  padding: 0 16px;
+  cursor: pointer;
+  appearance: auto;
+}
+
+.cz-question-grid select:focus,
+.cz-notes textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(43, 92, 255, 0.1);
+}
+
+.cz-upload {
+  display: grid;
+  place-items: center;
+  min-height: 128px;
+  margin-top: 22px;
+  border: 1px dashed #aab2c0;
+  border-radius: 8px;
+  background: #fbfcff;
+  color: var(--ink);
+  text-align: center;
+  cursor: pointer;
+}
+
+.cz-upload input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cz-upload svg {
+  margin-bottom: 8px;
+  color: var(--accent);
+  font-size: 32px;
+}
+
+.cz-upload strong {
+  display: block;
+  max-width: 90%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.cz-upload small {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.cz-notes {
+  display: block;
+  margin-top: 22px;
+}
+
+.cz-notes textarea {
+  min-height: 112px;
+  padding: 14px 16px;
+  resize: vertical;
+}
+
+.cz-actions {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.cz-primary-btn,
+.cz-link-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 900;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.cz-primary-btn {
+  background: var(--accent);
+  color: #ffffff;
+  box-shadow: 0 10px 26px rgba(43, 92, 255, 0.28);
+}
+
+.cz-link-btn {
+  background: #f1f3f7;
+  color: var(--ink);
+}
+
+.cz-primary-btn:hover,
+.cz-link-btn:hover {
+  transform: translateY(-2px);
+}
+
+@media (max-width: 760px) {
+  .cz-shell {
+    padding: 0 16px 56px;
+  }
+
+  .cz-simple-hero {
+    padding: 34px 22px;
+  }
+
+  .cz-simple-hero h1 {
+    font-size: 40px;
+  }
+
+  .cz-simple-card {
+    padding: 18px;
+  }
+
+  .cz-question-grid,
+  .cz-actions {
+    grid-template-columns: 1fr;
+  }
+}

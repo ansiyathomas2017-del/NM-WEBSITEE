@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { IoCheckmarkCircle, IoClose } from "react-icons/io5";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useCart } from "../../context/CartContext";
 import { brandModelsMap } from "../../data/deviceModels";
 import heroCopy from "../../assets/hero-copy.svg";
@@ -69,28 +69,29 @@ const heroBanners = [
     copy: heroCopy,
     alt: "New Season Drop. Your Tech. Your Masterpiece. Premium skins, cases, and accessories crafted for the devices you live on.",
     button: "Shop the drop",
-    target: "shop",
+    to: "/categories",
   },
   {
     image: heroBannerHolographic,
     copy: heroCopyHolographic,
     alt: "Holographic Edition. Shift the Light. Own the Moment. Iridescent skins that transform with every angle.",
     button: "Explore skins",
-    target: "collections",
+    to: "/skins",
   },
   {
     image: heroBannerRugged,
     copy: heroCopyRugged,
     alt: "Built for Impact. Protection First. Style Always. Rugged cases and accessories engineered for demanding days.",
     button: "Shop cases",
-    target: "cases",
+    to: "/cases",
   },
   {
     image: heroBannerPastel,
     copy: heroCopyPastel,
     alt: "Pastel Collection. Soft Colors. Bold Personality. Fresh shades for phones, laptops, audio, and accessories.",
     button: "Browse collection",
-    target: "collections",
+    to: "#collections",
+    sectionId: "collections",
   },
 ];
 
@@ -190,6 +191,7 @@ function useReveal() {
 
 export default function HomePage() {
   useReveal();
+  const navigate = useNavigate();
   const { addToCart } = useCart();
   const [toastMessage, setToastMessage] = useState("");
   const [activeHero, setActiveHero] = useState(0);
@@ -198,6 +200,7 @@ export default function HomePage() {
   const [skinModel, setSkinModel] = useState(brandModelsMap.Apple[1]);
   const [skinCoverage, setSkinCoverage] = useState("standard");
   const [skinFinish, setSkinFinish] = useState("Matte");
+  const [trackOrderNumber, setTrackOrderNumber] = useState("");
   // const [showPhoneSubcategories, setShowPhoneSubcategories] = useState(false);
   const heroTouchStart = useRef(null);
 
@@ -294,19 +297,24 @@ export default function HomePage() {
     setTimeout(() => setToastMessage(""), 3000);
   };
 
-  const handleScroll = (e, id) => {
-    e.preventDefault();
-    const element = document.getElementById(id);
-    if (element) {
-      const headerOffset = 80;
-      const elementPosition = element.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+  const handleTrackOrder = () => {
+    const trimmed = trackOrderNumber.trim();
+    navigate(trimmed ? `/track?order=${encodeURIComponent(trimmed)}` : "/track");
+  };
 
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: "smooth"
-      });
-    }
+  const scrollToSection = (event, sectionId) => {
+    const section = document.getElementById(sectionId);
+    if (!section) return;
+
+    event.preventDefault();
+    section.scrollIntoView({ behavior: "smooth", block: "start" });
+    window.history.replaceState(null, "", `#${sectionId}`);
+  };
+
+  const handleHeroCtaClick = (event, banner) => {
+    if (!banner.sectionId) return;
+
+    scrollToSection(event, banner.sectionId);
   };
 
   return (
@@ -385,7 +393,7 @@ export default function HomePage() {
               </label>
 
               <button className="hp-btn hp-btn-primary hp-customizer-submit" type="button" onClick={handleAddSkin}>
-                Add customized skin to cart
+                Add to cart
               </button>
             </div>
           </div>
@@ -420,12 +428,13 @@ export default function HomePage() {
             draggable="false"
             key={heroBanners[activeHero].copy}
           />
-          <button
+          <Link
+            to={heroBanners[activeHero].to}
             className="hp-btn hp-btn-primary hp-btn-hero"
-            onClick={(e) => handleScroll(e, heroBanners[activeHero].target)}
+            onClick={(event) => handleHeroCtaClick(event, heroBanners[activeHero])}
           >
             {heroBanners[activeHero].button}
-          </button>
+          </Link>
         </div>
         <div className="hp-hero-dots">
           {heroBanners.map((banner, index) => (
@@ -471,7 +480,7 @@ export default function HomePage() {
             <div className="hp-split-text">
               <h2>Gear Up.<br />Browse All.</h2>
               <p>Shop our complete catalog of skins, cases, stickers, and prints designed to elevate your everyday carry.</p>
-              <button className="hp-btn hp-btn-dark" onClick={(e) => handleScroll(e, "shop")}>Browse all</button>
+              <Link className="hp-btn hp-btn-dark" to="/categories">Browse all</Link>
             </div>
             <div className="hp-split-media">
               <img src={skinAurora} alt="Gear collection" loading="lazy" />
@@ -528,7 +537,7 @@ export default function HomePage() {
         <div className="hp-container hp-band-content">
           <h2>PREMIUM BRANDS ONLY</h2>
           <p>Partnered with the makers who obsess over materials, fit, and finish.</p>
-          <button className="hp-btn hp-btn-outline" onClick={(e) => handleScroll(e, "brands")}>Shop brands</button>
+          <Link className="hp-btn hp-btn-outline" to="/categories">Shop brands</Link>
         </div>
       </section>
 
@@ -598,7 +607,7 @@ export default function HomePage() {
           <div className="hp-band-right-content">
             <h2>Built for Impact.</h2>
             <p>Drop-tested protection meets minimalist design. Stand out without compromise.</p>
-            <button className="hp-btn hp-btn-light">Explore cases</button>
+            <Link className="hp-btn hp-btn-light" to="/cases">Explore cases</Link>
           </div>
         </div>
       </section>
@@ -608,7 +617,7 @@ export default function HomePage() {
         <div className="hp-container shared-container">
           <div className="hp-section-head">
             <h2>Premium Cases</h2>
-            <a className="hp-link" href="#">View all →</a>
+            <Link className="hp-link" to="/cases">View all →</Link>
           </div>
           <div className="hp-grid-4 hp-reveal-stagger">
             {premium.map((p) => (
@@ -641,7 +650,7 @@ export default function HomePage() {
             <div className="hp-split-text">
               <h2>Curate your space.</h2>
               <p>Prints, posters, and statement pieces designed to bring your walls to life.</p>
-              <button className="hp-btn hp-btn-dark">Shop prints</button>
+              <Link className="hp-btn hp-btn-dark" to="#posters" onClick={(event) => scrollToSection(event, "posters")}>Shop prints</Link>
             </div>
             <div className="hp-split-media">
               <img src={printWall} alt="Wall art" loading="lazy" />
@@ -655,7 +664,6 @@ export default function HomePage() {
         <div className="hp-container shared-container">
           <div className="hp-section-head">
             <h2>Workspace Posters</h2>
-            <a className="hp-link" href="#">View all →</a>
           </div>
           <div className="hp-grid-4 hp-reveal-stagger">
             {prints.map((p) => (
@@ -677,7 +685,7 @@ export default function HomePage() {
         <div className="hp-container hp-band-content">
           <h2>Build Your Signature Look</h2>
           <p>Three simple steps to a setup that's unmistakably yours.</p>
-          <button className="hp-btn hp-btn-light">Get started</button>
+          <Link className="hp-btn hp-btn-light" to="/customize">Get started</Link>
           <div className="hp-steps">
             <div className="hp-step-card hp-step-card-large" style={{ backgroundImage: `linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.75)), url(${stepImg1})` }}>
               <span>1</span>
@@ -703,7 +711,6 @@ export default function HomePage() {
         <div className="hp-container">
           <div className="hp-section-head">
             <h2>Start Customizing Now</h2>
-            <a className="hp-link" href="#">View all →</a>
           </div>
           <div className="hp-grid-4 hp-reveal-stagger">
             {rugs.map((p) => (
@@ -713,7 +720,7 @@ export default function HomePage() {
                 </div>
                 <h3>{p.title}</h3>
                 <div className="hp-price">{p.price}</div>
-                <button className="hp-btn hp-btn-ghost">Customize</button>
+                <button className="hp-btn hp-btn-ghost" type="button" onClick={() => openSkinCustomizer(p)}>Customize</button>
               </div>
             ))}
           </div>
@@ -732,13 +739,20 @@ export default function HomePage() {
         <div className="hp-container">
           <div className="hp-section-head">
             <h2>Track Your Order</h2>
-            <a className="hp-link" href="#">View order status →</a>
           </div>
           <div className="hp-track-card">
             <p>Enter your order number to see live shipping updates, delivery status, and estimated arrival for your gadget customization order.</p>
             <div className="hp-track-form">
-              <input type="text" placeholder="Enter order number" />
-              <button className="hp-btn hp-btn-primary">Track order</button>
+              <input
+                type="text"
+                placeholder="Enter order number"
+                value={trackOrderNumber}
+                onChange={(event) => setTrackOrderNumber(event.target.value)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter") handleTrackOrder();
+                }}
+              />
+              <button className="hp-btn hp-btn-primary" type="button" onClick={handleTrackOrder}>Track order</button>
             </div>
           </div>
         </div>

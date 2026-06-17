@@ -198,6 +198,7 @@ const categoriesData = [
   {
     id: "skins",
     name: "Skins",
+    to: "/skins",
     img: spiderComicImg,
     subtext: "Mobile, Laptop, Camera- Body & Lens, Gaming Console, GoPro, Buds, Car Keys, Chargers, Drone, Gimbal, Flash",
     subcategories: [
@@ -217,6 +218,7 @@ const categoriesData = [
   {
     id: "cases",
     name: "Cases",
+    to: "/cases",
     img: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=600&auto=format&fit=crop&q=80",
     subtext: "Laptop-Mac, Mobiles",
     subcategories: [
@@ -227,6 +229,7 @@ const categoriesData = [
   {
     id: "screen-protectors",
     name: "Screen Protectors",
+    to: "/screenprotectors",
     img: "https://images.unsplash.com/photo-1580910051074-3eb694886505?w=600&auto=format&fit=crop&q=80",
     subtext: "Laptops (Matte, Clear), Mobiles (Matte, Clear, Privacy)",
     subcategories: [
@@ -240,6 +243,7 @@ const categoriesData = [
   {
     id: "accessories",
     name: "Accessories",
+    to: "/accessories",
     img: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=600&auto=format&fit=crop&q=80",
     subtext: "Premium add-ons for your devices",
     subcategories: [
@@ -333,13 +337,13 @@ export default function CategoriesOverview() {
             <p className="co-subtitle">Premium protection and personalization crafted for your everyday gear.</p>
             <div className="co-grid">
               {categoriesData.map((cat) => (
-                <div key={cat.id} className="co-card" onClick={() => handleCategoryClick(cat)}>
+                <Link key={cat.id} className="co-card" to={cat.to}>
                   <div className="co-card-img-wrapper">
                     <img src={cat.img} alt={cat.name} className="co-card-img" />
                   </div>
                   <h2 className="co-card-name">{cat.name}</h2>
                   <p className="co-card-desc">{cat.subtext}</p>
-                </div>
+                </Link>
               ))}
             </div>
           </>

@@ -14,8 +14,10 @@ function Stars({ rating, reviews }) {
 
 export default function ProductCard({ p, activeCategory, onAddToCart, basePath }) {
   // Use basePath to determine link, e.g. "/skins", "/cases", "/accessories", "/screenprotectors"
+  const isSkinCard = basePath === "/skins";
+
   return (
-    <div className="catalog-card">
+    <div className={`catalog-card ${isSkinCard ? "catalog-card-skin" : ""}`}>
       <Link to={`${basePath}/${p.id}?category=${activeCategory}`} className="catalog-card-link-wrapper" style={{ display: 'block', color: 'inherit', textDecoration: 'none' }}>
         <div className="catalog-card-media">
           {p.tag && (
@@ -23,7 +25,13 @@ export default function ProductCard({ p, activeCategory, onAddToCart, basePath }
               {p.tag}
             </span>
           )}
-          <img src={p.img} alt={p.title} loading="lazy" />
+          {isSkinCard ? (
+            <span className="catalog-skin-phone-frame">
+              <img src={p.img} alt={p.title} loading="lazy" />
+            </span>
+          ) : (
+            <img src={p.img} alt={p.title} loading="lazy" />
+          )}
         </div>
       </Link>
       <div className="catalog-card-body">

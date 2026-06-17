@@ -59,7 +59,8 @@ function getColorFamily(product) {
   if (product.title.includes("Alpha") || product.title.includes("Mustang Racer") || product.title.includes("Lion Pride")) return "black";
   if (product.title.includes("Galaxy Edge") || product.title.includes("Pink Monster")) return "purple";
   if (product.title.includes("The Roar")) return "orange";
-  if (product.title.includes("GTRS Car") || product.title.includes("Spider Comic")) return "red";
+  if (product.title.includes("GTRS Car")) return "red";
+  if (product.title.includes("Pirate Crew")) return "black";
   if (product.title.includes("Green Mustang") || product.title.includes("Be Kind")) return "green";
   if (product.title.includes("Two Dimension")) return "blue";
   if (product.title.includes("Fragile Design")) return "yellow";
@@ -94,7 +95,7 @@ const allProducts = [
   { id: 12, title: "Pink Monster Skin", price: "₹250", img: skinImage307, rating: 4.5, reviews: 43, tag: null, material: "Plain", deviceType: "Laptop" },
   { id: 13, title: "Ray of Hope Skin", price: "₹250", img: skinImage410, rating: 4.2, reviews: 31, tag: null, material: "Premium Matte", deviceType: "Mobile" },
   { id: 14, title: "Lion Pride Skin", price: "₹250", img: skinImage706, rating: 4.6, reviews: 178, tag: null, material: "Transparent", deviceType: "Laptop" },
-  { id: 15, title: "Spider Comic Edition Skin", price: "₹299", img: skinImage732, rating: 4.9, reviews: 245, tag: "HOT", material: "Premium Embosed", deviceType: "Mobile" }
+  { id: 15, title: "Pirate Crew Manga Skin", price: "₹299", img: skinImage732, rating: 4.9, reviews: 245, tag: "HOT", material: "Premium Embosed", deviceType: "Mobile" }
 ];
 
 
@@ -237,7 +238,9 @@ export default function SkinsPage() {
           ].map((item) => (
             <article key={item.title} className="catalog-square-card">
               <div className="catalog-square-media">
-                <img src={item.image} alt={item.title} />
+                <span className="catalog-square-phone-frame">
+                  <img src={item.image} alt={item.title} />
+                </span>
               </div>
               <div className="catalog-square-card-body">
                 <span className="catalog-square-kicker">{item.descriptor}</span>

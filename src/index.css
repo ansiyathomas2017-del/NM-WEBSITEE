@@ -135,6 +135,10 @@ code {
 }
 
 @media (max-width: 768px) {
+  #root {
+    border-inline: 0;
+  }
+
   .shared-container,
   .hp .shared-container {
     padding-left: 16px;

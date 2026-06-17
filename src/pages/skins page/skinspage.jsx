@@ -21,6 +21,36 @@ import beKindImg from "../../assets/be_kind_skin.png";
 import pinkMonsterImg from "../../assets/pink_monster_skin.png";
 import spiderComicImg from "../../assets/spider_comic_skin.png";
 
+const skinImage1629 = "https://nm-mobiles-project.s3.ap-southeast-1.amazonaws.com/1629.jpg";
+const skinImage1418 = "https://nm-mobiles-project.s3.ap-southeast-1.amazonaws.com/NE-1418.jpg";
+const skinImage1493 = "https://nm-mobiles-project.s3.ap-southeast-1.amazonaws.com/NE-1493.jpg";
+const skinImage1520 = "https://nm-mobiles-project.s3.ap-southeast-1.amazonaws.com/NE-1520.jpg";
+const skinImage1537 = "https://nm-mobiles-project.s3.ap-southeast-1.amazonaws.com/NE-1537.jpg";
+const skinImage1599 = "https://nm-mobiles-project.s3.ap-southeast-1.amazonaws.com/NE-1599.jpg";
+const skinImage1602 = "https://nm-mobiles-project.s3.ap-southeast-1.amazonaws.com/NE-1602.jpg";
+const skinImage1893 = "https://nm-mobiles-project.s3.ap-southeast-1.amazonaws.com/NE-1893.jpg";
+const skinImage2115 = "https://nm-mobiles-project.s3.ap-southeast-1.amazonaws.com/NE-2115.jpg";
+const skinImage307 = "https://nm-mobiles-project.s3.ap-southeast-1.amazonaws.com/NE-307.jpg";
+const skinImage410 = "https://nm-mobiles-project.s3.ap-southeast-1.amazonaws.com/NE-410.jpg";
+const skinImage706 = "https://nm-mobiles-project.s3.ap-southeast-1.amazonaws.com/NE-706.jpg";
+const skinImage732 = "https://nm-mobiles-project.s3.ap-southeast-1.amazonaws.com/NE-732.jpg";
+
+const modernSkinGallery = [
+  skinImage1629,
+  skinImage1418,
+  skinImage1493,
+  skinImage1520,
+  skinImage1537,
+  skinImage1599,
+  skinImage1602,
+  skinImage1893,
+  skinImage2115,
+  skinImage307,
+  skinImage410,
+  skinImage706,
+  skinImage732,
+];
+
 // Product images matching skins page
 const seafoamSkin = "https://i.pinimg.com/736x/1a/47/38/1a4738d7e2ed83f98e823bf22b7a2503.jpg";
 const matteBlack = "https://i.pinimg.com/1200x/dc/03/02/dc0302337dcc48b8b95f08bc00d0e9e0.jpg";
@@ -49,7 +79,7 @@ const productsDb = {
     id: 1,
     title: "Textured Waves Skin",
     price: 250,
-    img: texturedWavesImg,
+    img: skinImage1629,
     rating: 4.8,
     reviews: 712,
     tag: "NEW",
@@ -61,7 +91,7 @@ const productsDb = {
     id: 2,
     title: "Alpha Skin",
     price: 250,
-    img: matteBlack,
+    img: skinImage1418,
     rating: 4.7,
     reviews: 1342,
     tag: "BESTSELLER",
@@ -73,7 +103,7 @@ const productsDb = {
     id: 3,
     title: "Galaxy Edge Skin",
     price: 250,
-    img: galaxyEdgeImg,
+    img: skinImage1493,
     rating: 4.5,
     reviews: 88,
     tag: null,
@@ -85,7 +115,7 @@ const productsDb = {
     id: 4,
     title: "The Roar Skin",
     price: 250,
-    img: theRoarImg,
+    img: skinImage1520,
     rating: 4.8,
     reviews: 312,
     tag: null,
@@ -97,7 +127,7 @@ const productsDb = {
     id: 5,
     title: "GTRS Car Skin",
     price: 250,
-    img: gtrsCarImg,
+    img: skinImage1537,
     rating: 4.7,
     reviews: 154,
     tag: null,
@@ -109,7 +139,7 @@ const productsDb = {
     id: 6,
     title: "Mustang Racer Skin",
     price: 250,
-    img: aramidCase,
+    img: skinImage1599,
     rating: 4.9,
     reviews: 420,
     tag: "HOT",
@@ -121,7 +151,7 @@ const productsDb = {
     id: 7,
     title: "Green Mustang Skin",
     price: 250,
-    img: siliconCase,
+    img: skinImage1602,
     rating: 4.4,
     reviews: 68,
     tag: null,
@@ -133,7 +163,7 @@ const productsDb = {
     id: 8,
     title: "BMW Edition Skin",
     price: 250,
-    img: clearTripCase,
+    img: skinImage1602,
     rating: 4.6,
     reviews: 198,
     tag: null,
@@ -145,7 +175,7 @@ const productsDb = {
     id: 9,
     title: "Two Dimension Skin",
     price: 250,
-    img: detail1,
+    img: skinImage1602,
     rating: 4.5,
     reviews: 74,
     tag: null,
@@ -157,7 +187,7 @@ const productsDb = {
     id: 10,
     title: "Fragile Design Skin",
     price: 250,
-    img: fragileDesignImg,
+    img: skinImage1893,
     rating: 4.3,
     reviews: 52,
     tag: null,
@@ -169,7 +199,7 @@ const productsDb = {
     id: 11,
     title: "Be Kind Skin",
     price: 250,
-    img: beKindImg,
+    img: skinImage2115,
     rating: 4.7,
     reviews: 89,
     tag: null,
@@ -181,7 +211,7 @@ const productsDb = {
     id: 12,
     title: "Pink Monster Skin",
     price: 250,
-    img: pinkMonsterImg,
+    img: skinImage307,
     rating: 4.5,
     reviews: 43,
     tag: null,
@@ -193,7 +223,7 @@ const productsDb = {
     id: 13,
     title: "Ray of Hope Skin",
     price: 250,
-    img: concrete,
+    img: skinImage410,
     rating: 4.2,
     reviews: 31,
     tag: null,
@@ -205,7 +235,7 @@ const productsDb = {
     id: 14,
     title: "Lion Pride Skin",
     price: 250,
-    img: detail2,
+    img: skinImage706,
     rating: 4.6,
     reviews: 178,
     tag: null,
@@ -215,13 +245,13 @@ const productsDb = {
   },
   "15": {
     id: 15,
-    title: "Liquid Glossy Skin",
-    price: 250,
-    img: clearMatte,
-    rating: 4.7,
-    reviews: 215,
-    tag: null,
-    desc: "A wavy, fluid chrome design that creates stunning illusions under direct lighting.",
+    title: "Pirate Crew Manga Skin",
+    price: 299,
+    img: skinImage732,
+    rating: 4.9,
+    reviews: 245,
+    tag: "HOT",
+    desc: "A black-and-white manga crew collage printed on premium textured vinyl. Sharp linework, high-contrast shading, and poster-style character artwork give your device a bold anime-inspired look.",
     series: "Skins Collection",
     material: "Premium Embosed"
   },
@@ -229,7 +259,7 @@ const productsDb = {
     id: 16,
     title: "Bruce Lee Inspired Edition Skin",
     price: 250,
-    img: ruggedCase,
+    img: skinImage1599,
     rating: 4.5,
     reviews: 124,
     tag: null,
@@ -241,7 +271,7 @@ const productsDb = {
     id: 17,
     title: "Everything Circuit Edition Skin",
     price: 250,
-    img: ipadCase,
+    img: skinImage1493,
     rating: 4.4,
     reviews: 58,
     tag: null,
@@ -253,7 +283,7 @@ const productsDb = {
     id: 18,
     title: "Concept One Skin",
     price: 250,
-    img: honeycomb,
+    img: skinImage1537,
     rating: 4.5,
     reviews: 289,
     tag: null,
@@ -265,7 +295,7 @@ const productsDb = {
     id: 19,
     title: "M Sports Skin",
     price: 250,
-    img: titanium,
+    img: skinImage1599,
     rating: 4.6,
     reviews: 155,
     tag: "NEW",
@@ -277,7 +307,7 @@ const productsDb = {
     id: 20,
     title: "Metrical Topographic Map Skin",
     price: 250,
-    img: concrete,
+    img: skinImage410,
     rating: 4.7,
     reviews: 192,
     tag: null,
@@ -289,7 +319,7 @@ const productsDb = {
     id: 21,
     title: "Sports Edition Skin",
     price: 250,
-    img: ruggedCase,
+    img: skinImage1520,
     rating: 4.6,
     reviews: 112,
     tag: null,
@@ -301,7 +331,7 @@ const productsDb = {
     id: 22,
     title: "Rider - Custom Name Skins",
     price: 275,
-    img: aramidCase,
+    img: skinImage1537,
     rating: 4.8,
     reviews: 210,
     tag: "HOT",
@@ -313,7 +343,7 @@ const productsDb = {
     id: 23,
     title: "Formula Fans Special Edition Skin",
     price: 300,
-    img: carbonFiber,
+    img: skinImage1418,
     rating: 4.9,
     reviews: 320,
     tag: "HOT",
@@ -323,13 +353,13 @@ const productsDb = {
   },
   "24": {
     id: 24,
-    title: "Spider Comic Edition Skin",
+    title: "Pirate Crew Manga Skin",
     price: 299,
-    img: spiderComicImg,
+    img: skinImage732,
     rating: 4.9,
     reviews: 245,
     tag: "HOT",
-    desc: "A bold comic-book halftone illustration of Spider-Man printed on premium textured vinyl. Detailed ink lines, dot-shading, and vibrant red-blue tones bring your device to life with superhero energy.",
+    desc: "A black-and-white manga crew collage printed on premium textured vinyl. Sharp linework, high-contrast shading, and poster-style character artwork give your device a bold anime-inspired look.",
     series: "Skins Collection",
     material: "Premium Embosed"
   },
@@ -337,7 +367,7 @@ const productsDb = {
     id: 25,
     title: "Artificial Intelligence Skin",
     price: 250,
-    img: clearMatte,
+    img: skinImage1493,
     rating: 4.6,
     reviews: 130,
     tag: null,
@@ -348,10 +378,10 @@ const productsDb = {
 };
 
 const similarSkins = [
-  { id: 1, title: "Textured Waves Skin", price: "₹250", img: texturedWavesImg, rating: 4.8, reviews: 712, tag: "NEW" },
-  { id: 2, title: "Alpha Skin", price: "₹250", img: matteBlack, rating: 4.7, reviews: 1342, tag: "BESTSELLER" },
-  { id: 3, title: "Galaxy Edge Skin", price: "₹250", img: galaxyEdgeImg, rating: 4.5, reviews: 88 },
-  { id: 5, title: "GTRS Car Skin", price: "₹250", img: gtrsCarImg, rating: 4.7, reviews: 154 }
+  { id: 1, title: "Textured Waves Skin", price: "₹250", img: skinImage1629, rating: 4.8, reviews: 712, tag: "NEW" },
+  { id: 2, title: "Alpha Skin", price: "₹250", img: skinImage1418, rating: 4.7, reviews: 1342, tag: "BESTSELLER" },
+  { id: 3, title: "Galaxy Edge Skin", price: "₹250", img: skinImage1493, rating: 4.5, reviews: 88 },
+  { id: 5, title: "GTRS Car Skin", price: "₹250", img: skinImage1537, rating: 4.7, reviews: 154 }
 ];
 
 const bestSellers = [
@@ -438,12 +468,15 @@ export default function SkinDetailPage() {
   const [formTitle, setFormTitle] = useState("");
   const [formComment, setFormComment] = useState("");
 
+  const productGalleryIndex = modernSkinGallery.indexOf(product.img);
+  const galleryStart = productGalleryIndex >= 0 ? productGalleryIndex : 0;
+
   // Thumbnails array
   const thumbnails = [
     product.img,
-    detail1,
-    detail2,
-    detail3
+    modernSkinGallery[(galleryStart + 1) % modernSkinGallery.length],
+    modernSkinGallery[(galleryStart + 2) % modernSkinGallery.length],
+    modernSkinGallery[(galleryStart + 3) % modernSkinGallery.length]
   ];
 
   const getInitialBrandAndModel = (category) => {
