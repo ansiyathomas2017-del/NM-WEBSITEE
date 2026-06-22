@@ -43,7 +43,7 @@ export default function Footer({ variant = "dark" }) {
         </div>
       </div>
       <div className="hp-container hp-footer-bottom">
-        <span>© 2024 GadgetWrap. All rights reserved.</span>
+        <span>© 2026 GadgetWrap. All rights reserved.</span>
       </div>
     </footer>
   );

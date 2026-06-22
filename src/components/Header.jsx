@@ -1,7 +1,8 @@
 import { useState, useEffect, useRef } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { IoSearch, IoPersonCircle, IoCart, IoClose, IoCloseCircle, IoMenu } from "react-icons/io5";
+import { IoSearch, IoPersonCircle, IoCart, IoClose, IoCloseCircle, IoMenu, IoLogOutOutline, IoBagHandleOutline, IoLocationOutline, IoHeartOutline } from "react-icons/io5";
 import { useCart } from "../context/CartContext";
+import { isAuthenticated, signOut } from "../utils/auth";
 import "./Header.css";
 
 const SEARCH_SUGGESTIONS_DB = [
@@ -58,6 +59,16 @@ export default function Header() {
 
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isProfileOpen, setIsProfileOpen] = useState(false);
+  const [currentUser, setCurrentUser] = useState(() => {
+    if (!isAuthenticated()) return null;
+
+    try {
+      return JSON.parse(localStorage.getItem("gadget_wrap_user"));
+    } catch {
+      return null;
+    }
+  });
   const [searchQuery, setSearchQuery] = useState("");
   const [recentSearches, setRecentSearches] = useState(() => {
     try {
@@ -69,12 +80,36 @@ export default function Header() {
   });
 
   const dropdownRef = useRef(null);
+  const profileRef = useRef(null);
 
   // Close search when location changes
   useEffect(() => {
-    setIsSearchOpen(false);
-    setIsMobileMenuOpen(false);
+    const frame = window.requestAnimationFrame(() => {
+      setIsSearchOpen(false);
+      setIsMobileMenuOpen(false);
+      setIsProfileOpen(false);
+    });
+
+    return () => window.cancelAnimationFrame(frame);
   }, [location.pathname]);
+
+  useEffect(() => {
+    const closeProfileMenu = (event) => {
+      if (!profileRef.current?.contains(event.target)) {
+        setIsProfileOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", closeProfileMenu);
+    return () => document.removeEventListener("mousedown", closeProfileMenu);
+  }, []);
+
+  const handleSignOut = () => {
+    signOut();
+    setCurrentUser(null);
+    setIsProfileOpen(false);
+    navigate("/");
+  };
 
   const handleSearchSubmit = () => {
     if (!searchQuery.trim()) return;
@@ -301,10 +336,50 @@ export default function Header() {
                 <IoSearch className="hp-action-icon" />
                 <span>Search</span>
               </button>
-              <Link to="/signin" className="hp-action-btn" style={{ textDecoration: "none", color: "inherit" }}>
-                <IoPersonCircle className="hp-action-icon" />
-                <span>Sign In</span>
-              </Link>
+              {currentUser ? (
+                <div
+                  className={`hp-profile-wrap ${isProfileOpen ? "hp-profile-open" : ""}`}
+                  ref={profileRef}
+                >
+                  <button
+                    type="button"
+                    className="hp-action-btn hp-profile-trigger"
+                    aria-label="Open profile menu"
+                    aria-haspopup="menu"
+                    aria-expanded={isProfileOpen}
+                    onClick={() => setIsProfileOpen((open) => !open)}
+                  >
+                    <IoPersonCircle className="hp-action-icon" />
+                    <span>Profile</span>
+                  </button>
+
+                  <div className="hp-profile-dropdown" role="menu">
+                    <div className="hp-profile-user">
+                      <span className="hp-profile-avatar" aria-hidden="true">
+                        {currentUser.name.charAt(0).toUpperCase()}
+                      </span>
+                      <span className="hp-profile-user-copy">
+                        <strong>{currentUser.name}</strong>
+                        <span>{currentUser.identifier}</span>
+                      </span>
+                    </div>
+                    <nav className="hp-profile-links" aria-label="Profile navigation">
+                      <Link to="/orders" role="menuitem"><IoBagHandleOutline /> My Orders</Link>
+                      <Link to="/cart-address" role="menuitem"><IoLocationOutline /> Address</Link>
+                      <Link to="/wishlist" role="menuitem"><IoHeartOutline /> Wishlist</Link>
+                    </nav>
+                    <button type="button" className="hp-profile-signout" role="menuitem" onClick={handleSignOut}>
+                      <IoLogOutOutline />
+                      <span>Sign Out</span>
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <Link to="/signin" className="hp-action-btn" style={{ textDecoration: "none", color: "inherit" }}>
+                  <IoPersonCircle className="hp-action-icon" />
+                  <span>Sign In</span>
+                </Link>
+              )}
               <Link to="/cart" className="hp-action-btn hp-cart-btn">
                 <IoCart className="hp-action-icon" />
                 {cartCount > 0 && <span className="hp-cart-badge">{cartCount}</span>}

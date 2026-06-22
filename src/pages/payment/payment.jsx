@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { IoArrowBack, IoLockClosedOutline } from "react-icons/io5";
 import Header from "../../components/Header";
 import { useCart } from "../../context/CartContext";
+import { saveOrder } from "../../utils/orders";
 import Footer from "../../components/Footer";
 import "./payment.css";
 
@@ -27,11 +28,35 @@ export default function Payment() {
     }
     // Generate order confirmation details
     const orderId = "GW" + Math.floor(100000 + Math.random() * 900000);
-    sessionStorage.setItem("last_order", JSON.stringify({
+    const orderTotal = finalTotal + (paymentMethod === "cod" ? 40 : 0);
+    let shippingAddress = null;
+
+    try {
+      const savedAddress = JSON.parse(sessionStorage.getItem("shipping_address"));
+      if (savedAddress) {
+        shippingAddress = {
+          name: `${savedAddress.firstName} ${savedAddress.lastName}`.trim(),
+          city: savedAddress.city,
+          state: savedAddress.state,
+          country: savedAddress.country
+        };
+      }
+    } catch {
+      shippingAddress = null;
+    }
+
+    const orderDetails = {
       orderId,
-      total: finalTotal,
-      items: cartItems
-    }));
+      total: orderTotal,
+      items: cartItems,
+      placedAt: new Date().toISOString(),
+      status: "Processing",
+      paymentMethod,
+      shippingAddress
+    };
+
+    sessionStorage.setItem("last_order", JSON.stringify(orderDetails));
+    saveOrder(orderDetails);
     
     clearCart();
     navigate("/confirmation");

@@ -1,5 +1,6 @@
 import { createContext, useContext, useState } from "react";
 import { isAuthenticated } from "../utils/auth";
+import { getSkinPricing } from "../utils/skinPricing";
 
 const CartContext = createContext();
 
@@ -42,10 +43,9 @@ export const CartProvider = ({ children }) => {
       finish: options.finish || "Matte"
     };
 
-    // Calculate individual price including coverage upgrades (+400 for full wrap)
+    // Calculate individual price. Skin sale prices are final; coverage is kept as an option label.
     const basePrice = parsePrice(product.price);
-    const extraPrice = standardizedOptions.type === "skin" && standardizedOptions.coverage === "full" ? 400 : 0;
-    const finalItemPrice = basePrice + extraPrice;
+    const finalItemPrice = basePrice;
 
     // Generate unique key for this product + selected options combination
     const cartKey = `${product.id}-${standardizedOptions.type}-${standardizedOptions.brand.replace(/\s+/g, "")}-${standardizedOptions.model.replace(/\s+/g, "")}-${standardizedOptions.coverage}-${standardizedOptions.finish.replace(/\s+/g, "")}`;
@@ -99,12 +99,26 @@ export const CartProvider = ({ children }) => {
     setCartItems([]);
   };
 
+  const pricedCartItems = cartItems.map((item) => {
+    if (item.options?.type !== "skin") return item;
+
+    const skinPrice = getSkinPricing(item.product.id).price;
+    return {
+      ...item,
+      product: {
+        ...item.product,
+        priceNumber: skinPrice
+      },
+      price: skinPrice
+    };
+  });
+
   // Calculations
-  const cartCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
-  const cartSubtotal = cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+  const cartCount = pricedCartItems.reduce((sum, item) => sum + item.quantity, 0);
+  const cartSubtotal = pricedCartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
 
   return (
-    <CartContext.Provider value={{ cartItems, addToCart, updateQuantity, removeFromCart, clearCart, cartCount, cartSubtotal }}>
+    <CartContext.Provider value={{ cartItems: pricedCartItems, addToCart, updateQuantity, removeFromCart, clearCart, cartCount, cartSubtotal }}>
       {children}
     </CartContext.Provider>
   );

@@ -1,0 +1,175 @@
+.wl-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  color: #0f1115;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+.wl-container {
+  width: min(1200px, calc(100% - 48px));
+  flex: 1;
+  margin: 0 auto;
+  padding: 56px 0 88px;
+}
+
+.wl-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.wl-card {
+  overflow: hidden;
+  border: 1px solid #e7e7ea;
+  border-radius: 18px;
+  background: #fff;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.wl-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 42px rgba(15, 23, 42, 0.12);
+}
+
+.wl-card-media {
+  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: linear-gradient(180deg, #f8f9fb, #eef1f5);
+}
+
+.wl-card-media img {
+  width: auto;
+  max-width: 55%;
+  height: 100%;
+  object-fit: cover;
+  box-shadow: 0 16px 30px rgba(15, 23, 42, 0.18);
+}
+
+.wl-card-body {
+  padding: 20px;
+}
+
+.wl-card-title {
+  display: block;
+  overflow: hidden;
+  color: #111827;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wl-card-title:hover {
+  color: #2b5cff;
+}
+
+.wl-card-price {
+  min-height: 28px;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 10px 0 18px;
+}
+
+.wl-card-price strong {
+  font-size: 18px;
+}
+
+.wl-card-mrp {
+  color: #6b7280;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: line-through;
+}
+
+.wl-card-actions {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+}
+
+.wl-card-actions a,
+.wl-card-actions button {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.wl-card-actions a {
+  background: #2b5cff;
+  color: #fff;
+}
+
+.wl-card-actions button {
+  padding: 0 13px;
+  border: 1px solid #e7e7ea;
+  background: #fff;
+  color: #e11d48;
+  cursor: pointer;
+}
+
+.wl-empty {
+  max-width: 620px;
+  margin: 36px auto;
+  padding: 64px 28px;
+  border: 1px solid #e7e7ea;
+  border-radius: 22px;
+  background: #fafbfc;
+  text-align: center;
+}
+
+.wl-empty-icon {
+  width: 72px;
+  height: 72px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #eef2ff;
+  color: #2b5cff;
+  font-size: 34px;
+}
+
+.wl-empty h2 {
+  margin: 20px 0 8px;
+  font-size: 24px;
+}
+
+.wl-empty p {
+  margin: 0 0 24px;
+  color: #6b7280;
+}
+
+.wl-empty a {
+  display: inline-flex;
+  padding: 13px 22px;
+  border-radius: 10px;
+  background: #2b5cff;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+@media (max-width: 900px) {
+  .wl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 600px) {
+  .wl-container { width: min(100% - 32px, 1200px); padding-top: 36px; }
+  .wl-grid { grid-template-columns: 1fr; }
+  .wl-card-media { height: 260px; }
+}

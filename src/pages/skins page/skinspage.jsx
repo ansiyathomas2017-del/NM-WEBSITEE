@@ -3,11 +3,13 @@ import { useParams, Link, useNavigate, useLocation } from "react-router-dom";
 import { 
   IoSearch, IoPersonCircle, IoCart, IoChevronUp, IoChevronDown, 
   IoStar, IoCartOutline, IoCheckmarkCircle, IoArrowBack, 
-  IoShareOutline, IoHeartOutline, IoChevronForwardOutline 
+  IoShareOutline, IoHeartOutline, IoHeart, IoChevronForwardOutline
 } from "react-icons/io5";
 import Header from "../../components/Header";
 import { useCart } from "../../context/CartContext";
+import { useWishlist } from "../../context/useWishlist";
 import { brandModelsMap } from "../../data/deviceModels";
+import { getSkinPricing } from "../../utils/skinPricing";
 import Footer from "../../components/Footer";
 import "./skinspage.css";
 
@@ -444,6 +446,7 @@ export default function SkinDetailPage() {
   const { id } = useParams();
   const navigate = useNavigate();
   const { addToCart } = useCart();
+  const { isWishlisted: checkIsWishlisted, toggleWishlist } = useWishlist();
   const location = useLocation();
   const categoryParam = new URLSearchParams(location.search).get("category") || "Mobile";
   
@@ -460,7 +463,7 @@ export default function SkinDetailPage() {
   const [customModelText, setCustomModelText] = useState("");
   const [writeReviewOpen, setWriteReviewOpen] = useState(false);
   const [reviewsList, setReviewsList] = useState(initialReviews);
-  const [toastMessage, setToastMessage] = useState("");
+  const [toast, setToast] = useState(null);
   
   // Form states
   const [formName, setFormName] = useState("");
@@ -538,16 +541,46 @@ export default function SkinDetailPage() {
     setSelectedModel(text);
   };
 
-  const handleQtyChange = (val) => {
-    if (quantity + val >= 1) {
-      setQuantity(quantity + val);
-    }
+  const productPricing = getSkinPricing(product.id);
+  const displayPrice = productPricing.price;
+  const displayMrp = productPricing.mrp;
+  const isWishlisted = checkIsWishlisted(product.id, "/skins");
+
+  const showToast = (title, message, tone = "success") => {
+    setToast({ title, message, tone });
+    setTimeout(() => setToast(null), 3600);
   };
 
-  const calculateTotalPrice = () => {
-    const basePrice = product.price;
-    const extra = coverage === "full" ? 400 : 0;
-    return (basePrice + extra) * quantity;
+  const handleWishlist = () => {
+    const nextState = toggleWishlist({ product, basePath: "/skins", category: categoryParam });
+    showToast(
+      nextState ? "Added to wishlist" : "Removed from wishlist",
+      nextState ? `${product.title} saved for later.` : `${product.title} removed from wishlist.`,
+      nextState ? "wishlist" : "success"
+    );
+  };
+
+  const handleShare = async () => {
+    const shareUrl = window.location.href;
+
+    try {
+      if (navigator.share) {
+        await navigator.share({
+          title: product.title,
+          text: `Check out ${product.title}`,
+          url: shareUrl
+        });
+        showToast("Share opened", "Choose an app to send this skin.");
+        return;
+      }
+
+      await navigator.clipboard.writeText(shareUrl);
+      showToast("Link copied", "Product link is ready to share.");
+    } catch (error) {
+      if (error.name !== "AbortError") {
+        showToast("Share unavailable", "Copy the page link from your browser.", "warning");
+      }
+    }
   };
 
   const handleAddToCart = () => {
@@ -559,18 +592,17 @@ export default function SkinDetailPage() {
       alert("Please select or enter a Device Model (Important)");
       return;
     }
-    const finalPrice = calculateTotalPrice();
-    const added = addToCart(product, quantity, {
+    const added = addToCart({ ...product, price: displayPrice }, quantity, {
       brand: selectedBrand,
       model: selectedModel,
       coverage,
       type: "skin"
     });
     if (!added) return;
-    setToastMessage(`Added ${quantity}x ${product.title} (${selectedBrand} ${selectedModel} - ${coverage === "full" ? "Full Wrap" : "Standard"}) to cart!`);
-    setTimeout(() => {
-      setToastMessage("");
-    }, 4000);
+    showToast(
+      "Added to cart",
+      `${quantity}x ${product.title} for ${selectedBrand} ${selectedModel}.`
+    );
   };
 
   const handleAddReview = (e) => {
@@ -602,10 +634,15 @@ export default function SkinDetailPage() {
       <Header />
 
       {/* Floating Toast Notification */}
-      {toastMessage && (
-        <div className="spd-toast">
-          <IoCheckmarkCircle className="spd-toast-icon" />
-          <span>{toastMessage}</span>
+      {toast && (
+        <div className={`spd-toast spd-toast-${toast.tone}`}>
+          <span className="spd-toast-mark">
+            <IoCheckmarkCircle className="spd-toast-icon" />
+          </span>
+          <span className="spd-toast-copy">
+            <strong>{toast.title}</strong>
+            <span>{toast.message}</span>
+          </span>
         </div>
       )}
 
@@ -663,7 +700,28 @@ export default function SkinDetailPage() {
               <span className="spd-reviews-count">({product.reviews.toLocaleString()} reviews)</span>
             </div>
 
-            <h1 className="spd-title">{product.title}</h1>
+            <div className="spd-title-row">
+              <h1 className="spd-title">{product.title}</h1>
+              <div className="spd-product-actions" aria-label="Product actions">
+                <button className="spd-action-btn" type="button" onClick={handleShare} aria-label="Share this skin" title="Share">
+                  <IoShareOutline />
+                </button>
+                <button
+                  className={`spd-action-btn spd-wishlist-btn ${isWishlisted ? "active" : ""}`}
+                  type="button"
+                  onClick={handleWishlist}
+                  aria-pressed={isWishlisted}
+                  aria-label={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
+                  title={isWishlisted ? "Wishlisted" : "Wishlist"}
+                >
+                  {isWishlisted ? <IoHeart /> : <IoHeartOutline />}
+                </button>
+              </div>
+            </div>
+            <div className="spd-price-offer">
+              <span className="spd-mrp-price">{displayMrp.toLocaleString()}</span>
+              <span className="spd-price-current">{"\u20B9"}{displayPrice.toLocaleString()}</span>
+            </div>
             <div className="spd-price-row">
               <span className="spd-currency">₹</span>
               <span className="spd-price">{(product.price + (coverage === "full" ? 400 : 0)).toLocaleString()}</span>
@@ -762,13 +820,6 @@ export default function SkinDetailPage() {
 
             {/* Actions Bar */}
             <div className="spd-actions-row">
-              {/* Qty Selector */}
-              <div className="spd-qty-selector">
-                <button onClick={() => handleQtyChange(-1)} className="spd-qty-btn">−</button>
-                <span className="spd-qty-num">{quantity}</span>
-                <button onClick={() => handleQtyChange(1)} className="spd-qty-btn">+</button>
-              </div>
-
               {/* Add to Cart */}
               <button className="spd-add-to-cart-btn" onClick={handleAddToCart}>
                 <IoCartOutline className="spd-btn-icon" />
@@ -1008,19 +1059,23 @@ export default function SkinDetailPage() {
           <div className="spd-shelf-grid">
             {similarSkins.map((p) => (
               <div className="spd-shelf-card" key={p.id} onClick={() => navigate(`/skins/${p.id}?category=${categoryParam}`)}>
-                <div className="spd-shelf-media">
+                <div className="spd-shelf-media spd-skin-shelf-media">
                   {p.tag && <span className="spd-shelf-tag">{p.tag}</span>}
-                  <img src={p.img} alt={p.title} />
+                  <span className="spd-skin-shelf-phone">
+                    <img src={p.img} alt={p.title} />
+                  </span>
                 </div>
                 <div className="spd-shelf-body">
                   <div className="spd-shelf-stars">★★★★★ <span>({p.reviews})</span></div>
                   <h3>{p.title}</h3>
-                  <div className="spd-shelf-price">{p.price}</div>
+                  <div className="spd-shelf-price spd-shelf-price-offer">
+                    <span className="spd-shelf-mrp">{getSkinPricing(p.id).mrp.toLocaleString()}</span>
+                    <span className="spd-shelf-sale-price">{"\u20B9"}{getSkinPricing(p.id).price.toLocaleString()}</span>
+                  </div>
                   <button className="spd-shelf-btn" onClick={(e) => { 
                     e.stopPropagation(); 
-                    addToCart({ ...p, price: p.price.replace(/[^\d]/g, "") }, 1, { type: 'skin', brand: selectedBrand, model: selectedModel, coverage: 'standard' });
-                    setToastMessage(`Added ${p.title} to cart!`);
-                    setTimeout(() => setToastMessage(""), 3000);
+                    const added = addToCart({ ...p, price: getSkinPricing(p.id).price }, 1, { type: 'skin', brand: selectedBrand, model: selectedModel, coverage: 'standard' });
+                    if (added) showToast("Added to cart", `${p.title} added for ${selectedBrand} ${selectedModel}.`);
                   }}>
                     <IoCartOutline /> Add to Cart
                   </button>
@@ -1049,9 +1104,8 @@ export default function SkinDetailPage() {
                   <div className="spd-shelf-price">{p.price}</div>
                   <button className="spd-shelf-btn" onClick={(e) => { 
                     e.stopPropagation(); 
-                    addToCart({ ...p, price: p.price.replace(/[^\d]/g, "") }, 1, { type: 'case', brand: 'Apple', model: 'iPhone 15 Pro' });
-                    setToastMessage(`Added ${p.title} to cart!`);
-                    setTimeout(() => setToastMessage(""), 3000);
+                    const added = addToCart({ ...p, price: p.price.replace(/[^\d]/g, "") }, 1, { type: 'case', brand: 'Apple', model: 'iPhone 15 Pro' });
+                    if (added) showToast("Added to cart", `${p.title} added to cart.`);
                   }}>
                     <IoCartOutline /> Add to Cart
                   </button>

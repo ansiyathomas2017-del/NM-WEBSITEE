@@ -4,8 +4,25 @@ import { IoTrashOutline, IoArrowBack, IoLockClosedOutline, IoRefreshOutline, IoA
 import Header from "../../components/Header";
 import { useCart } from "../../context/CartContext";
 import { isAuthenticated } from "../../utils/auth";
+import { getSkinPricing } from "../../utils/skinPricing";
 import Footer from "../../components/Footer";
 import "./cart.css";
+
+const productRouteByType = {
+  skin: "/skins",
+  case: "/cases",
+  sticker: "/stickers",
+  poster: "/posters",
+  accessories: "/accessories",
+  "screen protector": "/screenprotectors"
+};
+
+const getProductDetailPath = (item) => {
+  const basePath = productRouteByType[item.options?.type] || "/skins";
+  const category = item.product.deviceType || "Mobile";
+
+  return `${basePath}/${item.product.id}?category=${encodeURIComponent(category)}`;
+};
 
 export default function Cart() {
   const { cartItems, updateQuantity, removeFromCart, cartSubtotal } = useCart();
@@ -68,18 +85,29 @@ export default function Cart() {
             <div className="crt-items-col">
               <div className="crt-items-list">
                 {cartItems.map((item) => {
+                  const skinPricing = item.options.type === "skin" ? getSkinPricing(item.product.id) : null;
+                  const productDetailPath = getProductDetailPath(item);
+
                   return (
                     <div className="crt-item-card" key={item.cartKey}>
-                      <div className="crt-item-media">
+                      <Link
+                        to={productDetailPath}
+                        className="crt-item-media crt-product-link"
+                        aria-label={`View ${item.product.title}`}
+                      >
                         <img src={item.product.img} alt={item.product.title} />
-                      </div>
+                      </Link>
                       
                       <div className="crt-item-info">
-                        <h3>{item.product.title}</h3>
+                        <h3>
+                          <Link to={productDetailPath} className="crt-product-title-link">
+                            {item.product.title}
+                          </Link>
+                        </h3>
                         <p className="crt-item-desc">
                           {item.options.type === "skin" && (
                             <>
-                              Finish: {item.options.finish || "Matte"} | Model: {item.options.model} | Coverage: {item.options.coverage === "full" ? "Full Wrap (+₹400)" : "Standard"}
+                              Finish: {item.options.finish || "Matte"} | Model: {item.options.model} | Coverage: {item.options.coverage === "full" ? "Full Wrap" : "Standard"}
                             </>
                           )}
                           {item.options.type === "case" && (
@@ -128,9 +156,16 @@ export default function Cart() {
                       </div>
 
                       <div className="crt-item-price-block">
-                        <div className="crt-item-price">
-                          {formatPrice(item.price * item.quantity)}
-                        </div>
+                        {skinPricing ? (
+                          <div className="crt-item-price crt-item-price-line">
+                            <span className="crt-item-mrp">{(skinPricing.mrp * item.quantity).toLocaleString()}</span>
+                            <span>{formatPrice(item.price * item.quantity)}</span>
+                          </div>
+                        ) : (
+                          <div className="crt-item-price">
+                            {formatPrice(item.price * item.quantity)}
+                          </div>
+                        )}
                         {item.quantity > 1 && (
                           <div className="crt-item-unit-price">
                             {formatPrice(item.price)} each
