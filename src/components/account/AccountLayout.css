@@ -1,0 +1,149 @@
+.acct-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f3f3f3;
+  color: #111;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+.acct-shell {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+  padding: 36px 24px 72px;
+}
+
+.acct-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.acct-profile-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 16px;
+  border: 1px solid #e5e5e5;
+  background: #fff;
+}
+
+.acct-profile-avatar {
+  width: 52px;
+  height: 52px;
+  flex: 0 0 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #ddd;
+  background: #fafafa;
+  color: #666;
+  font-size: 28px;
+}
+
+.acct-profile-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.acct-profile-copy strong {
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.acct-profile-copy span {
+  overflow: hidden;
+  color: #666;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.acct-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.acct-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  background: transparent;
+  color: #111;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.acct-nav-link svg {
+  flex: 0 0 auto;
+  font-size: 18px;
+}
+
+.acct-nav-link:hover,
+.acct-nav-link:focus-visible {
+  background: #ececec;
+  outline: none;
+}
+
+.acct-nav-link-active {
+  background: #111;
+  color: #fff;
+}
+
+.acct-nav-link-active:hover,
+.acct-nav-link-active:focus-visible {
+  background: #111;
+  color: #fff;
+}
+
+.acct-nav-logout {
+  cursor: pointer;
+  text-align: left;
+}
+
+.acct-main {
+  min-width: 0;
+}
+
+@media (max-width: 960px) {
+  .acct-shell {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 24px 16px 56px;
+  }
+
+  .acct-sidebar {
+    gap: 12px;
+  }
+
+  .acct-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+}
+
+@media (max-width: 560px) {
+  .acct-nav {
+    grid-template-columns: 1fr;
+  }
+}

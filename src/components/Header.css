@@ -180,8 +180,14 @@
   transform: scale(1.1);
 }
 
-.hp-cart-btn {
+.hp-cart-btn,
+.hp-wishlist-btn {
   position: relative;
+}
+
+.hp-wishlist-active {
+  background: #f0f4ff;
+  color: #2b5cff;
 }
 
 .hp-profile-wrap {
@@ -200,6 +206,10 @@
   height: 10px;
 }
 
+.hp-profile-wrap:has(.hp-profile-dropdown--guest)::after {
+  width: 220px;
+}
+
 .hp-profile-trigger {
   border-radius: 12px;
 }
@@ -208,6 +218,11 @@
 .hp-profile-open .hp-profile-trigger {
   background: #f0f4ff;
   color: #2b5cff;
+}
+
+.hp-profile-dropdown--guest {
+  width: 220px;
+  padding-top: 10px;
 }
 
 .hp-profile-dropdown {

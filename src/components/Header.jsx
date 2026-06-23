@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { IoSearch, IoPersonCircle, IoCart, IoClose, IoCloseCircle, IoMenu, IoLogOutOutline, IoBagHandleOutline, IoLocationOutline, IoHeartOutline } from "react-icons/io5";
 import { useCart } from "../context/CartContext";
+import { useWishlist } from "../context/useWishlist";
 import { isAuthenticated, signOut } from "../utils/auth";
 import "./Header.css";
 
@@ -56,6 +57,8 @@ export default function Header() {
   const navigate = useNavigate();
   const currentPath = location.pathname;
   const { cartCount } = useCart();
+  const { wishlistItems } = useWishlist();
+  const wishlistCount = wishlistItems.length;
 
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -336,6 +339,15 @@ export default function Header() {
                 <IoSearch className="hp-action-icon" />
                 <span>Search</span>
               </button>
+              <Link
+                to="/wishlist"
+                className={`hp-action-btn hp-wishlist-btn ${currentPath === "/wishlist" ? "hp-wishlist-active" : ""}`}
+                style={{ textDecoration: "none", color: "inherit" }}
+              >
+                <IoHeartOutline className="hp-action-icon" />
+                {wishlistCount > 0 && <span className="hp-cart-badge">{wishlistCount}</span>}
+                <span>Wishlist</span>
+              </Link>
               {currentUser ? (
                 <div
                   className={`hp-profile-wrap ${isProfileOpen ? "hp-profile-open" : ""}`}
@@ -365,7 +377,7 @@ export default function Header() {
                     </div>
                     <nav className="hp-profile-links" aria-label="Profile navigation">
                       <Link to="/orders" role="menuitem"><IoBagHandleOutline /> My Orders</Link>
-                      <Link to="/cart-address" role="menuitem"><IoLocationOutline /> Address</Link>
+                      <Link to="/addresses" role="menuitem"><IoLocationOutline /> Address</Link>
                       <Link to="/wishlist" role="menuitem"><IoHeartOutline /> Wishlist</Link>
                     </nav>
                     <button type="button" className="hp-profile-signout" role="menuitem" onClick={handleSignOut}>
@@ -375,10 +387,33 @@ export default function Header() {
                   </div>
                 </div>
               ) : (
-                <Link to="/signin" className="hp-action-btn" style={{ textDecoration: "none", color: "inherit" }}>
-                  <IoPersonCircle className="hp-action-icon" />
-                  <span>Sign In</span>
-                </Link>
+                <div
+                  className={`hp-profile-wrap ${isProfileOpen ? "hp-profile-open" : ""}`}
+                  ref={profileRef}
+                >
+                  <button
+                    type="button"
+                    className="hp-action-btn hp-profile-trigger"
+                    aria-label="Open account menu"
+                    aria-haspopup="menu"
+                    aria-expanded={isProfileOpen}
+                    onClick={() => setIsProfileOpen((open) => !open)}
+                  >
+                    <IoPersonCircle className="hp-action-icon" />
+                    <span>Profile</span>
+                  </button>
+
+                  <div className="hp-profile-dropdown hp-profile-dropdown--guest" role="menu">
+                    <nav className="hp-profile-links" aria-label="Account navigation">
+                      <Link to="/signin" role="menuitem" onClick={() => setIsProfileOpen(false)}>
+                        Sign In
+                      </Link>
+                      <Link to="/signup" role="menuitem" onClick={() => setIsProfileOpen(false)}>
+                        Create Account
+                      </Link>
+                    </nav>
+                  </div>
+                </div>
               )}
               <Link to="/cart" className="hp-action-btn hp-cart-btn">
                 <IoCart className="hp-action-icon" />

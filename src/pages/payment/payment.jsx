@@ -3,12 +3,14 @@ import { Link, useNavigate } from "react-router-dom";
 import { IoArrowBack, IoLockClosedOutline } from "react-icons/io5";
 import Header from "../../components/Header";
 import { useCart } from "../../context/CartContext";
-import { saveOrder } from "../../utils/orders";
+import { useOrders } from "../../context/useOrders";
+import { ORDER_STATUSES, generateOrderId } from "../../utils/orders";
 import Footer from "../../components/Footer";
 import "./payment.css";
 
 export default function Payment() {
   const { cartItems, cartSubtotal, clearCart } = useCart();
+  const { addOrder } = useOrders();
   const navigate = useNavigate();
 
   const [paymentMethod, setPaymentMethod] = useState("card");
@@ -27,7 +29,7 @@ export default function Payment() {
       return;
     }
     // Generate order confirmation details
-    const orderId = "GW" + Math.floor(100000 + Math.random() * 900000);
+    const orderId = generateOrderId();
     const orderTotal = finalTotal + (paymentMethod === "cod" ? 40 : 0);
     let shippingAddress = null;
 
@@ -50,13 +52,12 @@ export default function Payment() {
       total: orderTotal,
       items: cartItems,
       placedAt: new Date().toISOString(),
-      status: "Processing",
+      status: ORDER_STATUSES.PLACED,
       paymentMethod,
       shippingAddress
     };
 
-    sessionStorage.setItem("last_order", JSON.stringify(orderDetails));
-    saveOrder(orderDetails);
+    addOrder(orderDetails);
     
     clearCart();
     navigate("/confirmation");

@@ -28,6 +28,8 @@ import AccessoryDetailPage from "./pages/accessories/accessorypage";
 import CompanyPage from "./pages/company/CompanyPage";
 import Wishlist from "./pages/wishlist/Wishlist";
 import Orders from "./pages/orders/Orders";
+import Addresses from "./pages/addresses/Addresses";
+import AccountProfile from "./pages/account/AccountProfile";
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -89,6 +91,8 @@ function App() {
         <Route path="/signup" element={<SignUp />} />
         <Route path="/cart" element={<Cart />} />
         <Route path="/wishlist" element={<Wishlist />} />
+        <Route path="/account/profile" element={<CheckoutRoute><AccountProfile /></CheckoutRoute>} />
+        <Route path="/addresses" element={<CheckoutRoute><Addresses /></CheckoutRoute>} />
         <Route path="/orders" element={<CheckoutRoute><Orders /></CheckoutRoute>} />
         <Route path="/cart-address" element={<CheckoutRoute><CartAddress /></CheckoutRoute>} />
         <Route path="/payment" element={<CheckoutRoute><Payment /></CheckoutRoute>} />

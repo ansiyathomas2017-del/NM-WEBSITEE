@@ -1,56 +1,173 @@
-import React, { useState } from "react";
+import { useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { IoArrowBack, IoLockClosedOutline } from "react-icons/io5";
+import { IoArrowBack, IoLocationOutline, IoLockClosedOutline } from "react-icons/io5";
 import Header from "../../components/Header";
-import { useCart } from "../../context/CartContext";
 import Footer from "../../components/Footer";
+import { useCart } from "../../context/CartContext";
+import { useAddresses } from "../../context/useAddresses";
+import { getProfileDefaults } from "../../utils/profileDefaults";
+import { INDIAN_STATES } from "../../utils/indianStates";
 import "./cartaddress.css";
+
+const LOCATION_TYPES = ["HOME", "OFFICE", "OTHER"];
+
+const emptyForm = (defaults = {}) => ({
+  locationType: "HOME",
+  firstName: defaults.firstName || "",
+  lastName: defaults.lastName || "",
+  buildingNo: "",
+  buildingName: "",
+  streetLocality: "",
+  area: "",
+  city: "",
+  state: "",
+  pincode: "",
+  phone: defaults.phone || "",
+  isDefault: false,
+});
+
+const formFromAddress = (address) => ({
+  locationType: address.locationType || "HOME",
+  firstName: address.firstName || "",
+  lastName: address.lastName || "",
+  buildingNo: address.buildingNo || "",
+  buildingName: address.buildingName || "",
+  streetLocality: address.streetLocality || "",
+  area: address.area || "",
+  city: address.city || "",
+  state: address.state || "",
+  pincode: address.pincode || "",
+  phone: address.phone || "",
+  isDefault: Boolean(address.isDefault),
+});
+
+const formatAddressLine = (address) => {
+  const parts = [
+    [address.buildingNo, address.buildingName].filter(Boolean).join(", "),
+    address.streetLocality,
+    address.area,
+    [address.city, address.state, address.pincode].filter(Boolean).join(", "),
+  ].filter(Boolean);
+
+  return parts.join(" · ");
+};
+
+const toShippingPayload = (address, email) => ({
+  email,
+  phone: address.phone,
+  firstName: address.firstName,
+  lastName: address.lastName,
+  buildingNo: address.buildingNo || "",
+  buildingName: address.buildingName || "",
+  streetLocality: address.streetLocality || "",
+  area: address.area || "",
+  address: formatAddressLine(address),
+  city: address.city,
+  state: address.state,
+  zip: address.pincode,
+  pincode: address.pincode,
+  country: "India",
+  locationType: address.locationType || "HOME",
+});
 
 export default function CartAddress() {
   const { cartItems, cartSubtotal } = useCart();
+  const { addresses, addAddress, getDefaultAddress } = useAddresses();
   const navigate = useNavigate();
+  const profileDefaults = useMemo(() => getProfileDefaults(), []);
+  const defaultAddress = getDefaultAddress();
 
-  // Address fields state
-  const [email, setEmail] = useState("");
-  const [phone, setPhone] = useState("");
-  const [firstName, setFirstName] = useState("");
-  const [lastName, setLastName] = useState("");
-  const [address, setAddress] = useState("");
-  const [city, setCity] = useState("");
-  const [state, setState] = useState("");
-  const [zip, setZip] = useState("");
-  const [country, setCountry] = useState("India");
+  const [mode, setMode] = useState(() => (addresses.length > 0 ? "saved" : "new"));
+  const [selectedAddressId, setSelectedAddressId] = useState(defaultAddress?.id || addresses[0]?.id || "");
+  const [form, setForm] = useState(() => (
+    defaultAddress ? formFromAddress(defaultAddress) : emptyForm(profileDefaults)
+  ));
+  const [formError, setFormError] = useState("");
 
   const shippingFee = cartSubtotal >= 4000 ? 0 : 99;
   const finalTotal = cartSubtotal + shippingFee;
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (!email || !phone || !firstName || !lastName || !address || !city || !state || !zip) {
-      alert("Please fill in all required fields!");
+  const updateField = (field, value) => {
+    setForm((current) => ({ ...current, [field]: value }));
+    setFormError("");
+  };
+
+  const openNewAddressForm = () => {
+    setMode("new");
+    setForm({
+      ...emptyForm(profileDefaults),
+      isDefault: addresses.length === 0,
+    });
+    setFormError("");
+  };
+
+  const selectSavedAddress = (addressId) => {
+    setSelectedAddressId(addressId);
+    setMode("saved");
+    setFormError("");
+  };
+
+  const validateForm = () => {
+    const required = [
+      ["firstName", "First name"],
+      ["lastName", "Last name"],
+      ["streetLocality", "Street name & locality"],
+      ["area", "Area"],
+      ["city", "City"],
+      ["state", "State"],
+      ["pincode", "Pincode"],
+      ["phone", "Phone number"],
+    ];
+
+    const missing = required.find(([field]) => !form[field]?.trim());
+    if (missing) {
+      setFormError(`Please ${missing[0] === "state" ? "select" : "enter"} ${missing[1].toLowerCase()}.`);
+      return false;
+    }
+
+    return true;
+  };
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+
+    if (mode === "saved") {
+      const selected = addresses.find((item) => item.id === selectedAddressId);
+      if (!selected) {
+        setFormError("Please select a shipping address.");
+        return;
+      }
+
+      sessionStorage.setItem(
+        "shipping_address",
+        JSON.stringify(toShippingPayload(selected, profileDefaults.email))
+      );
+      navigate("/payment");
       return;
     }
-    // Save address info mock or push to sessionStorage
-    sessionStorage.setItem("shipping_address", JSON.stringify({
-      email, phone, firstName, lastName, address, city, state, zip, country
-    }));
+
+    if (!validateForm()) return;
+
+    addAddress(form);
+
+    sessionStorage.setItem(
+      "shipping_address",
+      JSON.stringify(toShippingPayload(form, profileDefaults.email))
+    );
     navigate("/payment");
   };
 
-  const formatPrice = (val) => {
-    return new Intl.NumberFormat("en-IN", {
-      style: "currency",
-      currency: "INR",
-      maximumFractionDigits: 0
-    }).format(val);
-  };
+  const formatPrice = (value) => new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+    maximumFractionDigits: 0,
+  }).format(value);
 
   return (
-    <div className="cta">
+    <div className="cta-page">
       <Header />
 
       <main className="cta-container">
-        {/* Checkout Steps Progress Indicator */}
         <div className="cta-steps">
           <Link to="/cart" className="cta-step completed">Cart</Link>
           <span className="cta-step-sep">&gt;</span>
@@ -60,156 +177,218 @@ export default function CartAddress() {
         </div>
 
         <div className="cta-layout">
-          {/* Left Column: Form Fields */}
-          <div className="cta-form-col">
-            <h1 className="cta-title">Shipping Address</h1>
-            <p className="cta-subtitle">Please enter your shipping address and contact info to proceed.</p>
+          <div className="cta-main-col">
+            <section className="addr-panel cta-address-panel">
+              <header className="addr-header">
+                <IoLocationOutline aria-hidden="true" />
+                <h1>SHIPPING ADDRESS</h1>
+              </header>
+              <div className="addr-divider" />
 
-            <form onSubmit={handleSubmit} className="cta-form">
-              {/* 1. Contact Information */}
-              <div className="cta-section">
-                <h2>1. Contact Information</h2>
-                <div className="cta-row-2">
-                  <div className="cta-group">
-                    <label>Email Address <span className="cta-req">*</span></label>
-                    <input 
-                      type="email" 
-                      placeholder="alex@example.com" 
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      required
-                    />
+              <form className="cta-address-form" onSubmit={handleSubmit}>
+                {addresses.length > 0 && (
+                  <div className="cta-address-mode">
+                    <button
+                      type="button"
+                      className={`cta-mode-btn ${mode === "saved" ? "active" : ""}`}
+                      onClick={() => setMode("saved")}
+                    >
+                      Saved Addresses
+                    </button>
+                    <button
+                      type="button"
+                      className={`cta-mode-btn ${mode === "new" ? "active" : ""}`}
+                      onClick={openNewAddressForm}
+                    >
+                      Add New Address
+                    </button>
                   </div>
-                  <div className="cta-group">
-                    <label>Phone Number <span className="cta-req">*</span></label>
-                    <input 
-                      type="tel" 
-                      placeholder="+91 99999 99999" 
-                      value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
-                      required
-                    />
-                  </div>
-                </div>
-              </div>
+                )}
 
-              {/* 2. Shipping Address */}
-              <div className="cta-section">
-                <h2>2. Shipping Address</h2>
-                <div className="cta-row-2">
-                  <div className="cta-group">
-                    <label>First Name <span className="cta-req">*</span></label>
-                    <input 
-                      type="text" 
-                      placeholder="Alex" 
-                      value={firstName}
-                      onChange={(e) => setFirstName(e.target.value)}
-                      required
-                    />
+                {mode === "saved" ? (
+                  <div className="cta-saved-section">
+                    <ul className="addr-cards cta-saved-cards" aria-label="Select shipping address">
+                      {addresses.map((address) => (
+                        <li key={address.id}>
+                          <button
+                            type="button"
+                            className={`addr-card cta-select-card ${selectedAddressId === address.id ? "cta-select-card-active" : ""}`}
+                            onClick={() => selectSavedAddress(address.id)}
+                          >
+                            <div className="addr-card-top">
+                              <div className="addr-card-tags">
+                                <span className="addr-type-tag">{address.locationType}</span>
+                                {address.isDefault && <span className="addr-default-tag">Default</span>}
+                              </div>
+                              <span className="cta-select-indicator" aria-hidden="true" />
+                            </div>
+                            <strong className="addr-card-name">{address.firstName} {address.lastName}</strong>
+                            <p className="addr-card-line">{formatAddressLine(address)}</p>
+                            <p className="addr-card-phone">{address.phone}</p>
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                  <div className="cta-group">
-                    <label>Last Name <span className="cta-req">*</span></label>
-                    <input 
-                      type="text" 
-                      placeholder="Morgan" 
-                      value={lastName}
-                      onChange={(e) => setLastName(e.target.value)}
-                      required
-                    />
-                  </div>
-                </div>
+                ) : (
+                  <div className="addr-form cta-inline-form">
+                    <h2>NEW ADDRESS</h2>
 
-                <div className="cta-group">
-                  <label>Street Address <span className="cta-req">*</span></label>
-                  <input 
-                    type="text" 
-                    placeholder="123 Cyberpunk Blvd, Apt 4B" 
-                    value={address}
-                    onChange={(e) => setAddress(e.target.value)}
-                    required
-                  />
-                </div>
+                    <div className="addr-type-toggle" role="group" aria-label="Location type">
+                      {LOCATION_TYPES.map((type) => (
+                        <button
+                          key={type}
+                          type="button"
+                          className={form.locationType === type ? "active" : ""}
+                          aria-pressed={form.locationType === type}
+                          onClick={() => updateField("locationType", type)}
+                        >
+                          {type}
+                        </button>
+                      ))}
+                    </div>
 
-                <div className="cta-row-3">
-                  <div className="cta-group">
-                    <label>City <span className="cta-req">*</span></label>
-                    <input 
-                      type="text" 
-                      placeholder="Neo City" 
-                      value={city}
-                      onChange={(e) => setCity(e.target.value)}
-                      required
-                    />
-                  </div>
-                  <div className="cta-group">
-                    <label>State / Province <span className="cta-req">*</span></label>
-                    <input 
-                      type="text" 
-                      placeholder="California" 
-                      value={state}
-                      onChange={(e) => setState(e.target.value)}
-                      required
-                    />
-                  </div>
-                  <div className="cta-group">
-                    <label>ZIP / Postal Code <span className="cta-req">*</span></label>
-                    <input 
-                      type="text" 
-                      placeholder="90210" 
-                      value={zip}
-                      onChange={(e) => setZip(e.target.value)}
-                      required
-                    />
-                  </div>
-                </div>
+                    <div className="addr-form-grid">
+                      <label className="addr-field">
+                        <span>FIRST NAME</span>
+                        <input
+                          type="text"
+                          value={form.firstName}
+                          onChange={(event) => updateField("firstName", event.target.value)}
+                          autoComplete="given-name"
+                        />
+                      </label>
+                      <label className="addr-field">
+                        <span>LAST NAME</span>
+                        <input
+                          type="text"
+                          value={form.lastName}
+                          onChange={(event) => updateField("lastName", event.target.value)}
+                          autoComplete="family-name"
+                        />
+                      </label>
 
-                <div className="cta-group">
-                  <label>Country <span className="cta-req">*</span></label>
-                  <select 
-                    value={country} 
-                    onChange={(e) => setCountry(e.target.value)}
-                    className="cta-select"
-                  >
-                    <option value="India">India</option>
-                    <option value="United States">United States</option>
-                    <option value="United Kingdom">United Kingdom</option>
-                    <option value="Canada">Canada</option>
-                    <option value="Australia">Australia</option>
-                  </select>
-                </div>
-              </div>
+                      <label className="addr-field">
+                        <span>BUILDING NO.</span>
+                        <input
+                          type="text"
+                          value={form.buildingNo}
+                          onChange={(event) => updateField("buildingNo", event.target.value)}
+                        />
+                      </label>
+                      <label className="addr-field">
+                        <span>BUILDING NAME</span>
+                        <input
+                          type="text"
+                          value={form.buildingName}
+                          onChange={(event) => updateField("buildingName", event.target.value)}
+                        />
+                      </label>
 
-              {/* 3. Shipping Method */}
-              <div className="cta-section">
-                <h2>3. Shipping Method</h2>
-                <div className="cta-shipping-card active">
-                  <div className="cta-shipping-radio">
-                    <input type="radio" checked readOnly />
-                    <div className="cta-shipping-info">
+                      <label className="addr-field addr-field-full">
+                        <span>STREET NAME &amp; LOCALITY</span>
+                        <input
+                          type="text"
+                          value={form.streetLocality}
+                          onChange={(event) => updateField("streetLocality", event.target.value)}
+                          autoComplete="address-line1"
+                        />
+                      </label>
+
+                      <label className="addr-field addr-field-full">
+                        <span>AREA</span>
+                        <input
+                          type="text"
+                          value={form.area}
+                          onChange={(event) => updateField("area", event.target.value)}
+                          autoComplete="address-line2"
+                        />
+                      </label>
+
+                      <label className="addr-field addr-field-third">
+                        <span>CITY</span>
+                        <input
+                          type="text"
+                          value={form.city}
+                          onChange={(event) => updateField("city", event.target.value)}
+                          autoComplete="address-level2"
+                        />
+                      </label>
+                      <label className="addr-field addr-field-third">
+                        <span>STATE</span>
+                        <select
+                          value={form.state}
+                          onChange={(event) => updateField("state", event.target.value)}
+                          autoComplete="address-level1"
+                        >
+                          <option value="">Select state</option>
+                          {INDIAN_STATES.map((stateName) => (
+                            <option key={stateName} value={stateName}>
+                              {stateName}
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+                      <label className="addr-field addr-field-third">
+                        <span>PINCODE</span>
+                        <input
+                          type="text"
+                          value={form.pincode}
+                          onChange={(event) => updateField("pincode", event.target.value.replace(/\D/g, "").slice(0, 6))}
+                          inputMode="numeric"
+                          autoComplete="postal-code"
+                        />
+                      </label>
+
+                      <label className="addr-field addr-field-full">
+                        <span>PHONE NUMBER</span>
+                        <input
+                          type="tel"
+                          value={form.phone}
+                          onChange={(event) => updateField("phone", event.target.value.replace(/\D/g, "").slice(0, 10))}
+                          inputMode="numeric"
+                          autoComplete="tel"
+                        />
+                      </label>
+                    </div>
+
+                    <label className="addr-default-check">
+                      <input
+                        type="checkbox"
+                        checked={form.isDefault}
+                        onChange={(event) => updateField("isDefault", event.target.checked)}
+                      />
+                      <span>MAKE THIS MY DEFAULT SHIPPING ADDRESS</span>
+                    </label>
+                  </div>
+                )}
+
+                <div className="cta-shipping-method">
+                  <h2>SHIPPING METHOD</h2>
+                  <div className="cta-shipping-card active">
+                    <div className="cta-shipping-copy">
                       <strong>Standard Shipping</strong>
                       <span>Delivered within 3-5 business days</span>
                     </div>
+                    <strong>{shippingFee === 0 ? "FREE" : formatPrice(shippingFee)}</strong>
                   </div>
-                  <strong className="cta-shipping-price">
-                    {shippingFee === 0 ? "FREE" : formatPrice(shippingFee)}
-                  </strong>
                 </div>
-              </div>
 
-              {/* Bottom Navigation Actions */}
-              <div className="cta-actions">
-                <Link to="/cart" className="cta-return-link">
-                  <IoArrowBack /> Return to Cart
-                </Link>
-                <button type="submit" className="cta-submit-btn">
-                  Continue to Payment
-                </button>
-              </div>
-            </form>
+                {formError && <p className="addr-form-error">{formError}</p>}
+
+                <div className="cta-actions">
+                  <Link to="/cart" className="cta-return-link">
+                    <IoArrowBack /> Return to Cart
+                  </Link>
+                  <button type="submit" className="addr-save-btn cta-continue-btn">
+                    Continue to Payment
+                  </button>
+                </div>
+              </form>
+            </section>
           </div>
 
-          {/* Right Column: Order Details Sidebar */}
-          <div className="cta-sidebar-col">
+          <aside className="cta-sidebar-col">
             <div className="cta-details-card">
               <h2>Order Details</h2>
 
@@ -236,7 +415,6 @@ export default function CartAddress() {
                 <span>Subtotal</span>
                 <strong>{formatPrice(cartSubtotal)}</strong>
               </div>
-
               <div className="cta-summary-row">
                 <span>Shipping</span>
                 <strong>{shippingFee === 0 ? "FREE" : formatPrice(shippingFee)}</strong>
@@ -257,7 +435,7 @@ export default function CartAddress() {
                 </div>
               </div>
             </div>
-          </div>
+          </aside>
         </div>
       </main>
 

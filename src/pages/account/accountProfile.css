@@ -1,0 +1,54 @@
+.acct-profile-panel {
+  padding: 28px 32px 32px;
+  border: 1px solid #e5e5e5;
+  background: #fff;
+}
+
+.acct-profile-header h1 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.acct-profile-divider {
+  height: 1px;
+  margin: 18px 0 28px;
+  background: #ddd;
+}
+
+.acct-profile-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin: 0;
+}
+
+.acct-profile-details div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.acct-profile-details dt {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.acct-profile-details dd {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .acct-profile-panel {
+    padding: 22px 18px 24px;
+  }
+
+  .acct-profile-details {
+    grid-template-columns: 1fr;
+  }
+}

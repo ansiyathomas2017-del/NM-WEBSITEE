@@ -22,17 +22,15 @@ export default function ProductCard({ p, activeCategory, onAddToCart, basePath }
 
   return (
     <div className={`catalog-card ${isSkinCard ? "catalog-card-skin" : ""}`}>
-      {isSkinCard && (
-        <button
-          type="button"
-          className={`catalog-wishlist-btn ${productIsWishlisted ? "catalog-wishlist-btn-active" : ""}`}
-          aria-label={`${productIsWishlisted ? "Remove" : "Add"} ${p.title} ${productIsWishlisted ? "from" : "to"} wishlist`}
-          aria-pressed={productIsWishlisted}
-          onClick={() => toggleWishlist({ product: p, basePath, category: activeCategory })}
-        >
-          {productIsWishlisted ? <IoHeart /> : <IoHeartOutline />}
-        </button>
-      )}
+      <button
+        type="button"
+        className={`catalog-wishlist-btn ${productIsWishlisted ? "catalog-wishlist-btn-active" : ""}`}
+        aria-label={`${productIsWishlisted ? "Remove" : "Add"} ${p.title} ${productIsWishlisted ? "from" : "to"} wishlist`}
+        aria-pressed={productIsWishlisted}
+        onClick={() => toggleWishlist({ product: p, basePath, category: activeCategory || "Mobile" })}
+      >
+        {productIsWishlisted ? <IoHeart /> : <IoHeartOutline />}
+      </button>
       <Link to={`${basePath}/${p.id}?category=${activeCategory}`} className="catalog-card-link-wrapper" style={{ display: 'block', color: 'inherit', textDecoration: 'none' }}>
         <div className="catalog-card-media">
           {p.tag && (
